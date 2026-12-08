@@ -1,62 +1,51 @@
-.dns-page {
-  position: relative;
-  min-height: calc(100vh - 72px);
-  overflow: hidden;
-  padding: 60px 5% 80px;
-  background: radial-gradient(ellipse at 50% 0%,rgba(53,240,220,.1),transparent 38%),radial-gradient(ellipse at 90% 55%,rgba(185,77,255,.11),transparent 34%),#080a17;
-}
-.dns-background { position:absolute; inset:0; pointer-events:none; opacity:.2; background-image:linear-gradient(rgba(169,234,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(169,234,255,.035) 1px,transparent 1px); background-size:44px 44px; mask-image:linear-gradient(to bottom,black,transparent 90%); }
-.dns-hero { position:relative; z-index:1; max-width:800px; margin:0 auto 34px; text-align:center; }
-.dns-hero-icon { width:72px; height:72px; margin:0 auto 17px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(53,240,220,.24); border-radius:20px; background:linear-gradient(145deg,rgba(53,240,220,.15),rgba(185,77,255,.14)); color:#a9eaff; box-shadow:0 0 42px rgba(53,240,220,.11),inset 0 1px 0 rgba(255,255,255,.12); }
-.dns-label { color:#80e9e3; font-size:9px; font-weight:900; letter-spacing:2px; }
-.dns-hero h1 { margin:11px 0 9px; color:#f4f7ff; font-size:clamp(31px,5vw,50px); }
-.dns-hero p { margin:0; color:#a0abc0; font-size:13px; line-height:2.1; }
-.dns-test-panel { position:relative; z-index:1; width:min(100%,920px); margin:0 auto 20px; padding:25px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:15px 24px; overflow:hidden; border:1px solid rgba(108,210,255,.26); border-radius:23px; background:linear-gradient(125deg,rgba(17,43,69,.85),rgba(29,20,60,.78) 65%,rgba(43,27,64,.67)); box-shadow:0 24px 70px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.13),0 0 35px rgba(87,120,255,.1); backdrop-filter:blur(24px) saturate(150%); }
-.dns-test-panel::before { position:absolute; top:-100px; left:30%; width:240px; height:240px; content:""; border-radius:50%; background:rgba(53,240,220,.14); filter:blur(75px); pointer-events:none; }
-.dns-test-copy { position:relative; z-index:1; }
-.dns-test-label { font-size:8px; font-weight:900; letter-spacing:1.6px; }
-.dns-test-copy h2 { margin:7px 0 5px; color:#f2f6ff; font-size:21px; }
-.dns-test-copy p { max-width:610px; margin:0; color:#a6b1c8; font-size:11px; line-height:1.9; }
-.dns-test-visual { position:relative; width:95px; height:64px; display:flex; align-items:center; justify-content:center; gap:4px; color:#9cecff; }
-.dns-test-visual > span { width:4px; border-radius:9px; background:linear-gradient(#35f0dc,#b94dff); animation:dns-wave 1.2s ease-in-out infinite; }
-.dns-test-visual > span:nth-of-type(1) { height:13px; animation-delay:-.1s; }
-.dns-test-visual > span:nth-of-type(2) { height:25px; animation-delay:-.3s; }
-.dns-test-visual > span:nth-of-type(3) { height:37px; animation-delay:-.5s; }
-.dns-test-visual > span:nth-of-type(4) { height:23px; animation-delay:-.2s; }
-.dns-test-visual > span:nth-of-type(5) { height:15px; animation-delay:-.4s; }
-.dns-test-button { position:relative; z-index:1; min-height:45px; grid-column:2; grid-row:1; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:0 17px; border:1px solid rgba(137,231,255,.35); border-radius:12px; background:linear-gradient(115deg,#13bfc8,#5968ff 55%,#a638ed); color:white; font-size:11px; font-weight:900; cursor:pointer; box-shadow:0 10px 28px rgba(86,100,255,.24); transition:transform .25s ease,box-shadow .25s ease,opacity .2s ease; }
-.dns-test-button:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 14px 34px rgba(86,100,255,.35),0 0 22px rgba(53,240,220,.15); }
-.dns-test-button:disabled { opacity:.72; cursor:wait; }
-.dns-test-spin { animation:dns-spin .9s linear infinite; }
-.dns-test-results { position:relative; z-index:1; grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding-top:16px; border-top:1px solid rgba(169,234,255,.13); animation:dns-result-in .45s cubic-bezier(.2,.8,.2,1) both; }
-.dns-metric { min-height:83px; padding:12px; display:grid; grid-template-columns:28px 1fr; align-items:center; gap:1px 8px; border:1px solid rgba(169,234,255,.13); border-radius:14px; background:rgba(7,13,31,.46); }
-.dns-metric-icon { grid-row:span 2; color:#72eee3; }
-.dns-metric-label { color:#a5b1c8; font-size:9px; }
-.dns-metric strong { color:#e7faff; font-size:18px; direction:ltr; text-align:right; }
-.dns-test-disclaimer { position:relative; z-index:1; grid-column:1/-1; margin:0; color:#8895ae; font-size:9px; line-height:1.9; }
-.dns-test-error { grid-column:1/-1; margin:0; color:#ffb5ce; font-size:11px; }
-.dns-list { position:relative; z-index:1; width:min(100%,920px); margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-.dns-card { padding:22px; border:1px solid rgba(169,234,255,.18); border-radius:18px; background:linear-gradient(145deg,rgba(20,30,55,.82),rgba(12,16,34,.78)); box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.07); backdrop-filter:blur(18px); transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s ease,box-shadow .32s ease; }
-.dns-card:hover { transform:translateY(-5px); border-color:rgba(53,240,220,.4); box-shadow:0 23px 55px rgba(0,0,0,.26),0 0 24px rgba(53,240,220,.09); }
-.dns-card-header { display:flex; align-items:center; gap:12px; }
-.dns-card-icon { width:44px; height:44px; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid rgba(53,240,220,.18); border-radius:12px; background:rgba(53,240,220,.07); color:#8eece7; }
-.dns-card-header span { color:#9aabc6; font-size:8px; font-weight:900; letter-spacing:1.3px; }
-.dns-card-header h2 { margin:3px 0 0; color:#eef5ff; font-size:20px; }
-.dns-description { margin:16px 0; color:#a0abc0; font-size:11px; line-height:2; }
+.dns-page { position: relative; min-height: calc(100vh - 60px); padding: 38px clamp(4px,2vw,24px) 48px; overflow: hidden; background: radial-gradient(ellipse at 50% 0%,rgba(74,105,205,.14),transparent 39%),radial-gradient(ellipse at 94% 58%,rgba(158,76,108,.1),transparent 35%); }
+.dns-background { position:absolute; inset:0; pointer-events:none; opacity:.18; background-image:linear-gradient(rgba(145,168,230,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(145,168,230,.055) 1px,transparent 1px); background-size:44px 44px; mask-image:linear-gradient(to bottom,black,transparent 90%); }
+.dns-hero { position:relative; z-index:1; max-width:790px; margin:0 auto 28px; text-align:center; }
+.dns-hero-icon { width:68px; height:68px; margin:0 auto 15px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(127,154,236,.22); border-radius:20px; background:linear-gradient(145deg,rgba(80,111,205,.2),rgba(46,66,125,.13)); color:#b6c8ff; box-shadow:0 15px 40px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.1); }
+.dns-label { color:#91a8e7; font:900 8px Arial,sans-serif; letter-spacing:1.9px; }
+.dns-hero h1 { margin:9px 0 7px; color:#f1f5ff; font-size:clamp(29px,4.4vw,46px); font-weight:900; }
+.dns-hero p { margin:0 auto; max-width:650px; color:#9aa8c2; font-size:11px; line-height:2; }
+.dns-test-intro { position:relative; z-index:1; width:min(100%,1000px); display:flex; align-items:center; gap:13px; margin:0 auto 14px; padding:16px 18px; border:1px solid rgba(150,174,233,.17); border-radius:17px; background:linear-gradient(110deg,rgba(27,42,76,.75),rgba(13,22,43,.78)); backdrop-filter:blur(19px); box-shadow:0 15px 40px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.07); }
+.dns-test-intro-icon { width:41px; height:41px; flex:0 0 41px; display:grid; place-items:center; border:1px solid rgba(124,154,237,.18); border-radius:13px; color:#afc2ff; background:rgba(78,106,196,.16); }
+.dns-test-intro > div:nth-child(2) { flex:1; min-width:0; }
+.dns-test-intro > div:nth-child(2) span { display:block; color:#8299cc; font:800 7px Arial,sans-serif; letter-spacing:1.4px; }
+.dns-test-intro strong { display:block; margin-top:4px; color:#e4eafb; font-size:11px; }
+.dns-test-intro p { margin:4px 0 0; color:#8998b4; font-size:9px; line-height:1.9; }
+.dns-probe-chip { display:flex; align-items:center; gap:6px; flex:0 0 auto; padding:8px 10px; border:1px solid rgba(116,187,167,.15); border-radius:10px; color:#a0d4c2; background:rgba(50,130,103,.08); font-size:8px; }
+.dns-list { position:relative; z-index:1; width:min(100%,1000px); margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.dns-card { min-width:0; padding:19px; border:1px solid rgba(155,179,235,.16); border-radius:19px; background:linear-gradient(145deg,rgba(23,35,62,.8),rgba(10,17,32,.84)); backdrop-filter:blur(21px); box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06); transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s ease,box-shadow .25s ease; }
+.dns-card:hover { transform:translateY(-3px); border-color:rgba(139,164,244,.29); box-shadow:0 24px 60px rgba(0,0,0,.25),0 0 28px rgba(74,105,205,.07); }
+.dns-card-header { display:flex; align-items:center; gap:11px; }
+.dns-card-icon { width:42px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid rgba(127,154,236,.19); border-radius:13px; background:rgba(77,106,195,.13); color:#aebfff; }
+.dns-card-header span { color:#8395b8; font:800 7px Arial,sans-serif; letter-spacing:1.35px; }
+.dns-card-header h2 { margin:3px 0 0; color:#edf2ff; font-size:19px; font-weight:900; }
+.dns-description { margin:13px 0; color:#8f9db8; font-size:9px; line-height:1.9; }
 .dns-values { display:grid; gap:9px; }
-.dns-value { padding:11px 12px; border:1px solid rgba(169,234,255,.12); border-radius:12px; background:rgba(7,13,31,.48); }
-.dns-value > span { display:block; margin-bottom:7px; color:#8b9ab2; font-size:8px; font-weight:800; text-transform:uppercase; }
-.dns-value > div { display:flex; align-items:center; gap:8px; }
-.dns-value code { flex:1; color:#dff7ff; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; direction:ltr; text-align:left; }
-.dns-value button { width:32px; height:32px; display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:0; border:1px solid rgba(169,234,255,.18); border-radius:9px; background:rgba(255,255,255,.035); color:#9cecff; cursor:pointer; transition:background .2s ease,transform .2s ease; }
-.dns-value button:hover { transform:translateY(-1px); background:rgba(53,240,220,.11); }
-.dns-note { position:relative; z-index:1; width:min(100%,920px); margin:18px auto 0; padding:18px; display:flex; align-items:flex-start; gap:12px; border:1px solid rgba(169,234,255,.14); border-radius:16px; background:rgba(17,25,48,.72); backdrop-filter:blur(16px); }
-.dns-note > svg { flex-shrink:0; color:#8feee7; }
-.dns-note strong { color:#e2f5ff; font-size:12px; }
-.dns-note p { margin:5px 0 0; color:#a0abc0; font-size:11px; line-height:2; }
-@keyframes dns-wave { 0%,100% { transform:scaleY(.62); opacity:.65; } 50% { transform:scaleY(1.12); opacity:1; } }
-@keyframes dns-spin { to { transform:rotate(360deg); } }
-@keyframes dns-result-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
-@media (max-width:750px) { .dns-page { padding:42px 15px 60px; } .dns-list { grid-template-columns:1fr; } }
-@media (max-width:560px) { .dns-test-panel { grid-template-columns:1fr auto; padding:18px; gap:12px; } .dns-test-visual { display:none; } .dns-test-copy h2 { font-size:18px; } .dns-test-copy p { font-size:10px; } .dns-test-button { grid-column:1/-1; grid-row:auto; } .dns-test-results { grid-template-columns:1fr; } .dns-metric { min-height:65px; } }
-@media (prefers-reduced-motion:reduce) { .dns-test-visual > span,.dns-test-spin { animation:none !important; } }
+.dns-endpoint { padding:11px; border:1px solid rgba(153,177,229,.13); border-radius:13px; background:rgba(6,12,25,.48); }
+.dns-endpoint-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.dns-endpoint-top > div:first-child { min-width:0; display:flex; flex-direction:column; gap:5px; }
+.dns-endpoint-label { color:#7588af; font:800 7px Arial,sans-serif; letter-spacing:1.2px; text-transform:uppercase; }
+.dns-endpoint code { color:#dce7ff; font:700 12px/1.5 "Cascadia Code",Consolas,monospace; direction:ltr; text-align:left; }
+.dns-endpoint-actions { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+.dns-copy-button { width:31px; height:31px; display:grid; place-items:center; border:1px solid rgba(151,174,231,.15); border-radius:9px; color:#a8b9ec; background:rgba(99,125,194,.08); cursor:pointer; transition:.2s ease; }
+.dns-copy-button:hover { border-color:rgba(151,174,231,.3); color:#e5edff; background:rgba(99,125,194,.16); }
+.dns-probe-button { min-height:31px; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 9px; border:1px solid rgba(129,154,234,.23); border-radius:9px; color:#d6e0ff; background:linear-gradient(110deg,rgba(77,105,191,.3),rgba(44,63,118,.35)); font-size:8px; font-weight:900; cursor:pointer; transition:transform .2s ease,filter .2s ease,background .2s ease; }
+.dns-probe-button:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.14); background:rgba(79,106,197,.4); }
+.dns-probe-button:disabled { opacity:.55; cursor:wait; }
+.dns-result-loading { display:flex; align-items:center; gap:8px; padding-top:10px; color:#91a4cc; font-size:8px; }
+.dns-result-loading span { width:7px; height:7px; border-radius:50%; background:#8ea8ff; box-shadow:0 0 0 4px rgba(142,168,255,.1); animation:dns-pulse 1.1s ease-in-out infinite; }
+.dns-result-error { margin-top:9px; padding:9px 10px; border:1px solid rgba(214,104,121,.18); border-radius:9px; color:#e5aab3; background:rgba(133,44,61,.12); font-size:8px; line-height:1.8; }
+.dns-result-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:9px; animation:dns-result-in .3s ease both; }
+.dns-metric { min-width:0; min-height:57px; display:flex; flex-direction:column; gap:4px; padding:8px; border:1px solid rgba(142,165,220,.12); border-radius:10px; background:rgba(39,53,85,.22); }
+.dns-metric-icon { color:#9bb2f1; }
+.dns-metric-label { color:#7f8eab; font-size:7px; line-height:1.5; }
+.dns-metric strong { color:#e5ecff; font:900 13px Arial,sans-serif; direction:ltr; text-align:right; }
+.dns-result-foot { grid-column:1/-1; display:flex; align-items:center; gap:5px; margin-top:2px; color:#6f7e9c; font-size:7px; }
+.dns-note { position:relative; z-index:1; width:min(100%,1000px); display:flex; align-items:flex-start; gap:11px; margin:14px auto 0; padding:14px 15px; border:1px solid rgba(150,174,233,.13); border-radius:14px; color:#95a7d1; background:rgba(15,24,44,.58); backdrop-filter:blur(16px); }
+.dns-note > svg { flex:0 0 auto; margin-top:1px; color:#9fb5f4; }
+.dns-note strong { color:#c8d6f5; font-size:9px; }
+.dns-note p { margin:4px 0 0; color:#8291ad; font-size:8px; line-height:2; }
+.dns-spin { animation:dns-spin .9s linear infinite; }@keyframes dns-spin { to { transform:rotate(360deg); } }@keyframes dns-pulse { 50% { opacity:.35; transform:scale(.8); } }@keyframes dns-result-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:760px) { .dns-page { padding:25px 3px 38px; }.dns-list { grid-template-columns:1fr; }.dns-test-intro { align-items:flex-start; padding:13px; }.dns-probe-chip { display:none; } }
+@media (max-width:420px) { .dns-endpoint-top { align-items:flex-start; flex-direction:column; }.dns-endpoint-actions { width:100%; }.dns-probe-button { flex:1; }.dns-result-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }.dns-metric { padding:6px; }.dns-metric-label { font-size:6px; } }
+@media (prefers-reduced-motion:reduce) { .dns-spin,.dns-result-loading span { animation:none !important; } }

@@ -1,0 +1,10 @@
+RTX GAME — Visual / UX Upgrade
+
+1) Home: 3D reactor-style hero image, new layout, quick-access modules, external teammate finder link.
+2) Navigation: left glass sidebar with full labels; responsive bottom navigation on narrow screens.
+3) Chat: complete glass / layered bubble refresh. Existing React/Supabase message flow kept intact.
+4) DNS: separate test button for each configured IP. A same-origin Worker API performs DNS-over-TCP tests with five samples and reports average RTT + jitter from Cloudflare Edge.
+5) Global style: unified glass surfaces, typography, focus states, and restrained blue / indigo highlights.
+6) Weekly chat reset: optional SQL file only. It has NOT been executed.
+
+No Supabase tables, functions, or migrations are created by this patch. The only database-related action is optional scheduling of one Cron job against the existing public.messages table.

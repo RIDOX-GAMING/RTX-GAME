@@ -18,6 +18,9 @@ import {
   Settings as SettingsIcon,
   Package,
   Send,
+  Users,
+  ExternalLink,
+  Cpu,
 } from "lucide-react";
 
 import Home from "./pages/Home";
@@ -34,6 +37,9 @@ import { useAuth } from "./hooks/useAuth";
 import { supabase } from "./lib/supabase";
 
 import "./App.css";
+import "./theme.css";
+
+const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
 
 function ProtectedRoute({ children }) {
   const { loading, isAuthenticated } = useAuth();
@@ -42,18 +48,14 @@ function ProtectedRoute({ children }) {
     return (
       <div className="app-loading" dir="rtl">
         <div className="app-loading-icon">
-          <Gamepad2 size={28} />
+          <Cpu size={27} />
         </div>
-
-        <span>در حال بارگذاری RTX GAME...</span>
+        <span>در حال آماده‌سازی RTX GAME...</span>
       </div>
     );
   }
 
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
   return children;
 }
 
@@ -62,42 +64,15 @@ function Navbar() {
   const { user, loading } = useAuth();
 
   const navItems = [
-    {
-      to: "/",
-      label: "خانه",
-      icon: <HomeIcon size={17} />,
-    },
-    {
-      to: "/games",
-      label: "بازی‌ها",
-      icon: <Gamepad2 size={17} />,
-    },
-    {
-      to: "/dns",
-      label: "DNS",
-      icon: <Globe size={17} />,
-    },
-    {
-      to: "/chat",
-      label: "چت",
-      icon: <MessageCircle size={17} />,
-      authOnly: true,
-    },
-    {
-      to: "/settings",
-      label: "تنظیمات گیم",
-      icon: <SettingsIcon size={17} />,
-    },
-    {
-      to: "/configs",
-      label: "Configs",
-      icon: <Package size={17} />,
-    },
+    { to: "/", label: "خانه", icon: <HomeIcon size={18} /> },
+    { to: "/games", label: "بازی‌ها", icon: <Gamepad2 size={18} /> },
+    { to: "/dns", label: "آزمایشگاه DNS", icon: <Globe size={18} /> },
+    { to: "/chat", label: "چت عمومی", icon: <MessageCircle size={18} />, authOnly: true },
+    { to: "/settings", label: "تنظیمات گیم", icon: <SettingsIcon size={18} /> },
+    { to: "/configs", label: "کانفیگ هفتگی", icon: <Package size={18} /> },
   ];
 
-  const visibleItems = navItems.filter(
-    (item) => !item.authOnly || user
-  );
+  const visibleItems = navItems.filter((item) => !item.authOnly || user);
 
   async function logout() {
     try {
@@ -105,187 +80,117 @@ function Navbar() {
     } catch (error) {
       console.error("Logout error:", error);
     } finally {
-      window.location.href = "/";
+      window.location.assign("/");
     }
   }
 
   return (
-    <header className="site-navbar">
-      <div className="navbar-inner">
+    <aside className="site-sidebar" dir="rtl" aria-label="ناوبری اصلی RTX GAME">
+      <Link to="/" className="sidebar-brand" aria-label="RTX GAME - خانه">
+        <span className="sidebar-brand-mark">
+          <img src="/logo.png" alt="RTX GAME" />
+        </span>
+        <span className="sidebar-brand-copy">
+          <strong>RTX GAME</strong>
+          <small>GAMING NETWORK</small>
+        </span>
+      </Link>
 
-        <Link
-          to="/"
-          className="navbar-brand"
-          aria-label="RTX GAME"
-        >
-          <div className="navbar-brand-icon">
-            <img
-              src="/logo.png"
-              alt="RTX GAME"
-              className="navbar-brand-logo"
-            />
-          </div>
+      <div className="sidebar-divider" />
 
-          <div className="navbar-brand-text">
-            <strong>RTX GAME</strong>
-            <span>GAMING COMMUNITY</span>
-          </div>
-        </Link>
-
-        <nav className="main-nav">
-          {visibleItems.map((item) => {
-            const isActive =
-              item.to === "/"
-                ? location.pathname === "/"
-                : location.pathname.startsWith(item.to);
-
-            return (
-              <Link
-                key={item.to}
-                to={item.to}
-                className={`nav-link${
-                  isActive ? " active" : ""
-                }`}
-              >
-                <span className="nav-link-icon">
-                  {item.icon}
-                </span>
-
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="nav-account">
-          {!loading && user ? (
-            <>
-              <Link
-                to="/profile"
-                className="profile-nav-button"
-              >
-                <UserRound size={17} />
-                <span>پروفایل</span>
-              </Link>
-
-              <button
-                type="button"
-                className="logout-nav-button"
-                onClick={logout}
-                title="خروج"
-              >
-                <LogOut size={17} />
-              </button>
-            </>
-          ) : (
-            <>
-              <Link
-                to="/login"
-                className="login-nav-button"
-              >
-                <LogIn size={17} />
-                <span>ورود</span>
-              </Link>
-
-              <Link
-                to="/register"
-                className="register-nav-button"
-              >
-                ثبت‌نام
-              </Link>
-            </>
-          )}
-
-          <a
-            href="https://t.me/RTX_GAME_ir"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="telegram-button"
-            title="کانال تلگرام RTX GAME"
-          >
-            <Send size={16} />
-          </a>
-        </div>
+      <div className="sidebar-section-label">
+        <span className="sidebar-pulse" />
+        فضای اصلی
       </div>
-    </header>
+
+      <nav className="sidebar-nav">
+        {visibleItems.map((item) => {
+          const active = item.to === "/"
+            ? location.pathname === "/"
+            : location.pathname.startsWith(item.to);
+
+          return (
+            <Link
+              key={item.to}
+              to={item.to}
+              className={`sidebar-link${active ? " active" : ""}`}
+              aria-current={active ? "page" : undefined}
+            >
+              <span className="sidebar-link-icon">{item.icon}</span>
+              <span className="sidebar-link-label">{item.label}</span>
+              <span className="sidebar-link-indicator" />
+            </Link>
+          );
+        })}
+
+        <a
+          href={TEAMMATE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="sidebar-link sidebar-team-link"
+        >
+          <span className="sidebar-link-icon"><Users size={18} /></span>
+          <span className="sidebar-link-label">هم‌تیمی‌یاب</span>
+          <ExternalLink size={13} className="sidebar-external-icon" />
+        </a>
+      </nav>
+
+      <div className="sidebar-spacer" />
+
+      <div className="sidebar-account">
+        <span className="sidebar-section-label">حساب کاربری</span>
+        {!loading && user ? (
+          <>
+            <Link to="/profile" className="sidebar-account-link">
+              <span className="sidebar-account-avatar"><UserRound size={17} /></span>
+              <span className="sidebar-account-text">
+                <strong>پروفایل من</strong>
+                <small>مدیریت حساب</small>
+              </span>
+            </Link>
+            <button type="button" className="sidebar-logout" onClick={logout}>
+              <LogOut size={16} />
+              خروج از حساب
+            </button>
+          </>
+        ) : !loading ? (
+          <div className="sidebar-auth-actions">
+            <Link to="/login" className="sidebar-login"><LogIn size={16} /> ورود</Link>
+            <Link to="/register" className="sidebar-register">ثبت‌نام</Link>
+          </div>
+        ) : (
+          <div className="sidebar-account-skeleton" />
+        )}
+      </div>
+
+      <a
+        href="https://t.me/RTX_GAME_ir"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="sidebar-telegram"
+      >
+        <Send size={16} />
+        <span>کانال تلگرام</span>
+        <ExternalLink size={12} />
+      </a>
+    </aside>
   );
 }
 
 function AppRoutes() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={<Home />}
-      />
-
-      <Route
-        path="/login"
-        element={<Login />}
-      />
-
-      <Route
-        path="/register"
-        element={<Register />}
-      />
-
-      <Route
-        path="/profile"
-        element={
-          <ProtectedRoute>
-            <Profile />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/games"
-        element={<Games />}
-      />
-
-      <Route
-        path="/dns"
-        element={<DNS />}
-      />
-
-      <Route
-        path="/chat"
-        element={<Chat />}
-      />
-
-      <Route
-        path="/settings"
-        element={<Settings />}
-      />
-
-      <Route
-        path="/configs"
-        element={
-          <ProtectedRoute>
-            <Configs />
-          </ProtectedRoute>
-        }
-      />
-
-      <Route
-        path="/home"
-        element={
-          <Navigate
-            to="/"
-            replace
-          />
-        }
-      />
-
-      <Route
-        path="*"
-        element={
-          <Navigate
-            to="/"
-            replace
-          />
-        }
-      />
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+      <Route path="/games" element={<Games />} />
+      <Route path="/dns" element={<DNS />} />
+      <Route path="/chat" element={<Chat />} />
+      <Route path="/settings" element={<Settings />} />
+      <Route path="/configs" element={<ProtectedRoute><Configs /></ProtectedRoute>} />
+      <Route path="/home" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }
@@ -294,48 +199,31 @@ export default function App() {
   return (
     <BrowserRouter>
       <div className="app-shell">
+        <div className="app-ambient app-ambient-one" aria-hidden="true" />
+        <div className="app-ambient app-ambient-two" aria-hidden="true" />
         <Navbar />
 
-        <div className="page-content">
-          <AppRoutes />
-        </div>
-
-        <footer
-          className="site-footer"
-          dir="rtl"
-        >
-          <div className="footer-inner">
-
-            <div className="footer-brand">
-              <div className="footer-brand-icon">
-                <img
-                  src="/logo.png"
-                  alt="RTX GAME"
-                  className="footer-logo"
-                />
-              </div>
-
-              <div className="footer-brand-text">
-                <strong>RTX GAME</strong>
-                <span>GAMING COMMUNITY</span>
-              </div>
-            </div>
-
-            <div className="footer-copy">
-              تمامی حقوق برای RTX GAME محفوظ است.
-            </div>
-
-            <a
-              href="https://t.me/RTX_GAME_ir"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-telegram"
-            >
-              <Send size={15} />
-              Telegram
-            </a>
+        <div className="app-main">
+          <div className="page-content">
+            <AppRoutes />
           </div>
-        </footer>
+
+          <footer className="site-footer" dir="rtl">
+            <div className="footer-inner">
+              <div className="footer-brand">
+                <img src="/logo.png" alt="RTX GAME" className="footer-logo" />
+                <div>
+                  <strong>RTX GAME</strong>
+                  <span>ساخته‌شده برای کامیونیتی گیمرها</span>
+                </div>
+              </div>
+              <span className="footer-copy">© RTX GAME</span>
+              <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="footer-telegram">
+                <Send size={14} /> تلگرام
+              </a>
+            </div>
+          </footer>
+        </div>
       </div>
     </BrowserRouter>
   );

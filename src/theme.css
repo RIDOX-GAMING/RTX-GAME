@@ -1,0 +1,125 @@
+/* RTX GAME unified glass / depth layer. Page behavior and data flow remain unchanged. */
+:root {
+  color-scheme: dark;
+  --neon-teal: #82d9e8;
+  --neon-gold: #e4c78d;
+  --rtx-glass: rgba(15, 23, 42, .72);
+  --rtx-glass-strong: rgba(12, 19, 35, .9);
+  --rtx-line: rgba(166, 188, 235, .15);
+  --rtx-line-hover: rgba(143, 169, 240, .34);
+  --rtx-blue-glow: rgba(22, 46, 147, .17);
+  --rtx-blue-deep: #162e93;
+}
+
+::selection { color: #fff; background: rgba(22, 46, 147, .52); }
+:focus-visible { outline: 2px solid rgba(135, 164, 255, .9); outline-offset: 3px; }
+button, input, textarea, select { font-family: "Vazirmatn", Tahoma, Arial, sans-serif; }
+button { -webkit-tap-highlight-color: transparent; }
+
+/* Shared page atmospheres */
+.home-page, .games-page, .dns-page, .settings-page, .chat-page,
+.configs-page, .profile-page, .auth-page {
+  color: #edf2ff;
+  background: transparent !important;
+}
+.games-grid-bg, .dns-background, .settings-background, .configs-background,
+.auth-background, .chat-bg-grid, .home-grid {
+  pointer-events: none;
+}
+
+/* Common glass surfaces */
+.auth-card, .chat-login-card, .profile-card, .configs-card,
+.dns-card, .game-card, .game-selector, .selected-game,
+.setting-item, .games-coming, .home-telegram, .feature-card,
+.config-result, .dns-note {
+  border-color: var(--rtx-line) !important;
+  background: linear-gradient(145deg, rgba(24, 35, 60, .76), rgba(11, 18, 33, .78)) !important;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: 0 20px 55px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.055);
+}
+.auth-card:hover, .profile-card:hover, .configs-card:hover,
+.dns-card:hover, .game-card:hover, .game-selector:hover,
+.setting-item:hover, .feature-card:hover {
+  border-color: var(--rtx-line-hover) !important;
+}
+
+/* Shared headings and secondary text */
+.games-hero h1, .dns-hero h1, .settings-hero h1,
+.configs-hero h1, .profile-header h1, .auth-card h1 {
+  color: #f0f4ff;
+  letter-spacing: -.35px;
+}
+.games-hero > p, .dns-hero p, .settings-hero p,
+.configs-hero p, .auth-description, .profile-field small {
+  color: #9aa8c2;
+}
+.games-label, .dns-label, .settings-label, .configs-label,
+.auth-label, .section-label, .profile-header span {
+  color: #94aaff !important;
+}
+
+/* Soft blue-violet control treatment across existing pages */
+.auth-logo, .games-hero-icon, .dns-hero-icon,
+.settings-hero-icon, .configs-icon, .profile-header-icon,
+.chat-login-icon, .feature-icon, .games-coming-icon {
+  border: 1px solid rgba(127, 154, 235, .2) !important;
+  color: #a9bcff !important;
+  background: linear-gradient(145deg, rgba(85, 115, 210, .18), rgba(51, 73, 135, .12)) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+.auth-submit, .profile-save, .configs-claim,
+.chat-input-area > button, .chat-login-card a {
+  border: 1px solid rgba(145, 165, 255, .3) !important;
+  color: #fff !important;
+  background: linear-gradient(115deg, #5f7ce9, #4058b4 65%, #80536e) !important;
+  box-shadow: 0 12px 28px rgba(51, 74, 164, .25), inset 0 1px 0 rgba(255,255,255,.14) !important;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), filter .24s ease, box-shadow .24s ease !important;
+}
+.auth-submit:hover:not(:disabled), .profile-save:hover:not(:disabled),
+.configs-claim:hover:not(:disabled), .chat-input-area > button:hover:not(:disabled),
+.chat-login-card a:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 16px 34px rgba(51, 74, 164, .34) !important;
+}
+
+.input-wrapper, .profile-input, .games-search, .chat-input-wrap textarea,
+.config-result textarea, .config-result textarea:focus {
+  border-color: rgba(151, 174, 231, .16) !important;
+  background: rgba(8, 14, 28, .68) !important;
+  color: #e9efff !important;
+}
+.input-wrapper:focus-within, .profile-input:focus-within,
+.games-search:focus-within, .chat-input-wrap textarea:focus {
+  border-color: rgba(124, 153, 241, .48) !important;
+  box-shadow: 0 0 0 3px rgba(83, 112, 207, .1) !important;
+}
+input::placeholder, textarea::placeholder { color: #6f7e9e !important; }
+
+.games-count, .configs-info, .dns-value, .config-result,
+.setting-content-inner, .selected-game {
+  border-color: rgba(147, 168, 222, .13) !important;
+  background-color: rgba(9, 15, 29, .55) !important;
+}
+.games-count, .dns-value button, .config-result-head button,
+.avatar-change-button, .profile-logout, .game-selector,
+.setting-item, .games-search-clear {
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), border-color .22s ease,
+    background .22s ease, color .22s ease, box-shadow .22s ease;
+}
+.dns-value button:hover, .config-result-head button:hover,
+.avatar-change-button:hover, .profile-logout:hover,
+.games-search-clear:hover { border-color: rgba(130, 162, 255, .38) !important; color: #e1eaff !important; }
+
+/* Decorative elements use the same restrained palette */
+.game-card:hover, .setting-item.open, .game-selector.active,
+.selected-game, .configs-badge, .configs-next {
+  box-shadow: 0 16px 40px rgba(0,0,0,.22), 0 0 24px rgba(75, 110, 211, .08), inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+.configs-badge { border-color: rgba(138, 161, 234, .2) !important; color: #b7c8ff !important; background: rgba(81, 110, 200, .12) !important; }
+.configs-badge svg, .configs-next svg { color: #a8bbff !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
