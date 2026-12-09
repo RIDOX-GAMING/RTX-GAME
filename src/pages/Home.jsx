@@ -8,14 +8,14 @@ import "./Home.css";
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
 
 const outerOrbitWords = [
-  "RTX","GLITCH","NOVA","PIXEL","ORBIT","GAME","VOID","LEVEL","R-T-X","SYSTEM",
-  "NEBULA","PLAYER","SHIFT","HYPER","CORE","G A M E","STARDUST","BOOST","VECTOR",
-  "NEXUS","QUEST","RIFT","COSMIC","PLAY","RTX","SIGNAL","WARP","GAMING","PULSE","ZERO","STAR","MODE",
+  "R7X","GL!TCH","N0VA","P1XEL","0RB1T","G4M3","V0ID","L3VEL","R-T-X","SYST3M",
+  "N3BULA","PL4YER","SH1FT","HYP3R","C0RE","G A M E","ST4RDUST","B00ST","V3CTOR",
+  "N3XUS","QU3ST","R1FT","C0SMIC","PL4Y","RTX","S1GNAL","W4RP","G4MING","PULS3","Z3RO","ST4R","M0DE",
 ];
 const innerOrbitWords = [
-  "G A M E","R T X","ENERGY","LOADING","NIGHT","FPS","NOVA","PLAYER","COMBO","PIXEL",
-  "ORBITAL","RENDER","DREAM","GLITCH","LEVEL UP","RIFT","RTX GAME","HORIZON","SPARK",
-  "QUEST","BOOST","NEON","VOID","PLAY","G A M E","SYSTEM","STELLAR","SHIFT","VECTOR","NEXUS",
+  "G A M E","R T X","3N3RGY","L04DING","N1GHT","F.P.S","N0VA","PL4YER","C0MBO","P1XEL",
+  "0RB1TAL","R3NDER","DR34M","GL!TCH","L3VEL UP","R1FT","RTX GAME","H0RIZON","SP4RK",
+  "QU3ST","B00ST","N30N","V0ID","PL4Y","G A M E","SYST3M","ST3LLAR","SH1FT","V3CTOR","N3XUS",
 ];
 const escapeLetters = [
   {letter:"R",sx:"16%",sy:"32%",tx:"30%",ty:"52%",delay:"0ms"},
