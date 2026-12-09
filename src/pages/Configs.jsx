@@ -1,17 +1,8 @@
 import { useEffect, useState } from "react";
 import {
-  Copy,
-  Check,
-  Download,
-  LockKeyhole,
-  Timer,
-  ShieldCheck,
-  LoaderCircle,
-  Sparkles,
-  ArrowLeft,
-  Stars,
+  Copy, Check, LockKeyhole, Timer, ShieldCheck, LoaderCircle,
+  Sparkles, ArrowLeft,
 } from "lucide-react";
-
 import { supabase } from "../lib/supabase";
 import "./Configs.css";
 
@@ -121,10 +112,7 @@ export default function Configs() {
 
   function formatDate(value) {
     if (!value) return "";
-    return new Date(value).toLocaleString("fa-IR", {
-      dateStyle: "medium",
-      timeStyle: "short",
-    });
+    return new Date(value).toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
   }
 
   return (
@@ -139,17 +127,15 @@ export default function Configs() {
             <span className="gate-orbit-ring gate-ring-one" />
             <span className="gate-orbit-ring gate-ring-two" />
             <span className="gate-orbit-core"><ShieldCheck size={36} /></span>
-            <i className="gate-orbit-star star-a" />
-            <i className="gate-orbit-star star-b" />
-            <i className="gate-orbit-star star-c" />
-            <i className="gate-orbit-star star-d" />
+            <i className="gate-orbit-star star-a" /><i className="gate-orbit-star star-b" />
+            <i className="gate-orbit-star star-c" /><i className="gate-orbit-star star-d" />
           </div>
 
           {phase === "locked" ? (
             <div className="configs-gate-copy">
               <span className="configs-label">RTX GAME / WEEKLY DROP</span>
               <h1>این هفته سهمت رو گرفتی!</h1>
-              <p>برای هر حساب، دریافت کانفیگ هفته‌ای یه باره. دفعه‌ی بعد رو هم اینجا می‌بینی:</p>
+              <p>هر حساب هفته‌ای یه بار می‌تونه کانفیگ رایگان بگیره. دریافت بعدی از این زمان به بعد برات باز می‌شه:</p>
               {nextClaimAt && <div className="configs-gate-date"><Timer size={17} /> {formatDate(nextClaimAt)}</div>}
               <button type="button" className="configs-gate-button configs-gate-back" onClick={() => { setMessage(""); setPhase("intro"); }}>
                 <ArrowLeft size={17} /> باشه، برگشت
@@ -158,9 +144,8 @@ export default function Configs() {
           ) : (
             <div className="configs-gate-copy">
               <span className="configs-label">RTX GAME / WEEKLY DROP</span>
-              <h1>کانفیگ رایگانت آماده‌ست؟</h1>
-              <p>یه دکمه بزن تا کانفیگ این هفته رو بگیری. هر حساب، هفته‌ای فقط یه بار می‌تونه دریافتش کنه.</p>
-
+              <h1>کانفیگ رایگانت رو بگیر!</h1>
+              <p>یه دکمه بزن تا کانفیگ این هفته رو تحویل بگیری. هر اکانت، هفته‌ای فقط یه بار می‌تونه دریافتش کنه.</p>
               <button type="button" className="configs-gate-button" onClick={claimConfig} disabled={loading}>
                 {loading ? (
                   <><LoaderCircle className="configs-spin" size={20} /> داریم حسابت رو بررسی می‌کنیم...</>
@@ -168,7 +153,7 @@ export default function Configs() {
                   <><Sparkles size={20} /> دریافت کانفیگ رایگان <ArrowLeft size={18} /></>
                 )}
               </button>
-              <div className="configs-gate-foot"><LockKeyhole size={14} /> محدودیت هفتگی برای هر حساب کاربری</div>
+              <div className="configs-gate-foot"><LockKeyhole size={14} /> محدودیت هفتگی برای هر اکانت</div>
               {message && <div className="configs-message warning" role="alert">{message}</div>}
             </div>
           )}
@@ -179,18 +164,15 @@ export default function Configs() {
             <div className="configs-reveal-emblem"><Sparkles size={23} /></div>
             <span className="configs-label">RTX GAME / YOUR WEEKLY DROP</span>
             <h1>کانفیگ‌هات آماده‌ن!</h1>
-            <p>این هفته دریافتت ثبت شده؛ کانفیگ‌هات رو از همین‌جا بردار و کپی کن.</p>
+            <p>دریافت این هفته ثبت شد؛ کانفیگ‌هات رو از همین‌جا بردار و کپی کن.</p>
             <div className="configs-reveal-status"><i /> دریافت این هفته ثبت شد</div>
           </header>
 
           {config && (
             <article className="configs-personal-card">
               <div className="configs-personal-head">
-                <div>
-                  <span>YOUR ACCOUNT CONFIG</span>
-                  <h2>کانفیگ اختصاصی حسابت</h2>
-                </div>
-                <span className="configs-personal-badge"><ShieldCheck size={14} /> فعال</span>
+                <div><span>YOUR ACCOUNT CONFIG</span><h2>کانفیگ اختصاصی حسابت</h2></div>
+                <span className="configs-personal-badge"><ShieldCheck size={14} /> فعاله</span>
               </div>
               <textarea value={config} readOnly spellCheck="false" aria-label="کانفیگ اختصاصی حساب" />
               <div className="configs-personal-actions">
@@ -203,39 +185,35 @@ export default function Configs() {
           )}
 
           <div className="configs-shared-heading">
-            <div>
-              <span>THIS WEEK · 02 CONNECTIONS</span>
-              <h2>کانفیگ‌های این هفته</h2>
-              <p>این دوتا هم آماده‌ان؛ هر کدوم رو خواستی جدا کپی کن.</p>
-            </div>
+            <div><span>THIS WEEK · 02 CONNECTIONS</span><h2>کانفیگ‌های این هفته</h2><p>این دوتا هم آماده‌ان؛ هر کدوم رو خواستی جدا کپی کن.</p></div>
             <span className="configs-shared-count">۲ اتصال</span>
           </div>
 
           <div className="configs-weekly-grid">
-            {sharedProfiles.map((profile, index) => (
+            {sharedProfiles.map((profile,index)=>(
               <article className="configs-weekly-card" key={profile.id}>
                 <div className="configs-weekly-card-top">
-                  <span className="configs-weekly-number">0{index + 1}</span>
+                  <span className="configs-weekly-number">0{index+1}</span>
                   <span className="configs-weekly-protocol">TROJAN <i /> TLS / WS</span>
                   <span className="configs-weekly-pulse" />
                 </div>
                 <h3>{profile.title}</h3>
                 <code className="configs-weekly-value" dir="ltr">{profile.value}</code>
-                <button type="button" className="configs-weekly-copy" onClick={() => copySharedProfile(profile.value, profile.id)}>
-                  {sharedCopied === profile.id ? <><Check size={16} /> کپی شد</> : <><Copy size={16} /> کپی این کانفیگ</>}
+                <button type="button" className="configs-weekly-copy" onClick={()=>copySharedProfile(profile.value,profile.id)}>
+                  {sharedCopied===profile.id ? <><Check size={16}/> کپی شد</> : <><Copy size={16}/> کپی این کانفیگ</>}
                 </button>
               </article>
             ))}
           </div>
 
           <button type="button" className="configs-copy-all" onClick={copyAllSharedProfiles}>
-            {sharedCopied === "all" ? <><Check size={17} /> هر دو تا کپی شدن</> : <><Copy size={17} /> کپی هر دو کانفیگ با هم</>}
+            {sharedCopied==="all" ? <><Check size={17}/> هر دو تا کپی شدن</> : <><Copy size={17}/> کپی هر دو کانفیگ با هم</>}
           </button>
           {sharedCopyError && <div className="configs-message warning" role="alert">{sharedCopyError}</div>}
 
           <div className="configs-reveal-footer">
-            <span><Timer size={15} /> دریافت بعدی: {nextClaimAt ? formatDate(nextClaimAt) : "هفته‌ی بعد"}</span>
-            <span><LockKeyhole size={14} /> هر حساب، هفته‌ای یه دریافت</span>
+            <span><Timer size={15}/> دریافت بعدی: {nextClaimAt ? formatDate(nextClaimAt) : "هفته‌ی بعد"}</span>
+            <span><LockKeyhole size={14}/> هر اکانت، هفته‌ای یه دریافت</span>
           </div>
         </section>
       )}
@@ -243,16 +221,11 @@ export default function Configs() {
       {phase === "entering" && (
         <div className="configs-star-curtain" aria-hidden="true">
           <div className="configs-star-wave" />
-          {starPositions.map((star, index) => (
-            <i
-              key={index}
-              style={{
-                left: star.left,
-                top: star.top,
-                "--star-delay": star.delay,
-                "--star-size": star.size,
-              }}
-            />
+          {starPositions.map((star,index)=>(
+            <i key={index} style={{
+              "--star-left":star.left,"--star-top":star.top,
+              "--star-delay":star.delay,"--star-size":star.size,
+            }}/>
           ))}
         </div>
       )}
