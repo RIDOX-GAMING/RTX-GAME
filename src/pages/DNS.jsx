@@ -21,7 +21,7 @@ const dnsServers = [
   {
     id: "vanilla",
     name: "Vanilla",
-    description: "دو آدرس DNS برای مقایسه پاسخ‌گویی سرور در مسیر شبکه Cloudflare.",
+    description: "دو آدرس DNS برای مقایسه سرعت جواب‌دادن سرورها از مسیر Cloudflare.",
     endpoints: [
       { id: "vanilla-primary", label: "Primary", address: "194.146.68.68" },
       { id: "vanilla-secondary", label: "Secondary", address: "194.146.68.66" },
@@ -30,7 +30,7 @@ const dnsServers = [
   {
     id: "uae",
     name: "UAE",
-    description: "دو آدرس DNS با آزمون جداگانه برای مشاهده زمان پاسخ و نوسان.",
+    description: "هر آدرس رو جدا تست کن تا زمان جواب و نوسانش دستت بیاد.",
     endpoints: [
       { id: "uae-primary", label: "Primary", address: "2.10.148.72" },
       { id: "uae-secondary", label: "Secondary", address: "2.50.155.186" },
@@ -46,7 +46,7 @@ async function measureSiteConnection() {
     const response = await fetch(`/favicon.svg?connection-check=${Date.now()}-${index}`, {
       method: "GET", cache: "no-store", credentials: "same-origin",
     });
-    if (!response.ok) throw new Error(`پاسخ سایت در دسترس نبود (${response.status}).`);
+    if (!response.ok) throw new Error(`سایت جواب نداد (${response.status}).`);
     samples.push(Number((performance.now() - startedAt).toFixed(1)));
   }
   const average = samples.reduce((sum, value) => sum + value, 0) / samples.length;
@@ -124,7 +124,7 @@ export default function DNS() {
 
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.ok) {
-        throw new Error(payload?.error || `آزمون DNS انجام نشد (${response.status}).`);
+        throw new Error(payload?.error || `تست DNS انجام نشد (${response.status}).`);
       }
 
       setResults((current) => ({ ...current, [endpoint.id]: payload }));
@@ -134,7 +134,7 @@ export default function DNS() {
         ...current,
         [endpoint.id]: {
           error: error?.message?.includes("Failed to fetch")
-            ? "سرویس تست روی Worker پاسخ نداد؛ وضعیت انتشار را بررسی کن."
+            ? "سرویس تست جواب نداد؛ باید وضعیت انتشارش بررسی بشه."
             : error?.message || "به سرویس تست وصل نشدیم.",
         },
       }));
@@ -166,12 +166,12 @@ export default function DNS() {
           <span className="connection-overline"><span /> LIVE CONNECTION MONITOR</span>
           <strong>{connection.status === "online" ? "سایت برات باز می‌شه" : connection.status === "offline" ? "اینترنت دستگاه وصـل نیست" : connection.status === "unstable" ? "اتصال یه کم نوسان داره" : "داریم اتصال رو بررسی می‌کنیم"}</strong>
           <p>{connection.status === "online" ? "چهار درخواست کوتاه به خود RTX GAME جواب دادن." : connection.error || "داریم دسترسی به سایت رو چک می‌کنیم..."}</p>
-          {connection.checkedAt && <small>آخرین بررسی: {connection.checkedAt}</small>}
+          {connection.checkedAt && <small>آخرین تست: {connection.checkedAt}</small>}
         </div>
         <div className="connection-metrics">
-          <div className="connection-metric"><span>میانگین پاسخ</span><strong>{connection.averageMs != null ? `${connection.averageMs} ms` : "—"}</strong></div>
-          <div className="connection-metric"><span>نوسان تقریبی</span><strong>{connection.jitterMs != null ? `${connection.jitterMs} ms` : "—"}</strong></div>
-          <div className="connection-metric"><span>نمونه موفق</span><strong>{connection.samples ? `${connection.samples.length}/4` : "—"}</strong></div>
+          <div className="connection-metric"><span>میانگین زمان جواب</span><strong>{connection.averageMs != null ? `${connection.averageMs} ms` : "—"}</strong></div>
+          <div className="connection-metric"><span>نوسان اتصال</span><strong>{connection.jitterMs != null ? `${connection.jitterMs} ms` : "—"}</strong></div>
+          <div className="connection-metric"><span>تست‌های موفق</span><strong>{connection.samples ? `${connection.samples.length}/4` : "—"}</strong></div>
         </div>
         <button type="button" className="connection-refresh" onClick={checkInternet} disabled={connectionBusy}>
           <RefreshCw size={15} className={connectionBusy ? "dns-spin" : ""} />
@@ -186,7 +186,7 @@ export default function DNS() {
           <strong>تست جداگانه‌ی هر آدرس</strong>
           <p>برای هر IP پنج درخواست DNS از طریق TCP/53 می‌فرستیم و میانگین زمان جواب و نوسانش رو حساب می‌کنیم.</p>
         </div>
-        <div className="dns-probe-chip"><ShieldCheck size={14} /> سرورهای از پیش تعیین‌شده</div>
+        <div className="dns-probe-chip"><ShieldCheck size={14} /> سرورهای آماده‌ی تست</div>
       </section>
 
       <section className="dns-list" aria-label="سرورهای DNS پیشنهادی">
@@ -233,14 +233,14 @@ export default function DNS() {
                       </div>
                     </div>
 
-                    {result?.loading && <div className="dns-result-loading"><span /> در حال ارسال درخواست‌های DNS...</div>}
+                    {result?.loading && <div className="dns-result-loading"><span /> داریم درخواست‌های DNS رو می‌فرستیم...</div>}
                     {result?.error && <div className="dns-result-error" role="alert">{result.error}</div>}
                     {result?.ok && (
                       <div className="dns-result-grid" role="status" aria-live="polite">
                         <Metric icon={<Gauge size={15} />} label="میانگین DNS RTT" value={`${result.averageMs} ms`} />
                         <Metric icon={<Activity size={15} />} label="Jitter میانگین" value={`${result.jitterMs} ms`} />
                         <Metric icon={<Radio size={15} />} label="موفقیت نمونه‌ها" value={`${result.successCount}/${result.attempts}`} />
-                        <div className="dns-result-foot"><Clock3 size={12} /> از Edge کلادفلر · DNS روی TCP · {endpoint.address}</div>
+                        <div className="dns-result-foot"><Clock3 size={12} /> از Edge کلادفلر · DNS با TCP · {endpoint.address}</div>
                       </div>
                     )}
                   </div>
