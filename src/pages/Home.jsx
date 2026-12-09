@@ -17,6 +17,25 @@ import "./Home.css";
 
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
 
+function updateBrandMotion(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+  const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+  event.currentTarget.style.setProperty("--pointer-x", `${(x * 100).toFixed(1)}%`);
+  event.currentTarget.style.setProperty("--pointer-y", `${(y * 100).toFixed(1)}%`);
+  event.currentTarget.style.setProperty("--tilt-x", `${((0.5 - y) * 7).toFixed(2)}deg`);
+  event.currentTarget.style.setProperty("--tilt-y", `${((x - 0.5) * 9).toFixed(2)}deg`);
+}
+
+function resetBrandMotion(event) {
+  event.currentTarget.style.setProperty("--pointer-x", "50%");
+  event.currentTarget.style.setProperty("--pointer-y", "45%");
+  event.currentTarget.style.setProperty("--tilt-x", "0deg");
+  event.currentTarget.style.setProperty("--tilt-y", "0deg");
+}
+
+
 const sections = [
   { title: "بازی‌ها", subtitle: "بازی‌های منتخب و تازه", icon: <Gamepad2 size={21} />, to: "/games", tag: "GAMES HUB", tone: "blue" },
   { title: "آزمایشگاه DNS", subtitle: "بررسی کیفیت پاسخ DNS", icon: <Globe size={21} />, to: "/dns", tag: "NETWORK LAB", tone: "cyan" },
@@ -57,20 +76,36 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="home-hero-stage" aria-label="نمای سه‌بعدی هسته RTX GAME">
-          <div className="home-stage-halo halo-one" />
-          <div className="home-stage-halo halo-two" />
-          <div className="home-stage-grid" />
-          <div className="home-stage-orbit orbit-a" />
-          <div className="home-stage-orbit orbit-b" />
-          <div className="home-stage-platform" />
-          <div className="home-core-image-wrap">
-            <img src="/images/rtx-core-hero.webp" alt="هسته سه‌بعدی RTX GAME" className="home-core-image" fetchPriority="high" />
+        <div
+          className="home-hero-stage home-brand-stage"
+          aria-label="نمای متحرک نام RTX GAME"
+          onPointerMove={updateBrandMotion}
+          onPointerLeave={resetBrandMotion}
+        >
+          <div className="brand-cursor-glow" aria-hidden="true" />
+          <div className="brand-floor-grid" aria-hidden="true" />
+          <div className="brand-orbit brand-orbit-one" aria-hidden="true"><i /></div>
+          <div className="brand-orbit brand-orbit-two" aria-hidden="true"><i /></div>
+          <div className="brand-orbit brand-orbit-three" aria-hidden="true"><i /></div>
+          <div className="brand-energy-ring" aria-hidden="true" />
+          <div className="brand-particles" aria-hidden="true">
+            <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
           </div>
-          <div className="home-stage-label label-top"><span className="label-dot" /> RTX CORE / 01 <small>VISUAL ENGINE</small></div>
-          <div className="home-stage-label label-bottom"><span className="label-bars"><i /><i /><i /><i /></span><span><strong>GAMING NETWORK</strong><small>TOOLS · COMMUNITY · PLAY</small></span></div>
-          <div className="home-floating-chip chip-left"><Globe size={15} /><span>NETWORK LAB</span></div>
-          <div className="home-floating-chip chip-right"><Gamepad2 size={15} /><span>GAMES HUB</span></div>
+          <div className="brand-title-wrap">
+            <span className="brand-eyebrow"><span /> GAMING NETWORK <span /></span>
+            <h2 className="brand-title" dir="ltr" aria-label="RTX GAME">
+              <span className="brand-rtx">RTX</span>
+              <span className="brand-game">GAME</span>
+            </h2>
+            <div className="brand-title-rule"><i /><span>PLAY · CONNECT · EXPLORE</span><i /></div>
+            <div className="brand-status-line">
+              <span className="brand-status-dot" />
+              <span>YOUR GAMING SPACE</span>
+              <Sparkles size={13} />
+            </div>
+          </div>
+          <div className="brand-corner brand-corner-left" aria-hidden="true">RTX / 001</div>
+          <div className="brand-corner brand-corner-right" aria-hidden="true">EST. GAMING</div>
         </div>
       </section>
 

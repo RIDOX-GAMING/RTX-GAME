@@ -123,3 +123,69 @@ input::placeholder, textarea::placeholder { color: #6f7e9e !important; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* RTX GAME teal + champagne gold + richer violet palette. */
+:root{color-scheme:dark;--neon-teal:#70dfcf;--neon-teal-bright:#a7f5e8;--neon-gold:#e8ca85;--neon-gold-bright:#ffe8ad;--neon-violet:#b69af4;--neon-violet-bright:#d3baff;--rtx-glass:rgba(15,32,38,.78)}
+::selection{color:#071116;background:rgba(112,223,207,.75)}
+:focus-visible{outline:2px solid rgba(112,223,207,.95);outline-offset:3px}
+.app-shell{background:radial-gradient(ellipse at 75% 8%,rgba(119,79,190,.18),transparent 36%),radial-gradient(ellipse at 8% 67%,rgba(37,161,146,.13),transparent 35%),linear-gradient(145deg,#071116 0%,#09171d 48%,#100e20 100%)}
+.app-ambient-one{background:#45cbb9;opacity:.16}.app-ambient-two{background:#9c68e4;opacity:.2}
+/* Sidebar with deeper frosted glass, depth, and more legible labels. */
+.site-sidebar{border-color:rgba(126,224,210,.25)!important;background:radial-gradient(ellipse at 0% 0%,rgba(72,194,179,.17),transparent 43%),radial-gradient(ellipse at 100% 100%,rgba(146,102,210,.18),transparent 42%),linear-gradient(155deg,rgba(23,49,54,.88),rgba(10,21,32,.93) 53%,rgba(24,18,42,.9))!important;backdrop-filter:blur(34px) saturate(175%)!important;-webkit-backdrop-filter:blur(34px) saturate(175%)!important;box-shadow:0 30px 86px rgba(0,0,0,.49),0 0 48px rgba(71,190,177,.075),inset 0 1px 0 rgba(255,255,255,.14),inset 1px 0 0 rgba(255,255,255,.045)!important}
+.site-sidebar::after{height:2px!important;background:linear-gradient(90deg,transparent,rgba(112,223,207,.7),rgba(232,202,133,.62),rgba(182,154,244,.65),transparent)!important}
+.sidebar-brand-mark{border-color:rgba(112,223,207,.27)!important;background:linear-gradient(145deg,rgba(63,176,162,.23),rgba(62,43,91,.56))!important}
+.sidebar-brand-copy small,.sidebar-section-label{color:#abc0c2!important}
+.sidebar-link{min-height:49px;color:#c1cccf!important;font-size:11px}
+.sidebar-link:hover{color:#f5fffc!important;background:rgba(110,220,205,.1)!important;border-color:rgba(112,223,207,.18)!important;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.sidebar-link.active{border-color:rgba(112,223,207,.27)!important;background:linear-gradient(100deg,rgba(54,169,154,.25),rgba(128,91,184,.17))!important;box-shadow:0 10px 28px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.sidebar-link.active::before{background:linear-gradient(#a7f5e8,#e8ca85,#b69af4)!important;box-shadow:0 0 14px rgba(112,223,207,.55)!important}
+.sidebar-link-icon{color:#8fe4d6!important;background:rgba(77,177,163,.12)!important}
+.sidebar-link-indicator{background:#e8ca85!important;box-shadow:0 0 12px rgba(232,202,133,.75)!important}
+.sidebar-account{border-color:rgba(112,223,207,.17)!important}
+.sidebar-account-avatar{color:#a7f5e8!important;border-color:rgba(112,223,207,.25)!important;background:linear-gradient(145deg,rgba(63,176,162,.2),rgba(83,57,125,.3))!important}
+.sidebar-telegram{border-color:rgba(182,154,244,.22)!important;color:#d0c0fa!important;background:rgba(111,79,166,.14)!important}
+.sidebar-mobile-only{display:none!important}
+/* Glass surfaces and focus states shared by every route. */
+.auth-card,.chat-login-card,.profile-card,.configs-card,.dns-card,.game-card,.game-selector,.selected-game,.setting-item,.games-coming,.home-channel-panel,.home-module-card,.config-result,.dns-note,.connection-panel{border-color:rgba(111,222,207,.17)!important;background:linear-gradient(145deg,rgba(21,48,53,.81),rgba(10,21,33,.88) 65%,rgba(37,25,55,.77))!important;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%);box-shadow:0 23px 65px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.075)}
+.auth-card:hover,.profile-card:hover,.configs-card:hover,.dns-card:hover,.game-card:hover,.game-selector:hover,.setting-item:hover,.home-module-card:hover{border-color:rgba(119,231,213,.38)!important}
+.auth-card h1,.games-hero h1,.dns-hero h1,.settings-hero h1,.configs-hero h1,.profile-header h1{color:#f2fbf8!important}
+.auth-description,.games-hero>p,.dns-hero p,.settings-hero p,.configs-hero p,.profile-field small{color:#adbec1!important}
+.auth-label,.section-label,.games-label,.dns-label,.settings-label,.configs-label,.profile-header span{color:#70dfcf!important}
+.auth-logo,.games-hero-icon,.dns-hero-icon,.settings-hero-icon,.configs-icon,.profile-header-icon,.chat-login-icon,.feature-icon,.games-coming-icon,.dns-card-icon,.setting-icon,.selected-game-icon{border-color:rgba(112,223,207,.25)!important;color:#a7f5e8!important;background:linear-gradient(145deg,rgba(55,171,157,.2),rgba(118,81,170,.2))!important;box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 24px rgba(112,223,207,.08),inset 0 1px 0 rgba(255,255,255,.11)!important}
+.auth-submit,.profile-save,.configs-claim,.chat-input-area>button,.chat-login-card a{border-color:rgba(112,223,207,.42)!important;background:linear-gradient(115deg,#36b5a5 0%,#277d80 54%,#7657ac 100%)!important;box-shadow:0 13px 30px rgba(34,143,131,.23),0 0 24px rgba(160,121,222,.12),inset 0 1px 0 rgba(255,255,255,.16)!important}
+.input-wrapper,.profile-input,.games-search,.chat-input-wrap textarea,.config-result textarea{border-color:rgba(112,223,207,.18)!important;background:rgba(5,16,26,.76)!important;color:#effaf7!important}
+.input-wrapper:focus-within,.profile-input:focus-within,.games-search:focus-within,.chat-input-wrap textarea:focus{border-color:rgba(112,223,207,.5)!important;box-shadow:0 0 0 3px rgba(112,223,207,.1),0 0 24px rgba(112,223,207,.06)!important}
+input::placeholder,textarea::placeholder{color:#91a7a9!important}
+.configs-badge,.configs-next{border-color:rgba(232,202,133,.31)!important;color:#ffe8ad!important;background:rgba(151,115,53,.12)!important}
+.configs-badge svg,.configs-next svg{color:#e8ca85!important}
+@media(max-width:760px){.sidebar-mobile-only{display:flex!important}.sidebar-nav{grid-template-columns:repeat(8,minmax(0,1fr))!important}.sidebar-link{min-height:56px;gap:3px}.sidebar-link-label{font-size:7px}}
+@media(max-width:420px){.sidebar-link-label{font-size:6.5px}.sidebar-link-icon svg{width:15px;height:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Teal/gold/violet accents for the live chat and dense panels. */
+.chat-container{border-color:rgba(112,223,207,.2)!important;background:linear-gradient(145deg,rgba(18,47,51,.88),rgba(8,19,32,.94) 58%,rgba(28,21,48,.9))!important;box-shadow:0 35px 100px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.09),0 0 60px rgba(69,190,177,.08)!important}
+.chat-container::before{background:linear-gradient(90deg,transparent,rgba(112,223,207,.5),rgba(232,202,133,.4),rgba(182,154,244,.4),transparent)!important}
+.chat-container::after{background:rgba(100,185,173,.12)!important}
+.chat-header{border-bottom-color:rgba(112,223,207,.13)!important;background:linear-gradient(90deg,rgba(26,69,67,.45),rgba(22,27,45,.28))!important}
+.chat-header span,.chat-notice svg{color:#8de5d7!important}
+.chat-header h1,.chat-empty h3{color:#eefaf5!important}
+.chat-online{border-color:rgba(112,223,207,.22)!important;color:#b9f4e8!important;background:rgba(50,130,103,.13)!important}
+.chat-notice{border-bottom-color:rgba(112,223,207,.1)!important;color:#adbec1!important;background:rgba(8,23,31,.38)!important}
+.chat-messages{scrollbar-color:rgba(112,223,207,.45) transparent}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(112,223,207,.35)}
+.chat-avatar{border-color:rgba(112,223,207,.23)!important;color:#b2f6e8!important;background:linear-gradient(145deg,rgba(65,157,147,.24),rgba(30,31,56,.86))!important}
+.chat-meta strong{color:#d8f1eb!important}
+.chat-meta time{color:#9baeb1!important}
+.chat-bubble{border-color:rgba(112,223,207,.17)!important;color:#e2f2ed!important;background:linear-gradient(145deg,rgba(35,78,78,.65),rgba(17,35,48,.82))!important}
+.chat-message.mine .chat-bubble{border-color:rgba(182,154,244,.24)!important;color:#f0e9ff!important;background:linear-gradient(135deg,rgba(98,73,154,.44),rgba(40,47,79,.66))!important;box-shadow:0 12px 28px rgba(36,24,80,.2),inset 0 1px 0 rgba(255,255,255,.07)!important}
+.chat-empty svg{color:#e8ca85!important}
+.chat-input-area{border-top-color:rgba(112,223,207,.15)!important;background:linear-gradient(180deg,rgba(14,32,40,.72),rgba(7,17,28,.94))!important}
+.chat-input-wrap textarea{color:#ecfaf5!important}
+.chat-input-area>button{background:linear-gradient(120deg,#38b8a7,#317d83 55%,#7959b5)!important}
+.chat-login-card{border-color:rgba(112,223,207,.2)!important}
+.games-count svg,.game-card-footer svg{color:#70dfcf!important}
+.games-hero h1 span{color:#e8ca85!important;text-shadow:0 0 22px rgba(232,202,133,.16)}
+.game-badge{color:#ffe8ad!important;background:rgba(151,115,53,.18)!important}
+.settings-hero-icon,.selected-game-icon{color:#c3aaff!important}
+.settings-label{color:#8fe5d6!important}
+.profile-save,.auth-submit,.configs-claim{background:linear-gradient(115deg,#36b5a5 0%,#277d80 54%,#7657ac 100%)!important}

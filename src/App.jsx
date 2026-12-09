@@ -70,6 +70,7 @@ function Navbar() {
     { to: "/chat", label: "چت عمومی", icon: <MessageCircle size={18} />, authOnly: true },
     { to: "/settings", label: "تنظیمات گیم", icon: <SettingsIcon size={18} /> },
     { to: "/configs", label: "کانفیگ هفتگی", icon: <Package size={18} /> },
+    { to: "/profile", label: "پروفایل", icon: <UserRound size={18} />, authOnly: true, mobileOnly: true },
   ];
 
   const visibleItems = navItems.filter((item) => !item.authOnly || user);
@@ -113,7 +114,7 @@ function Navbar() {
             <Link
               key={item.to}
               to={item.to}
-              className={`sidebar-link${active ? " active" : ""}`}
+              className={`sidebar-link${active ? " active" : ""}${item.mobileOnly ? " sidebar-mobile-only" : ""}`}
               aria-current={active ? "page" : undefined}
             >
               <span className="sidebar-link-icon">{item.icon}</span>

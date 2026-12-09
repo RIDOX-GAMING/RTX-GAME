@@ -6,6 +6,7 @@ import {
   Sparkles,
   LoaderCircle,
   ImageOff,
+  ExternalLink,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
@@ -237,11 +238,8 @@ function GameCard({ game }) {
     game.image ||
     "/images/game-placeholder.svg";
 
-  return (
-    <Link
-      to={`/games/${game.slug}`}
-      className="game-card"
-    >
+  const cardContent = (
+    <div className="game-card-inner">
       <div className="game-image-wrap">
         <img
           src={image}
@@ -285,14 +283,16 @@ function GameCard({ game }) {
         </p>
 
         <div className="game-card-footer">
-          <span>
-            مشاهده بازی
-          </span>
-
-          <ArrowLeft size={17} />
+          <span>{game.downloadUrl ? "رفتن به صفحه بازی" : "مشاهده بازی"}</span>
+          {game.downloadUrl ? <ExternalLink size={16} /> : <ArrowLeft size={17} />}
         </div>
       </div>
-    </Link>
+    </div>
+  );
+
+  return game.downloadUrl ? (
+    <a href={game.downloadUrl} className="game-card" target="_blank" rel="noopener noreferrer">{cardContent}</a>
+  ) : (
+    <Link to={`/games/${game.slug}`} className="game-card">{cardContent}</Link>
   );
 }
-
