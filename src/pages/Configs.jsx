@@ -20,10 +20,10 @@ const sharedProfiles = [
 ];
 
 const starPositions = Array.from({ length: 54 }, (_, index) => ({
-  left: \`\${54 + ((index * 29) % 48)}%\`,
-  top: \`\${(index * 47) % 100}%\`,
-  delay: \`\${(index % 9) * 24}ms\`,
-  size: \`\${index % 5 === 0 ? 4 : index % 3 === 0 ? 3 : 2}px\`,
+  left: `${54 + ((index * 29) % 48)}%`,
+  top: `${(index * 47) % 100}%`,
+  delay: `${(index % 9) * 24}ms`,
+  size: `${index % 5 === 0 ? 4 : index % 3 === 0 ? 3 : 2}px`,
 }));
 
 export default function Configs() {
@@ -116,7 +116,7 @@ export default function Configs() {
   }
 
   return (
-    <main className={\`configs-page configs-redesign phase-\${phase}\`} dir="rtl">
+    <main className={`configs-page configs-redesign phase-${phase}`} dir="rtl">
       <div className="configs-background" aria-hidden="true" />
       <div className="configs-nebula configs-nebula-one" aria-hidden="true" />
       <div className="configs-nebula configs-nebula-two" aria-hidden="true" />
