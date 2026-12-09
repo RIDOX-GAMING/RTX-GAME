@@ -18,13 +18,13 @@ const innerOrbitWords = [
   "QU3ST","B00ST","N30N","V0ID","PL4Y","G A M E","SYST3M","ST3LLAR","SH1FT","V3CTOR","N3XUS",
 ];
 const escapeLetters = [
-  {letter:"R",sx:"16%",sy:"32%",tx:"30%",ty:"52%",delay:"0ms"},
-  {letter:"T",sx:"32%",sy:"14%",tx:"36%",ty:"52%",delay:"55ms"},
-  {letter:"X",sx:"78%",sy:"28%",tx:"42%",ty:"52%",delay:"110ms"},
-  {letter:"G",sx:"88%",sy:"52%",tx:"54%",ty:"52%",delay:"165ms"},
-  {letter:"A",sx:"80%",sy:"78%",tx:"60%",ty:"52%",delay:"220ms"},
-  {letter:"M",sx:"45%",sy:"90%",tx:"66%",ty:"52%",delay:"275ms"},
-  {letter:"E",sx:"12%",sy:"68%",tx:"72%",ty:"52%",delay:"330ms"},
+  {letter:"R",sx:"39%",sy:"39%",tx:"30%",ty:"52%",delay:"0ms"},
+  {letter:"T",sx:"49%",sy:"34%",tx:"36%",ty:"52%",delay:"55ms"},
+  {letter:"X",sx:"59%",sy:"40%",tx:"42%",ty:"52%",delay:"110ms"},
+  {letter:"G",sx:"61%",sy:"51%",tx:"54%",ty:"52%",delay:"165ms"},
+  {letter:"A",sx:"56%",sy:"63%",tx:"60%",ty:"52%",delay:"220ms"},
+  {letter:"M",sx:"45%",sy:"65%",tx:"66%",ty:"52%",delay:"275ms"},
+  {letter:"E",sx:"38%",sy:"53%",tx:"72%",ty:"52%",delay:"330ms"},
 ];
 
 function updateBrandMotion(event) {
