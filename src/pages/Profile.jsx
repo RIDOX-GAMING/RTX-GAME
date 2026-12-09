@@ -144,14 +144,14 @@ export default function Profile() {
 
     if (cleanUsername.length < 3) {
       setError(
-        "اسم کاربریت باید حداقل ۳ کاراکتر باشد."
+        "اسم کاربریت باید حداقل ۳ کاراکتر داشته باشه."
       );
       return;
     }
 
     if (cleanUsername.length > 24) {
       setError(
-        "اسم کاربریت نمی‌تواند بیشتر از ۲۴ کاراکتر باشد."
+        "اسم کاربریت نباید بیشتر از ۲۴ کاراکتر باشه."
       );
       return;
     }
@@ -382,7 +382,7 @@ export default function Profile() {
             onClick={logout}
           >
             <LogOut size={17} />
-            خروج از حساب
+            خروج از اکانت
           </button>
 
         </footer>
