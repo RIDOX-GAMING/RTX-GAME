@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Copy,
   Check,
@@ -7,11 +7,13 @@ import {
   Timer,
   ShieldCheck,
   LoaderCircle,
+  Sparkles,
+  ArrowLeft,
+  Stars,
 } from "lucide-react";
 
 import { supabase } from "../lib/supabase";
 import "./Configs.css";
-
 
 const sharedProfiles = [
   {
@@ -26,97 +28,64 @@ const sharedProfiles = [
   },
 ];
 
+const starPositions = Array.from({ length: 54 }, (_, index) => ({
+  left: \`\${54 + ((index * 29) % 48)}%\`,
+  top: \`\${(index * 47) % 100}%\`,
+  delay: \`\${(index % 9) * 24}ms\`,
+  size: \`\${index % 5 === 0 ? 4 : index % 3 === 0 ? 3 : 2}px\`,
+}));
+
 export default function Configs() {
   const [config, setConfig] = useState("");
   const [claimedAt, setClaimedAt] = useState("");
-  const [nextClaimAt, setNextClaimAt] =
-    useState("");
-
-  const [loading, setLoading] =
-    useState(false);
-
-  const [message, setMessage] =
-    useState("");
-
-  const [copied, setCopied] =
-    useState(false);
+  const [nextClaimAt, setNextClaimAt] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
   const [sharedCopied, setSharedCopied] = useState("");
   const [sharedCopyError, setSharedCopyError] = useState("");
+  const [phase, setPhase] = useState("intro");
+
+  useEffect(() => {
+    if (phase !== "entering") return undefined;
+    const transitionTimer = window.setTimeout(() => setPhase("reveal"), 1120);
+    return () => window.clearTimeout(transitionTimer);
+  }, [phase]);
 
   async function claimConfig() {
-    if (loading) return;
+    if (loading || phase === "entering") return;
 
     setLoading(true);
     setMessage("");
     setCopied(false);
+    setSharedCopied("");
+    setSharedCopyError("");
 
     try {
-      const {
-        data,
-        error,
-      } = await supabase.rpc(
-        "claim_weekly_config"
-      );
+      const { data, error } = await supabase.rpc("claim_weekly_config");
+      if (error) throw error;
 
-      if (error) {
-        throw error;
-      }
-
-      const result =
-        Array.isArray(data)
-          ? data[0]
-          : data;
-
-      if (!result) {
-        throw new Error(
-          "پاسخ نامعتبر از سرور."
-        );
-      }
+      const result = Array.isArray(data) ? data[0] : data;
+      if (!result) throw new Error("پاسخ سرور درست نبود.");
 
       if (!result.allowed) {
         setConfig("");
-
-        if (result.claimed_at) {
-          setClaimedAt(
-            result.claimed_at
-          );
-        }
-
-        if (result.next_claim_at) {
-          setNextClaimAt(
-            result.next_claim_at
-          );
-        }
-
-        setMessage(
-          "این هفته قبلاً کانفیگ خودت را دریافت کرده‌ای."
-        );
-
+        if (result.claimed_at) setClaimedAt(result.claimed_at);
+        if (result.next_claim_at) setNextClaimAt(result.next_claim_at);
+        setMessage("این هفته کانفیگتو گرفتی؛ دریافت بعدی بعد از زمان مشخص‌شده باز می‌شه.");
+        setPhase("locked");
         return;
       }
 
       setConfig(result.config || "");
-
-      setClaimedAt(
-        result.claimed_at || ""
-      );
-
-      setNextClaimAt(
-        result.next_claim_at || ""
-      );
-
-      setMessage(
-        "کانفیگ این هفته با موفقیت فعال شد."
-      );
+      setClaimedAt(result.claimed_at || "");
+      setNextClaimAt(result.next_claim_at || "");
+      setMessage("دریافت این هفته برات ثبت شد.");
+      setPhase("entering");
     } catch (error) {
-      console.error(
-        "Weekly config error:",
-        error
-      );
-
-      setMessage(
-        "دریافت کانفیگ انجام نشد. دوباره تلاش کن."
-      );
+      console.error("Weekly config error:", error);
+      setMessage(error?.message || "دریافت کانفیگ انجام نشد. یه بار دیگه امتحان کن.");
+      setPhase("intro");
     } finally {
       setLoading(false);
     }
@@ -124,22 +93,13 @@ export default function Configs() {
 
   async function copyConfig() {
     if (!config) return;
-
     try {
-      await navigator.clipboard.writeText(
-        config
-      );
-
+      await navigator.clipboard.writeText(config);
       setCopied(true);
-
-      setTimeout(() => {
-        setCopied(false);
-      }, 1800);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch (error) {
-      console.error(
-        "Config copy error:",
-        error
-      );
+      console.error("Config copy error:", error);
+      setMessage("کپی خودکار کار نکرد؛ متن کانفیگ رو دستی انتخاب کن.");
     }
   }
 
@@ -151,7 +111,7 @@ export default function Configs() {
       window.setTimeout(() => setSharedCopied((current) => current === id ? "" : current), 1700);
     } catch (error) {
       console.error("Shared config copy error:", error);
-      setSharedCopyError("کپی خودکار در این مرورگر در دسترس نیست؛ صفحه را با HTTPS باز کن.");
+      setSharedCopyError("کپی خودکار توی این مرورگر در دسترس نیست؛ صفحه رو با HTTPS باز کن.");
     }
   }
 
@@ -161,246 +121,141 @@ export default function Configs() {
 
   function formatDate(value) {
     if (!value) return "";
-
-    return new Date(value).toLocaleString(
-      "fa-IR",
-      {
-        dateStyle: "medium",
-        timeStyle: "short",
-      }
-    );
+    return new Date(value).toLocaleString("fa-IR", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    });
   }
 
   return (
-    <main
-      className="configs-page"
-      dir="rtl"
-    >
-      <div className="configs-background" />
+    <main className={\`configs-page configs-redesign phase-\${phase}\`} dir="rtl">
+      <div className="configs-background" aria-hidden="true" />
+      <div className="configs-nebula configs-nebula-one" aria-hidden="true" />
+      <div className="configs-nebula configs-nebula-two" aria-hidden="true" />
 
-      <section className="configs-hero">
-
-        <div className="configs-icon">
-          <ShieldCheck size={35} />
-        </div>
-
-        <span className="configs-label">
-          RTX GAME / WEEKLY CONFIG
-        </span>
-
-        <h1>
-          کانفیگ هفتگی
-        </h1>
-
-        <p>
-          دو کانفیگ Trojan این هفته را دریافت کن؛ هرکدام را جداگانه یا هر دو را یکجا کپی کن.
-        </p>
-
-      </section>
-
-      <section className="configs-card">
-
-        <div className="configs-top">
-
-          <div>
-            <span>
-              RTX GAME / WEEKLY DROP
-            </span>
-
-            <h2>
-              RTX GAME · Weekly Nodes
-            </h2>
+      {phase !== "reveal" ? (
+        <section className="configs-gate-screen">
+          <div className="configs-gate-orbit" aria-hidden="true">
+            <span className="gate-orbit-ring gate-ring-one" />
+            <span className="gate-orbit-ring gate-ring-two" />
+            <span className="gate-orbit-core"><ShieldCheck size={36} /></span>
+            <i className="gate-orbit-star star-a" />
+            <i className="gate-orbit-star star-b" />
+            <i className="gate-orbit-star star-c" />
+            <i className="gate-orbit-star star-d" />
           </div>
 
-          <div className="configs-badge">
-            <LockKeyhole size={15} />
-            ۲ کانفیگ فعال
-          </div>
-
-        </div>
-
-        <div className="configs-info-grid">
-
-          <div className="configs-info">
-            <Timer size={17} />
-
-            <div>
-              <strong>
-                پروفایل‌های این هفته
-              </strong>
-
-              <span>
-                دو اتصال آماده برای استفاده
-              </span>
-            </div>
-          </div>
-
-          <div className="configs-info">
-            <Download size={17} />
-
-            <div>
-              <strong>
-                نوع اتصال
-              </strong>
-
-              <span>
-                Trojan / TLS / WebSocket
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-        <div className="weekly-configs-heading">
-          <div>
-            <span>ACTIVE WEEKLY NODES / 02</span>
-            <h3>کانفیگ‌های این هفته</h3>
-            <p>دو مسیر اتصال؛ هر کدام را جدا یا هر دو را با هم کپی کن.</p>
-          </div>
-          <span className="weekly-live-badge"><i /> ONLINE SET</span>
-        </div>
-
-        <div className="weekly-configs-grid">
-          {sharedProfiles.map((profile, index) => (
-            <article className="weekly-config-card" key={profile.id}>
-              <div className="weekly-config-card-head">
-                <span className="weekly-config-number">0{index + 1}</span>
-                <span className="weekly-config-protocol">TROJAN <i /> TLS / WS</span>
-                <span className="weekly-config-signal" />
-              </div>
-              <h3>{profile.title}</h3>
-              <code className="weekly-config-value" dir="ltr">{profile.value}</code>
-              <button
-                type="button"
-                className="weekly-config-copy"
-                onClick={() => copySharedProfile(profile.value, profile.id)}
-              >
-                {sharedCopied === profile.id ? <><Check size={16} /> کپی شد</> : <><Copy size={16} /> کپی این کانفیگ</>}
+          {phase === "locked" ? (
+            <div className="configs-gate-copy">
+              <span className="configs-label">RTX GAME / WEEKLY DROP</span>
+              <h1>این هفته سهمت رو گرفتی!</h1>
+              <p>برای هر حساب، دریافت کانفیگ هفته‌ای یه باره. دفعه‌ی بعد رو هم اینجا می‌بینی:</p>
+              {nextClaimAt && <div className="configs-gate-date"><Timer size={17} /> {formatDate(nextClaimAt)}</div>}
+              <button type="button" className="configs-gate-button configs-gate-back" onClick={() => { setMessage(""); setPhase("intro"); }}>
+                <ArrowLeft size={17} /> باشه، برگشت
               </button>
+            </div>
+          ) : (
+            <div className="configs-gate-copy">
+              <span className="configs-label">RTX GAME / WEEKLY DROP</span>
+              <h1>کانفیگ رایگانت آماده‌ست؟</h1>
+              <p>یه دکمه بزن تا کانفیگ این هفته رو بگیری. هر حساب، هفته‌ای فقط یه بار می‌تونه دریافتش کنه.</p>
+
+              <button type="button" className="configs-gate-button" onClick={claimConfig} disabled={loading}>
+                {loading ? (
+                  <><LoaderCircle className="configs-spin" size={20} /> داریم حسابت رو بررسی می‌کنیم...</>
+                ) : (
+                  <><Sparkles size={20} /> دریافت کانفیگ رایگان <ArrowLeft size={18} /></>
+                )}
+              </button>
+              <div className="configs-gate-foot"><LockKeyhole size={14} /> محدودیت هفتگی برای هر حساب کاربری</div>
+              {message && <div className="configs-message warning" role="alert">{message}</div>}
+            </div>
+          )}
+        </section>
+      ) : (
+        <section className="configs-reveal-screen">
+          <header className="configs-reveal-heading">
+            <div className="configs-reveal-emblem"><Sparkles size={23} /></div>
+            <span className="configs-label">RTX GAME / YOUR WEEKLY DROP</span>
+            <h1>کانفیگ‌هات آماده‌ن!</h1>
+            <p>این هفته دریافتت ثبت شده؛ کانفیگ‌هات رو از همین‌جا بردار و کپی کن.</p>
+            <div className="configs-reveal-status"><i /> دریافت این هفته ثبت شد</div>
+          </header>
+
+          {config && (
+            <article className="configs-personal-card">
+              <div className="configs-personal-head">
+                <div>
+                  <span>YOUR ACCOUNT CONFIG</span>
+                  <h2>کانفیگ اختصاصی حسابت</h2>
+                </div>
+                <span className="configs-personal-badge"><ShieldCheck size={14} /> فعال</span>
+              </div>
+              <textarea value={config} readOnly spellCheck="false" aria-label="کانفیگ اختصاصی حساب" />
+              <div className="configs-personal-actions">
+                <button type="button" onClick={copyConfig}>
+                  {copied ? <><Check size={16} /> کپی شد</> : <><Copy size={16} /> کپی کانفیگ</>}
+                </button>
+                {claimedAt && <small>دریافت: {formatDate(claimedAt)}</small>}
+              </div>
             </article>
+          )}
+
+          <div className="configs-shared-heading">
+            <div>
+              <span>THIS WEEK · 02 CONNECTIONS</span>
+              <h2>کانفیگ‌های این هفته</h2>
+              <p>این دوتا هم آماده‌ان؛ هر کدوم رو خواستی جدا کپی کن.</p>
+            </div>
+            <span className="configs-shared-count">۲ اتصال</span>
+          </div>
+
+          <div className="configs-weekly-grid">
+            {sharedProfiles.map((profile, index) => (
+              <article className="configs-weekly-card" key={profile.id}>
+                <div className="configs-weekly-card-top">
+                  <span className="configs-weekly-number">0{index + 1}</span>
+                  <span className="configs-weekly-protocol">TROJAN <i /> TLS / WS</span>
+                  <span className="configs-weekly-pulse" />
+                </div>
+                <h3>{profile.title}</h3>
+                <code className="configs-weekly-value" dir="ltr">{profile.value}</code>
+                <button type="button" className="configs-weekly-copy" onClick={() => copySharedProfile(profile.value, profile.id)}>
+                  {sharedCopied === profile.id ? <><Check size={16} /> کپی شد</> : <><Copy size={16} /> کپی این کانفیگ</>}
+                </button>
+              </article>
+            ))}
+          </div>
+
+          <button type="button" className="configs-copy-all" onClick={copyAllSharedProfiles}>
+            {sharedCopied === "all" ? <><Check size={17} /> هر دو تا کپی شدن</> : <><Copy size={17} /> کپی هر دو کانفیگ با هم</>}
+          </button>
+          {sharedCopyError && <div className="configs-message warning" role="alert">{sharedCopyError}</div>}
+
+          <div className="configs-reveal-footer">
+            <span><Timer size={15} /> دریافت بعدی: {nextClaimAt ? formatDate(nextClaimAt) : "هفته‌ی بعد"}</span>
+            <span><LockKeyhole size={14} /> هر حساب، هفته‌ای یه دریافت</span>
+          </div>
+        </section>
+      )}
+
+      {phase === "entering" && (
+        <div className="configs-star-curtain" aria-hidden="true">
+          <div className="configs-star-wave" />
+          {starPositions.map((star, index) => (
+            <i
+              key={index}
+              style={{
+                left: star.left,
+                top: star.top,
+                "--star-delay": star.delay,
+                "--star-size": star.size,
+              }}
+            />
           ))}
         </div>
-
-        <button type="button" className="weekly-copy-all" onClick={copyAllSharedProfiles}>
-          {sharedCopied === "all" ? <><Check size={17} /> هر دو کانفیگ کپی شدند</> : <><Copy size={17} /> کپی یکجای هر دو کانفیگ</>}
-        </button>
-        {sharedCopyError && <div className="configs-message warning" role="alert">{sharedCopyError}</div>}
-
-        <div className="configs-claim-divider"><span>دریافت کانفیگ اختصاصی حساب</span></div>
-        <p className="configs-claim-hint">این بخش همان دریافت هفتگی اختصاصی حساب کاربری است.</p>
-
-        <button
-          type="button"
-          className="configs-claim"
-          onClick={claimConfig}
-          disabled={loading}
-        >
-          {loading ? (
-            <>
-              <LoaderCircle className="configs-spin" />
-              در حال بررسی...
-            </>
-          ) : (
-            <>
-              <Download size={18} />
-              دریافت کانفیگ این هفته
-            </>
-          )}
-        </button>
-
-        {message && (
-          <div
-            className={`configs-message ${
-              config
-                ? "success"
-                : "warning"
-            }`}
-          >
-            {message}
-          </div>
-        )}
-
-        {config && (
-          <div className="config-result">
-
-            <div className="config-result-head">
-              <div>
-                <span>
-                  YOUR WEEKLY CONFIG
-                </span>
-
-                <h3>
-                  کانفیگ فعال
-                </h3>
-              </div>
-
-              <button
-                type="button"
-                onClick={copyConfig}
-              >
-                {copied ? (
-                  <>
-                    <Check size={16} />
-                    کپی شد
-                  </>
-                ) : (
-                  <>
-                    <Copy size={16} />
-                    کپی
-                  </>
-                )}
-              </button>
-            </div>
-
-            <textarea
-              value={config}
-              readOnly
-              spellCheck="false"
-            />
-
-            <div className="config-dates">
-              {claimedAt && (
-                <span>
-                  دریافت:
-                  {" "}
-                  {formatDate(
-                    claimedAt
-                  )}
-                </span>
-              )}
-
-              {nextClaimAt && (
-                <span>
-                  دریافت بعدی:
-                  {" "}
-                  {formatDate(
-                    nextClaimAt
-                  )}
-                </span>
-              )}
-            </div>
-
-          </div>
-        )}
-
-        {!config &&
-          nextClaimAt && (
-            <div className="configs-next">
-              <Timer size={17} />
-
-              دریافت بعدی شما:
-              {" "}
-              <strong>
-                {formatDate(
-                  nextClaimAt
-                )}
-              </strong>
-            </div>
-          )}
-
-      </section>
-
-
+      )}
     </main>
   );
 }
