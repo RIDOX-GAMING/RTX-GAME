@@ -78,34 +78,45 @@ export default function Home() {
 
         <div
           className="home-hero-stage home-brand-stage"
-          aria-label="نمای متحرک نام RTX GAME"
+          aria-label="هویت متحرک RTX GAME؛ حرکت موس حروف را از مدار زحل به نوشته تبدیل می‌کند"
+          tabIndex={0}
           onPointerMove={updateBrandMotion}
           onPointerLeave={resetBrandMotion}
         >
           <div className="brand-cursor-glow" aria-hidden="true" />
-          <div className="brand-floor-grid" aria-hidden="true" />
-          <div className="brand-orbit brand-orbit-one" aria-hidden="true"><i /></div>
-          <div className="brand-orbit brand-orbit-two" aria-hidden="true"><i /></div>
-          <div className="brand-orbit brand-orbit-three" aria-hidden="true"><i /></div>
-          <div className="brand-energy-ring" aria-hidden="true" />
-          <div className="brand-particles" aria-hidden="true">
+          <div className="brand-starfield" aria-hidden="true">
             <i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i />
           </div>
-          <div className="brand-title-wrap">
-            <span className="brand-eyebrow"><span /> GAMING NETWORK <span /></span>
-            <h2 className="brand-title" dir="ltr" aria-label="RTX GAME">
-              <span className="brand-rtx">RTX</span>
-              <span className="brand-game">GAME</span>
-            </h2>
-            <div className="brand-title-rule"><i /><span>PLAY · CONNECT · EXPLORE</span><i /></div>
-            <div className="brand-status-line">
-              <span className="brand-status-dot" />
-              <span>YOUR GAMING SPACE</span>
-              <Sparkles size={13} />
-            </div>
+          <div className="brand-saturn-planet" aria-hidden="true">
+            <span className="planet-light" />
+            <span className="planet-crater crater-one" />
+            <span className="planet-crater crater-two" />
           </div>
-          <div className="brand-corner brand-corner-left" aria-hidden="true">RTX / 001</div>
-          <div className="brand-corner brand-corner-right" aria-hidden="true">EST. GAMING</div>
+          <div className="brand-saturn-ring brand-ring-back" aria-hidden="true" />
+          <div className="brand-saturn-ring brand-ring-mid" aria-hidden="true" />
+          <div className="brand-saturn-ring brand-ring-front" aria-hidden="true" />
+          <div className="brand-ring-glint" aria-hidden="true" />
+          <div className="brand-letter-field" aria-hidden="true">
+            <span className="brand-fragment">R</span>
+            <span className="brand-fragment">T</span>
+            <span className="brand-fragment">X</span>
+            <span className="brand-fragment brand-fragment-gap">G</span>
+            <span className="brand-fragment">A</span>
+            <span className="brand-fragment">M</span>
+            <span className="brand-fragment">E</span>
+          </div>
+          <div className="brand-micro-orbit orbit-micro-one" aria-hidden="true">RTX · GAME · PLAY</div>
+          <div className="brand-micro-orbit orbit-micro-two" aria-hidden="true">CONNECT / EXPLORE</div>
+          <div className="brand-orbit-node node-one" aria-hidden="true" />
+          <div className="brand-orbit-node node-two" aria-hidden="true" />
+          <div className="brand-orbit-node node-three" aria-hidden="true" />
+          <div className="brand-stage-caption">
+            <span className="brand-stage-caption-dot" />
+            <span>MOVE CURSOR TO ALIGN</span>
+            <Sparkles size={13} />
+          </div>
+          <div className="brand-corner brand-corner-left" aria-hidden="true">ORBIT / 001</div>
+          <div className="brand-corner brand-corner-right" aria-hidden="true">RTX SYSTEM</div>
         </div>
       </section>
 
