@@ -118,7 +118,7 @@ export default function Profile() {
       );
 
       setError(
-        "دریافت اطلاعات پروفایل با مشکل مواجه شد."
+        "پروفایلت لود نشد؛ یه بار دیگه امتحان کن."
       );
     } finally {
       setLoading(false);
@@ -144,14 +144,14 @@ export default function Profile() {
 
     if (cleanUsername.length < 3) {
       setError(
-        "نام کاربری باید حداقل ۳ کاراکتر باشد."
+        "اسم کاربریت باید حداقل ۳ کاراکتر باشد."
       );
       return;
     }
 
     if (cleanUsername.length > 24) {
       setError(
-        "نام کاربری نمی‌تواند بیشتر از ۲۴ کاراکتر باشد."
+        "اسم کاربریت نمی‌تواند بیشتر از ۲۴ کاراکتر باشد."
       );
       return;
     }
@@ -189,7 +189,7 @@ export default function Profile() {
       );
 
       setError(
-        "ذخیره پروفایل انجام نشد. دوباره تلاش کنید."
+        "تغییرات ذخیره نشدن؛ دوباره امتحان کن."
       );
     } finally {
       setSaving(false);
@@ -212,7 +212,7 @@ export default function Profile() {
           <LoaderCircle size={32} />
 
           <span>
-            در حال بارگذاری پروفایل...
+            داریم پروفایلت رو میاریم...
           </span>
         </div>
       </main>
@@ -237,7 +237,7 @@ export default function Profile() {
 
           <div>
             <span>RTX GAME</span>
-            <h1>پروفایل کاربری</h1>
+            <h1>پروفایل تو</h1>
           </div>
 
         </header>
@@ -267,11 +267,11 @@ export default function Profile() {
               onClick={changeAvatar}
             >
               <RefreshCw size={15} />
-              تغییر آواتار
+              عوض کردن آواتار
             </button>
 
             <small>
-              آواتار به‌صورت تصادفی انتخاب می‌شود
+              یه آواتار تصادفی برات انتخاب می‌شه
             </small>
 
           </div>
@@ -286,7 +286,7 @@ export default function Profile() {
             <div className="profile-field">
 
               <label>
-                نام کاربری
+                اسم کاربریت
               </label>
 
               <div className="profile-input">
@@ -304,7 +304,7 @@ export default function Profile() {
                     setError("");
                   }}
                   maxLength={24}
-                  placeholder="نام کاربری"
+                  placeholder="اسم کاربریت"
                   autoComplete="username"
                 />
 
@@ -315,7 +315,7 @@ export default function Profile() {
             <div className="profile-field">
 
               <label>
-                ایمیل حساب
+                ایمیل اکانت
               </label>
 
               <div className="profile-input disabled">
@@ -332,7 +332,7 @@ export default function Profile() {
               </div>
 
               <small>
-                ایمیل از اطلاعات حساب شما دریافت می‌شود.
+                ایمیل از اطلاعات اکانتت میاد و اینجا قابل تغییر نیست.
               </small>
 
             </div>
@@ -346,7 +346,7 @@ export default function Profile() {
             {saved && (
               <div className="profile-success">
                 <CheckCircle2 size={17} />
-                پروفایل با موفقیت ذخیره شد.
+                پروفایلت ذخیره شد!
               </div>
             )}
 
@@ -358,7 +358,7 @@ export default function Profile() {
               {saving ? (
                 <>
                   <LoaderCircle className="profile-spin" />
-                  در حال ذخیره...
+                  داریم ذخیره می‌کنیم...
                 </>
               ) : (
                 <>
