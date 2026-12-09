@@ -64,12 +64,12 @@ function Navbar() {
   const { user, loading } = useAuth();
 
   const navItems = [
-    { to: "/", label: "خانه", icon: <HomeIcon size={18} /> },
+    { to: "/", label: "خونه", icon: <HomeIcon size={18} /> },
     { to: "/games", label: "بازی‌ها", icon: <Gamepad2 size={18} /> },
-    { to: "/dns", label: "آزمایشگاه DNS", icon: <Globe size={18} /> },
-    { to: "/chat", label: "چت عمومی", icon: <MessageCircle size={18} />, authOnly: true },
-    { to: "/settings", label: "تنظیمات گیم", icon: <SettingsIcon size={18} /> },
-    { to: "/configs", label: "کانفیگ هفتگی", icon: <Package size={18} /> },
+    { to: "/dns", label: "تست اتصال", icon: <Globe size={18} /> },
+    { to: "/chat", label: "چت", icon: <MessageCircle size={18} />, authOnly: true },
+    { to: "/settings", label: "ترفندهای گیم", icon: <SettingsIcon size={18} /> },
+    { to: "/configs", label: "کانفیگ رایگان", icon: <Package size={18} /> },
     { to: "/profile", label: "پروفایل", icon: <UserRound size={18} />, authOnly: true, mobileOnly: true },
   ];
 
@@ -101,7 +101,7 @@ function Navbar() {
 
       <div className="sidebar-section-label">
         <span className="sidebar-pulse" />
-        فضای اصلی
+        بخش‌های سایت
       </div>
 
       <nav className="sidebar-nav">
@@ -139,19 +139,19 @@ function Navbar() {
       <div className="sidebar-spacer" />
 
       <div className="sidebar-account">
-        <span className="sidebar-section-label">حساب کاربری</span>
+        <span className="sidebar-section-label">حساب تو</span>
         {!loading && user ? (
           <>
             <Link to="/profile" className="sidebar-account-link">
               <span className="sidebar-account-avatar"><UserRound size={17} /></span>
               <span className="sidebar-account-text">
                 <strong>پروفایل من</strong>
-                <small>مدیریت حساب</small>
+                <small>مدیریت اکانت</small>
               </span>
             </Link>
             <button type="button" className="sidebar-logout" onClick={logout}>
               <LogOut size={16} />
-              خروج از حساب
+              خروج
             </button>
           </>
         ) : !loading ? (
@@ -215,7 +215,7 @@ export default function App() {
                 <img src="/logo.png" alt="RTX GAME" className="footer-logo" />
                 <div>
                   <strong>RTX GAME</strong>
-                  <span>ساخته‌شده برای کامیونیتی گیمرها</span>
+                  <span>برای این ساختیمش که گیمرها راحت‌تر دور هم جمع شن</span>
                 </div>
               </div>
               <span className="footer-copy">© RTX GAME</span>
