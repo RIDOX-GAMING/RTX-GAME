@@ -193,8 +193,7 @@ export default function Configs() {
         </h1>
 
         <p>
-          هر کاربر در هر هفته یک بار
-          می‌تواند کانفیگ فعال را دریافت کند.
+          دو کانفیگ Trojan این هفته را دریافت کن؛ هرکدام را جداگانه یا هر دو را یکجا کپی کن.
         </p>
 
       </section>
@@ -205,17 +204,17 @@ export default function Configs() {
 
           <div>
             <span>
-              CURRENT RELEASE
+              RTX GAME / WEEKLY DROP
             </span>
 
             <h2>
-              RTX GAME Config
+              RTX GAME · Weekly Nodes
             </h2>
           </div>
 
           <div className="configs-badge">
             <LockKeyhole size={15} />
-            یک بار در هفته
+            ۲ کانفیگ فعال
           </div>
 
         </div>
@@ -227,11 +226,11 @@ export default function Configs() {
 
             <div>
               <strong>
-                محدودیت دریافت
+                پروفایل‌های این هفته
               </strong>
 
               <span>
-                هر کاربر هفته‌ای یک دریافت
+                دو اتصال آماده برای استفاده
               </span>
             </div>
           </div>
@@ -241,16 +240,54 @@ export default function Configs() {
 
             <div>
               <strong>
-                نوع
+                نوع اتصال
               </strong>
 
               <span>
-                VLESS / Reality
+                Trojan / TLS / WebSocket
               </span>
             </div>
           </div>
 
         </div>
+
+        <div className="weekly-configs-heading">
+          <div>
+            <span>ACTIVE WEEKLY NODES / 02</span>
+            <h3>کانفیگ‌های این هفته</h3>
+            <p>دو مسیر اتصال؛ هر کدام را جدا یا هر دو را با هم کپی کن.</p>
+          </div>
+          <span className="weekly-live-badge"><i /> ONLINE SET</span>
+        </div>
+
+        <div className="weekly-configs-grid">
+          {sharedProfiles.map((profile, index) => (
+            <article className="weekly-config-card" key={profile.id}>
+              <div className="weekly-config-card-head">
+                <span className="weekly-config-number">0{index + 1}</span>
+                <span className="weekly-config-protocol">TROJAN <i /> TLS / WS</span>
+                <span className="weekly-config-signal" />
+              </div>
+              <h3>{profile.title}</h3>
+              <code className="weekly-config-value" dir="ltr">{profile.value}</code>
+              <button
+                type="button"
+                className="weekly-config-copy"
+                onClick={() => copySharedProfile(profile.value, profile.id)}
+              >
+                {sharedCopied === profile.id ? <><Check size={16} /> کپی شد</> : <><Copy size={16} /> کپی این کانفیگ</>}
+              </button>
+            </article>
+          ))}
+        </div>
+
+        <button type="button" className="weekly-copy-all" onClick={copyAllSharedProfiles}>
+          {sharedCopied === "all" ? <><Check size={17} /> هر دو کانفیگ کپی شدند</> : <><Copy size={17} /> کپی یکجای هر دو کانفیگ</>}
+        </button>
+        {sharedCopyError && <div className="configs-message warning" role="alert">{sharedCopyError}</div>}
+
+        <div className="configs-claim-divider"><span>دریافت کانفیگ اختصاصی حساب</span></div>
+        <p className="configs-claim-hint">این بخش همان دریافت هفتگی اختصاصی حساب کاربری است.</p>
 
         <button
           type="button"
@@ -363,37 +400,7 @@ export default function Configs() {
 
       </section>
 
-      <section className="shared-configs-section">
-        <div className="shared-configs-heading">
-          <div>
-            <span>RTX GAME / SHARED PROFILES</span>
-            <h2>پروفایل‌های اتصال</h2>
-            <p>هر پروفایل را جداگانه کپی کن یا هر دو را با یک دکمه بردار.</p>
-          </div>
-          <span className="shared-configs-count">02 PROFILES</span>
-        </div>
-        <div className="shared-configs-grid">
-          {sharedProfiles.map((profile, index) => (
-            <article className="shared-config-card" key={profile.id}>
-              <div className="shared-config-card-top">
-                <span className="shared-config-index">0{index + 1}</span>
-                <span className="shared-config-protocol">TROJAN / TLS</span>
-                <span className="shared-config-indicator" />
-              </div>
-              <h3>{profile.title}</h3>
-              <div className="shared-config-preview" dir="ltr">{profile.value}</div>
-              <button type="button" className="shared-config-copy" onClick={() => copySharedProfile(profile.value, profile.id)}>
-                {sharedCopied === profile.id ? "کپی شد ✓" : "کپی این پروفایل"}
-              </button>
-            </article>
-          ))}
-        </div>
-        <button type="button" className="copy-all-configs" onClick={copyAllSharedProfiles}>
-          {sharedCopied === "all" ? "هر دو پروفایل کپی شدند ✓" : "کپی یکجای هر دو پروفایل"}
-        </button>
-        {sharedCopyError && <div className="configs-message warning" role="alert">{sharedCopyError}</div>}
-        <p className="shared-configs-footnote">این پروفایل‌ها مستقل از دریافت هفتگی هستند.</p>
-      </section>
+
     </main>
   );
 }
