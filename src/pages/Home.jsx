@@ -32,8 +32,8 @@ function updateBrandMotion(event) {
   const rect = event.currentTarget.getBoundingClientRect();
   const x = Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));
   const y = Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height));
-  event.currentTarget.style.setProperty("--pointer-x",\`\${(x*100).toFixed(1)}%\`);
-  event.currentTarget.style.setProperty("--pointer-y",\`\${(y*100).toFixed(1)}%\`);
+  event.currentTarget.style.setProperty("--pointer-x",`${(x*100).toFixed(1)}%`);
+  event.currentTarget.style.setProperty("--pointer-y",`${(y*100).toFixed(1)}%`);
 }
 function resetBrandMotion(event) {
   event.currentTarget.style.setProperty("--pointer-x","50%");
@@ -42,14 +42,14 @@ function resetBrandMotion(event) {
 
 function WordOrbit({words,className,radius}) {
   return (
-    <div className={\`brand-word-orbit \${className}\`} aria-hidden="true">
+    <div className={`brand-word-orbit ${className}`} aria-hidden="true">
       {words.map((word,index)=>{
         const angle=(360/words.length)*index;
-        return <span key={\`\${word}-\${index}\`} style={{
-          "--orbit-angle":\`\${angle}deg\`,
-          "--orbit-counter-angle":\`\${-angle}deg\`,
+        return <span key={`${word}-${index}`} style={{
+          "--orbit-angle":`${angle}deg`,
+          "--orbit-counter-angle":`${-angle}deg`,
           "--orbit-radius":radius,
-          "--word-delay":\`\${-(index%12)*.42}s\`,
+          "--word-delay":`${-(index%12)*.42}s`,
         }}>{word}</span>;
       })}
     </div>
@@ -126,7 +126,7 @@ export default function Home() {
       </section>
 
       <section className="home-modules" aria-label="دسترسی سریع به بخش‌های سایت">
-        {sections.map((section,index)=><Link to={section.to} className={\`home-module-card tone-\${section.tone}\`} key={section.tag}>
+        {sections.map((section,index)=><Link to={section.to} className={`home-module-card tone-${section.tone}`} key={section.tag}>
           <span className="home-module-index">0{index+1}</span><span className="home-module-icon">{section.icon}</span>
           <span className="home-module-tag">{section.tag}</span><strong>{section.title}</strong><small>{section.subtitle}</small>
           <span className="home-module-arrow"><ArrowLeft size={16}/></span>
