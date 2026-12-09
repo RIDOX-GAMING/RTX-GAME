@@ -350,7 +350,7 @@ export default function Chat() {
           <LoaderCircle size={30} />
 
           <span>
-            در حال بارگذاری چت...
+            داریم چت رو باز می‌کنیم...
           </span>
         </div>
       </main>
@@ -358,7 +358,7 @@ export default function Chat() {
   }
 
   /* -----------------------------
-     کاربر لاگین نیست
+     اول باید وارد اکانتت بشی
   ----------------------------- */
 
   if (!user) {
@@ -378,18 +378,18 @@ export default function Chat() {
           </span>
 
           <h1>
-            برای ورود به چت
+            برای اومدن توی چت
             <br />
-            ابتدا وارد حساب شوید
+            اول وارد اکانتت شو
           </h1>
 
           <p>
             چت عمومی RTX GAME فقط برای
-            کاربران ثبت‌نام‌شده فعال است.
+            کاربرای عضو فعاله.
           </p>
 
           <a href="/login">
-            ورود به حساب
+            ورود به اکانت
           </a>
 
         </div>
@@ -441,8 +441,8 @@ export default function Chat() {
           <Trash2 size={15} />
 
           <span>
-            پیام‌های این چت برای سبک‌تر ماندن
-            سرویس، به‌صورت دوره‌ای پاک می‌شوند.
+            پیام‌های این چت برای اینکه سرویس سبک بمونه
+            هر چند وقت یه بار پاک می‌شن.
           </span>
         </div>
 
@@ -456,11 +456,11 @@ export default function Chat() {
               <MessageCircle size={35} />
 
               <h3>
-                هنوز پیامی ارسال نشده
+                هنوز کسی چیزی نگفته
               </h3>
 
               <p>
-                اولین پیام را شما بفرستید!
+                تو اولین پیام رو بفرست!
               </p>
 
             </div>
@@ -496,7 +496,7 @@ export default function Chat() {
                   event.target.value
                 )
               }
-              placeholder="پیامت رو بنویس..."
+              placeholder="یه چیزی بنویس..."
               maxLength={500}
               rows={1}
               disabled={sending}

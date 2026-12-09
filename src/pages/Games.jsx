@@ -116,13 +116,13 @@ export default function Games() {
         </span>
 
         <h1>
-          دنیای بازی‌های
+          بازی بعدی‌تو پیدا کن
           <span> RTX GAME</span>
         </h1>
 
         <p>
-          بازی‌های منتخب را ببین، اطلاعاتشان را
-          بررسی کن و وارد صفحه هر بازی شو.
+          بازی‌ها رو بگرد، توضیحاتشون رو بخون و
+          هر کدوم رو خواستی باز کن.
         </p>
 
         <div className="games-toolbar">
@@ -135,7 +135,7 @@ export default function Games() {
               onChange={(event) =>
                 setSearch(event.target.value)
               }
-              placeholder="جستجوی بازی..."
+              placeholder="اسم بازی رو بنویس..."
               aria-label="جستجوی بازی"
             />
 
@@ -162,7 +162,7 @@ export default function Games() {
           <div className="games-state">
             <LoaderCircle className="games-spinner" size={32} />
             <span>
-              در حال بارگذاری بازی‌ها...
+              داریم بازی‌ها رو میاریم...
             </span>
           </div>
         )}
@@ -171,7 +171,7 @@ export default function Games() {
           <div className="games-state games-error">
             <ImageOff size={34} />
             <h3>
-              بازی‌ها بارگذاری نشدند
+              این بار بازی‌ها لود نشدن
             </h3>
             <p>{error}</p>
           </div>
@@ -184,11 +184,11 @@ export default function Games() {
               <Search size={34} />
 
               <h3>
-                بازی‌ای پیدا نشد
+                چیزی با این اسم پیدا نکردیم
               </h3>
 
               <p>
-                عبارت دیگری برای جستجو امتحان کن.
+                یه اسم دیگه امتحان کن.
               </p>
             </div>
           )}
@@ -220,12 +220,12 @@ export default function Games() {
           <span>RTX GAME / NEXT</span>
 
           <h2>
-            بازی‌های بیشتری در راه هستند
+            بازی‌های بیشتری هم تو راهه
           </h2>
 
           <p>
-            لیست بازی‌ها به مرور از طریق مخزن RTX GAME
-            کامل‌تر می‌شود.
+            لیست بازی‌ها کم‌کم از طریق مخزن RTX GAME
+            کامل‌تر می‌شه.
           </p>
         </div>
       </section>
@@ -273,17 +273,17 @@ function GameCard({ game }) {
         </div>
 
         <h2>
-          {game.title || "بدون عنوان"}
+          {game.title || "بدون اسم"}
         </h2>
 
         <p>
           {game.shortDescription ||
             game.description ||
-            "توضیحاتی برای این بازی ثبت نشده است."}
+            "هنوز توضیحی برای این بازی ننوشتیم."}
         </p>
 
         <div className="game-card-footer">
-          <span>{game.downloadUrl ? "رفتن به صفحه بازی" : "مشاهده بازی"}</span>
+          <span>{game.downloadUrl ? "دیدن صفحه بازی" : "ببینش"}</span>
           {game.downloadUrl ? <ExternalLink size={16} /> : <ArrowLeft size={17} />}
         </div>
       </div>

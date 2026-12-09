@@ -41,31 +41,31 @@ export default function Register() {
     const cleanUsername = username.trim();
 
     if (cleanUsername.length < 3) {
-      return "نام کاربری باید حداقل ۳ کاراکتر باشد.";
+      return "اسم کاربری باید حداقل ۳ حرف داشته باشه.";
     }
 
     if (cleanUsername.length > 20) {
-      return "نام کاربری نمی‌تواند بیشتر از ۲۰ کاراکتر باشد.";
+      return "اسم کاربری نباید بیشتر از ۲۰ کاراکتر باشه.";
     }
 
     if (!/^[a-zA-Z0-9_]+$/.test(cleanUsername)) {
-      return "نام کاربری فقط می‌تواند شامل حروف انگلیسی، عدد و _ باشد.";
+      return "برای اسم کاربری فقط از حروف انگلیسی، عدد و _ استفاده کن.";
     }
 
     if (!email.trim()) {
-      return "ایمیل را وارد کنید.";
+      return "ایمیلت رو وارد کن.";
     }
 
     if (!password) {
-      return "رمز عبور را وارد کنید.";
+      return "رمز عبورت رو وارد کن.";
     }
 
     if (password.length < 8) {
-      return "رمز عبور باید حداقل ۸ کاراکتر باشد.";
+      return "رمز عبور باید حداقل ۸ کاراکتر داشته باشه.";
     }
 
     if (password !== passwordRepeat) {
-      return "رمزهای عبور یکسان نیستند.";
+      return "دو تا رمز با هم یکی نیستن.";
     }
 
     return null;
@@ -116,7 +116,7 @@ export default function Register() {
 
       if (existingProfile) {
         setError(
-          "این نام کاربری قبلاً استفاده شده است."
+          "این اسم کاربری قبلاً گرفته شده."
         );
 
         setLoading(false);
@@ -141,7 +141,7 @@ export default function Register() {
 
       if (!data?.user) {
         throw new Error(
-          "ثبت‌نام انجام نشد."
+          "حساب ساخته نشد."
         );
       }
 
@@ -189,12 +189,12 @@ export default function Register() {
         )
       ) {
         setError(
-          "این ایمیل قبلاً ثبت شده است."
+          "با این ایمیل قبلاً حساب ساختی."
         );
       } else {
         setError(
           err?.message ||
-          "ثبت‌نام انجام نشد. دوباره تلاش کنید."
+          "حساب ساخته نشد؛ یه بار دیگه امتحان کن."
         );
       }
 
@@ -228,11 +228,11 @@ export default function Register() {
           </span>
 
           <h1>
-            ایمیلت رو بررسی کن
+            ایمیلت رو چک کن
           </h1>
 
           <p>
-            لینک تأیید ثبت‌نام به ایمیل
+            لینک تأیید رو به این ایمیل فرستادیم:
             <strong>
               {" "}
               {email}
@@ -242,8 +242,8 @@ export default function Register() {
           </p>
 
           <p className="auth-help">
-            بعد از تأیید ایمیل، می‌توانی وارد
-            حساب RTX GAME شوی.
+            بعد از تأیید ایمیل، می‌تونی وارد
+            اکانت RTX GAME بشی.
           </p>
 
           <Link
@@ -275,7 +275,7 @@ export default function Register() {
           className="auth-back"
         >
           <ArrowLeft size={17} />
-          بازگشت
+          برگشت
         </Link>
 
 
@@ -290,12 +290,12 @@ export default function Register() {
 
 
         <h1>
-          ساخت حساب
+          ساخت اکانت
         </h1>
 
 
         <p className="auth-description">
-          به کامیونیتی RTX GAME خوش اومدی.
+          به جمع RTX GAME خوش اومدی!
         </p>
 
 
@@ -312,7 +312,7 @@ export default function Register() {
         >
 
           <label>
-            نام کاربری
+            اسم کاربری
           </label>
 
           <div className="input-wrapper">
@@ -418,7 +418,7 @@ export default function Register() {
                   event.target.value
                 )
               }
-              placeholder="رمز عبور را دوباره وارد کنید"
+              placeholder="رمزت رو دوباره وارد کن"
               autoComplete="new-password"
               disabled={loading}
             />
@@ -451,11 +451,11 @@ export default function Register() {
             {loading ? (
               <>
                 <span className="auth-spinner" />
-                در حال ساخت حساب...
+                در حال ساخت اکانت...
               </>
             ) : (
               <>
-                ساخت حساب RTX GAME
+                ساخت اکانت RTX GAME
                 <ArrowLeft size={18} />
               </>
             )}
@@ -465,10 +465,10 @@ export default function Register() {
 
 
         <div className="auth-footer">
-          قبلاً حساب داری؟
+          از قبل حساب داری؟
 
           <Link to="/login">
-            ورود به حساب
+            ورود به اکانت
           </Link>
         </div>
 

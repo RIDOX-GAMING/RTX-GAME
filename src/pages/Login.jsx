@@ -37,12 +37,12 @@ export default function Login() {
     setError("");
 
     if (!email.trim()) {
-      setError("ایمیل را وارد کنید.");
+      setError("اول ایمیلت رو وارد کن.");
       return;
     }
 
     if (!password) {
-      setError("رمز عبور را وارد کنید.");
+      setError("رمز عبورت رو وارد کن.");
       return;
     }
 
@@ -59,7 +59,7 @@ export default function Login() {
       console.error("Login error:", err);
 
       setError(
-        "ایمیل یا رمز عبور اشتباه است."
+        "ایمیل یا رمزت درست نیست."
       );
     } finally {
       setLoading(false);
@@ -80,7 +80,7 @@ export default function Login() {
 
       setError(
         err?.message ||
-          "ورود با Google انجام نشد."
+          "ورود با گوگل انجام نشد؛ دوباره امتحان کن."
       );
 
       setGoogleLoading(false);
@@ -101,7 +101,7 @@ export default function Login() {
           className="auth-back"
         >
           <ArrowLeft size={17} />
-          بازگشت
+          برگشت
         </Link>
 
         <div className="auth-logo">
@@ -113,11 +113,11 @@ export default function Login() {
         </span>
 
         <h1>
-          خوش برگشتی
+          دوباره خوش اومدی!
         </h1>
 
         <p className="auth-description">
-          وارد حساب RTX GAME خودت شو.
+          وارد اکانت RTX GAME شو و ادامه بده.
         </p>
 
         {error && (
@@ -139,12 +139,12 @@ export default function Login() {
 </span>
 
           {googleLoading
-            ? "در حال اتصال..."
-            : "ورود با Google"}
+            ? "داریم وصل می‌شیم..."
+            : "ورود با گوگل"}
         </button>
 
         <div className="auth-divider">
-          <span>یا ورود با ایمیل</span>
+          <span>یا با ایمیل وارد شو</span>
         </div>
 
         <form
@@ -227,7 +227,7 @@ export default function Login() {
             {loading ? (
               <>
                 <span className="auth-spinner" />
-                در حال ورود...
+                داریم واردت می‌کنیم...
               </>
             ) : (
               <>
@@ -240,10 +240,10 @@ export default function Login() {
         </form>
 
         <div className="auth-footer">
-          حساب نداری؟
+          هنوز حساب نداری؟
 
           <Link to="/register">
-            ساخت حساب جدید
+            یه حساب بساز
           </Link>
         </div>
 
