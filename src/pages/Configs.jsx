@@ -156,7 +156,7 @@ export default function Configs() {
   }
 
   async function copyAllSharedProfiles() {
-    await copySharedProfile(sharedProfiles.map((profile) => profile.value).join("\\n"), "all");
+    await copySharedProfile(sharedProfiles.map((profile) => profile.value).join("\n"), "all");
   }
 
   function formatDate(value) {
