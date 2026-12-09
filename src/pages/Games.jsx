@@ -295,5 +295,4 @@ function GameCard({ game }) {
   ) : (
     <Link to={`/games/${game.slug}`} className="game-card">{cardContent}</Link>
   );
-}}
-
+}
