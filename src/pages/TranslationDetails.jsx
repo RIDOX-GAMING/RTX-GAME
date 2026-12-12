@@ -82,7 +82,7 @@ export default function TranslationDetails() {
           <h2>{item.localizedTitle}</h2>
           <p>{item.description}</p>
           <div className="translation-detail-tags">
-            <span><FarsiMark size={14} /> زبان: {item.language}</span>
+            <span><FarsiMark size={14} color="#e2b574" /> زبان: {item.language}</span>
             <span><Monitor size={14} /> {item.platform}</span>
             <span>نسخه {item.version}</span>
           </div>
