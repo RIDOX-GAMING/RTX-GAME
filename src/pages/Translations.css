@@ -87,29 +87,45 @@
 @media(prefers-reduced-motion:reduce){.translations-page *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* Bilingual translation mark: Latin A paired with the Persian letter Fe. */
+/* Translation mark: two language pages with opposing arrows. */
 .translation-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  direction: ltr;
-  unicode-bidi: isolate;
-  line-height: .92;
-  white-space: nowrap;
+  display: block;
+  flex: 0 0 auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 9px rgba(239,185,112,.22));
+}
+.translation-mark-page {
+  fill: rgba(40,29,30,.94);
+  stroke: #e8bc83;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+.translation-mark-page-front {
+  fill: rgba(73,35,35,.98);
+  stroke: #f0c98e;
+}
+.translation-mark-fold {
+  stroke: rgba(240,201,142,.75);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .translation-mark-latin {
-  color: #f0d7ad;
+  fill: #f4d5a5;
   font-family: Arial, sans-serif;
-  font-size: .88em;
+  font-size: 19px;
   font-weight: 900;
-  letter-spacing: -.08em;
 }
 .translation-mark-persian {
-  margin-left: -1px;
-  color: #fff0d4;
+  fill: #fff0d4;
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 1.02em;
-  font-weight: 950;
-  line-height: 1;
-  transform: translateY(1px);
+  font-size: 21px;
+  font-weight: 900;
+}
+.translation-mark-arrow {
+  fill: none;
+  stroke: #dc756b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
