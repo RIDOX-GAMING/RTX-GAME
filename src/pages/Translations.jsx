@@ -22,9 +22,9 @@ export default function Translations() {
       title: "مخزن فارسی‌ساز بازی‌ها | RTX GAME MIX و MiXO6",
       description: "مخزن فارسی‌سازهای بازی در RTX GAME MIX؛ دانلود فارسی‌ساز بازی‌های PC، دیدن تصاویر، نسخه‌ها، مشخصات فایل و راهنمای نصب. هر فارسی‌ساز صفحه اختصاصی و لینک قابل جست‌وجو دارد.",
       canonical: SITE + "/farsisaz-ha",
-      image: SITE + "/translations/double-dealers.webp",
+      image: items[0]?.image || SITE + "/logo.png",
     });
-  }, []);
+  }, [items]);
 
   useEffect(() => {
     const controller = new AbortController();
