@@ -257,21 +257,21 @@ async function readTranslations(env, requestUrl) {
   }
 }
 function buildSitemap(translations) {
-  const today = new Date().toISOString().slice(0, 10);
+  const siteLastmod = "2026-12-12";
+  const publicTranslations = translations.filter((item) => item?.status === "available" && item.slug);
   const routes = [
-    { path: "/", priority: "1.0", changefreq: "weekly", lastmod: today },
-    { path: "/farsisaz-ha", priority: "0.95", changefreq: "weekly", lastmod: today },
-    { path: "/dns", priority: "0.6", changefreq: "monthly", lastmod: "2026-12-09" },
-    { path: "/settings", priority: "0.6", changefreq: "monthly", lastmod: "2026-12-09" },
-    ...translations.map((item) => ({
+    { path: "/", lastmod: siteLastmod },
+    { path: "/farsisaz-ha", lastmod: siteLastmod },
+    { path: "/dns", lastmod: siteLastmod },
+    { path: "/settings", lastmod: siteLastmod },
+    ...publicTranslations.map((item) => ({
       path: "/farsisaz-ha/" + encodeURIComponent(item.slug),
-      priority: "0.9", changefreq: "monthly", lastmod: item.updatedAt || today,
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(item.updatedAt || "") ? item.updatedAt : siteLastmod,
     })),
   ];
   const entries = routes.map((route) =>
     "  <url><loc>" + SITE_ORIGIN + escapeXml(route.path) + "</loc><lastmod>" +
-    escapeXml(route.lastmod) + "</lastmod><changefreq>" + route.changefreq +
-    "</changefreq><priority>" + route.priority + "</priority></url>"
+    escapeXml(route.lastmod) + "</lastmod></url>"
   ).join("\n");
   return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     entries + "\n</urlset>", {
@@ -328,14 +328,31 @@ function makePageSchema(pathname, translations, selected) {
   }
   return makeSiteSchema();
 }
+function makeWebPageSchema(pathname, title, description) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": title,
+    "description": description,
+    "url": SITE_ORIGIN + pathname,
+    "inLanguage": "fa-IR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "RTX GAME MIX",
+      "url": SITE_ORIGIN + "/",
+    },
+  };
+}
 function renderHomeHtml() {
-  return '<main lang="fa" dir="rtl"><h1>RTX GAME MIX؛ مخزن فارسی‌ساز بازی‌ها و کامیونیتی MiXO6</h1>' +
-    '<p>RTX GAME MIX مرجع فارسی‌ساز بازی‌های کامپیوتر است. فارسی‌ساز Double Dealers با نام فارسی کلاهبرداران را ببینید و سایر ترجمه‌های بازی را در مخزن پیدا کنید.</p>' +
+  return '<main lang="fa" dir="rtl"><h1>RTX GAME MIX؛ فارسی‌ساز بازی و راهنمای گیمینگ</h1>' +
+    '<p>RTX GAME MIX مخزن فارسی‌ساز بازی‌های کامپیوتر از MiXO6 است. ترجمه‌های فارسی بازی‌ها را پیدا کن، راهنمای تنظیمات گیمینگ را بخوان و اتصال اینترنتت را بررسی کن.</p>' +
     '<p><a href="/farsisaz-ha">مشاهده مخزن فارسی‌سازها</a></p>' +
-    '<p>در RTX GAME MIX علاوه بر فارسی‌سازها، ابزار تست اتصال، تنظیمات گیمینگ و فضای کامیونیتی گیمرها هم در دسترس است.</p></main>';
+    '<p><a href="/settings">راهنمای تنظیمات بازی</a> · <a href="/dns">ابزار تست DNS و اتصال</a></p>' +
+    '<p>RTX GAME MIX فضای ابزارها و کامیونیتی گیمرهای فارسی‌زبان است.</p></main>';
 }
 function renderCatalogHtml(translations) {
-  const cards = translations.map((item) =>
+  const publicTranslations = translations.filter((item) => item?.status === "available" && item.slug);
+  const cards = publicTranslations.map((item) =>
     '<article><a href="/farsisaz-ha/' + encodeURIComponent(item.slug) + '">' +
     '<img src="' + escapeHtml(item.image || "/logo.png") + '" alt="تصویر فارسی‌ساز ' + escapeHtml(item.gameTitle) + '" width="360" loading="lazy">' +
     '<h2>فارسی‌ساز ' + escapeHtml(item.gameTitle) + ' (' + escapeHtml(item.localizedTitle) + ')</h2>' +
@@ -361,15 +378,47 @@ function renderDetailHtml(item) {
     '<h2>راهنمای نصب فارسی‌ساز</h2><p>فایل ZIP را دریافت و استخراج کنید، سپس فایل نصب را اجرا کنید و مراحل نصب را دنبال کنید.</p>' +
     download + '<p><a href="/farsisaz-ha">بازگشت به مخزن فارسی‌سازها</a></p></article></main>';
 }
+function renderDnsHtml() {
+  return '<main lang="fa" dir="rtl"><h1>تست DNS و اتصال اینترنت برای گیمرها</h1>' +
+    '<p>با ابزار RTX GAME MIX زمان پاسخ و نوسان سرورهای DNS را بررسی کن و اتصال اینترنتت را برای بازی آنلاین مقایسه کن.</p>' +
+    '<h2>مقایسه سرورهای DNS</h2><p>سرورهای Vanilla و UAE را جداگانه تست کن و میانگین زمان پاسخ و نوسان اتصال را ببین.</p>' +
+    '<p>این تست برای مقایسه پاسخ‌گویی DNS است و نتیجه آن تضمین‌کننده کاهش پینگ داخل بازی نیست.</p></main>';
+}
+function renderSettingsHtml() {
+  return '<main lang="fa" dir="rtl"><h1>راهنمای تنظیمات بازی و بهبود FPS</h1>' +
+    '<p>راهنمای تنظیمات بازی‌های کامپیوتری در RTX GAME MIX؛ نکته‌هایی برای FPS، گرافیک، سنس موس، صدا و اینترنت.</p>' +
+    '<h2>بازی‌های تحت پوشش</h2><ul><li>Counter-Strike 2</li><li>Rainbow Six Siege</li><li>Phasmophobia</li><li>Rust</li></ul>' +
+    '<p>تنظیمات پیشنهادی را با توجه به سیستم و سلیقه خودت بررسی کن؛ یک تنظیم ثابت برای همه سیستم‌ها مناسب نیست.</p></main>';
+}
 async function getPageSeo(pathname, env, requestUrl) {
   const translations = await readTranslations(env, requestUrl);
   const base = {
-    title: "RTX GAME MIX | مخزن فارسی‌ساز بازی‌ها و MiXO6",
-    description: "RTX GAME MIX؛ مرجع فارسی‌ساز بازی‌های کامپیوتر، دانلود فارسی‌ساز Double Dealers (کلاهبرداران)، آرشیو ترجمه‌های MiXO6 و کامیونیتی گیمرها.",
+    title: "RTX GAME MIX | فارسی‌ساز بازی و راهنمای گیمینگ",
+    description: "RTX GAME MIX؛ مخزن فارسی‌ساز بازی‌های کامپیوتر از MiXO6، راهنمای تنظیمات بازی‌های PC، ابزار تست DNS و کامیونیتی گیمرهای فارسی‌زبان.",
     canonical: SITE_ORIGIN + "/", image: SITE_ORIGIN + "/logo.png",
     schema: makeSiteSchema(), prerender: renderHomeHtml(),
   };
   if (pathname === "/" || pathname === "/rtx-game-mix") return base;
+  if (pathname === "/dns") {
+    const title = "تست DNS و اتصال اینترنت برای گیمرها | RTX GAME MIX";
+    const description = "با ابزار تست DNS در RTX GAME MIX زمان پاسخ و نوسان سرورهای DNS را مقایسه کن و اتصال اینترنتت را برای بازی آنلاین بررسی کن.";
+    return {
+      title, description, canonical: SITE_ORIGIN + "/dns",
+      image: SITE_ORIGIN + "/logo.png",
+      schema: makeWebPageSchema(pathname, title, description),
+      prerender: renderDnsHtml(),
+    };
+  }
+  if (pathname === "/settings") {
+    const title = "راهنمای تنظیمات بازی و بهبود FPS | RTX GAME MIX";
+    const description = "راهنمای تنظیمات بازی‌های Counter-Strike 2، Rainbow Six Siege، Phasmophobia و Rust؛ نکته‌های FPS، گرافیک، سنس موس، صدا و اینترنت.";
+    return {
+      title, description, canonical: SITE_ORIGIN + "/settings",
+      image: SITE_ORIGIN + "/logo.png",
+      schema: makeWebPageSchema(pathname, title, description),
+      prerender: renderSettingsHtml(),
+    };
+  }
   if (pathname === "/farsisaz-ha") {
     return {
       title: "مخزن فارسی‌ساز بازی‌ها | دانلود فارسی‌ساز PC - RTX GAME MIX",
@@ -382,7 +431,7 @@ async function getPageSeo(pathname, env, requestUrl) {
   }
   if (pathname.startsWith("/farsisaz-ha/")) {
     const slug = decodeURIComponent(pathname.slice("/farsisaz-ha/".length));
-    const selected = translations.find((item) => item.slug === slug);
+    const selected = translations.find((item) => item.slug === slug && item.status === "available");
     if (!selected) return null;
     return {
       title: selected.seoTitle || ((selected.displayTitle || selected.gameTitle) + " | RTX GAME MIX"),
@@ -413,26 +462,69 @@ function applyPageSeo(response, metadata) {
     .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", metadata.description); } })
     .on('meta[name="twitter:image"]', { element(element) { element.setAttribute("content", metadata.image); } })
     .on('meta[name="twitter:card"]', { element(element) { element.setAttribute("content", "summary_large_image"); } })
+    .on('script[type="application/ld+json"]', { element(element) { element.setInnerContent(schemaText); } })
     .on("#root", { element(element) { element.setInnerContent(metadata.prerender || "", { html: true }); } })
-    .on("head", { element(element) { element.append('<script type="application/ld+json">' + schemaText + '</script>', { html: true }); } })
     .transform(response);
+}
+function withXRobotsTag(response, value) {
+  const headers = new Headers(response.headers);
+  headers.set("X-Robots-Tag", value);
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+function isNoindexPath(pathname) {
+  return ["/login", "/register", "/profile", "/chat", "/configs"].some((path) =>
+    pathname === path || pathname.startsWith(path + "/")
+  );
 }
 async function handlePublicRoutes(request, env) {
   const url = new URL(request.url);
   if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
-  if (url.pathname === "/games") return Response.redirect(SITE_ORIGIN + "/farsisaz-ha", 301);
-  if (url.pathname === "/rtx-game-mix") return Response.redirect(SITE_ORIGIN + "/", 301);
+
+  if (url.pathname === "/games" || url.pathname === "/games/") {
+    return Response.redirect(SITE_ORIGIN + "/farsisaz-ha", 301);
+  }
+  if (url.pathname === "/rtx-game-mix" || url.pathname === "/rtx-game-mix/") {
+    return Response.redirect(SITE_ORIGIN + "/", 301);
+  }
+  if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+    const canonicalUrl = new URL(url);
+    canonicalUrl.pathname = canonicalUrl.pathname.replace(/\/+$/, "");
+    return Response.redirect(canonicalUrl.toString(), 301);
+  }
   if (url.pathname === "/sitemap.xml") return buildSitemap(await readTranslations(env, url));
+
+  const isTranslationDetail = url.pathname.startsWith("/farsisaz-ha/");
   const isSeoPage =
     url.pathname === "/" ||
     url.pathname === "/farsisaz-ha" ||
-    url.pathname.startsWith("/farsisaz-ha/");
+    url.pathname === "/dns" ||
+    url.pathname === "/settings" ||
+    isTranslationDetail;
+
+  if (isNoindexPath(url.pathname)) {
+    const response = await env.ASSETS.fetch(request);
+    return withXRobotsTag(response, "noindex, nofollow");
+  }
 
   if (!isSeoPage) {
     return env.ASSETS.fetch(request);
   }
 
   const metadata = await getPageSeo(url.pathname, env, url);
+  if (isTranslationDetail && !metadata) {
+    return new Response("صفحه موردنظر پیدا نشد.", {
+      status: 404,
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "public, max-age=60",
+      },
+    });
+  }
   const response = await env.ASSETS.fetch(request);
   return applyPageSeo(response, metadata);
 }
