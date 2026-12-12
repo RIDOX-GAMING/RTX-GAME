@@ -423,6 +423,15 @@ async function handlePublicRoutes(request, env) {
   if (url.pathname === "/games") return Response.redirect(SITE_ORIGIN + "/farsisaz-ha", 301);
   if (url.pathname === "/rtx-game-mix") return Response.redirect(SITE_ORIGIN + "/", 301);
   if (url.pathname === "/sitemap.xml") return buildSitemap(await readTranslations(env, url));
+  const isSeoPage =
+    url.pathname === "/" ||
+    url.pathname === "/farsisaz-ha" ||
+    url.pathname.startsWith("/farsisaz-ha/");
+
+  if (!isSeoPage) {
+    return env.ASSETS.fetch(request);
+  }
+
   const metadata = await getPageSeo(url.pathname, env, url);
   const response = await env.ASSETS.fetch(request);
   return applyPageSeo(response, metadata);

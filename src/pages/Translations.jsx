@@ -44,6 +44,8 @@ export default function Translations() {
     let result = [...items];
     if (filter === "منتشر شده") {
       result = result.filter((item) => item.status === "available");
+    } else if (filter === "جدیدترین") {
+      result.sort((a, b) => String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
     }
     if (searchText) {
       result = result.filter((item) => {
