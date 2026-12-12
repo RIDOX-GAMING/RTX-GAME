@@ -229,6 +229,214 @@ async function handleDnsTest(request, url) {
   });
 }
 
+
+const SITE_ORIGIN = "https://rtx-game.rtx-game.workers.dev";
+const TRANSLATIONS_MANIFEST = "/translations/manifest.json";
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[char]);
+}
+function escapeXml(value) {
+  return String(value ?? "").replace(/[<>&'"]/g, (char) => ({
+    "<": "&lt;", ">": "&gt;", "&": "&amp;", "'": "&apos;", '"': "&quot;",
+  })[char]);
+}
+async function readTranslations(env, requestUrl) {
+  try {
+    const manifestUrl = new URL(TRANSLATIONS_MANIFEST, requestUrl);
+    const response = await env.ASSETS.fetch(new Request(manifestUrl, {
+      headers: { Accept: "application/json" },
+    }));
+    if (!response.ok) return [];
+    const manifest = await response.json();
+    return Array.isArray(manifest.translations) ? manifest.translations : [];
+  } catch {
+    return [];
+  }
+}
+function buildSitemap(translations) {
+  const today = new Date().toISOString().slice(0, 10);
+  const routes = [
+    { path: "/", priority: "1.0", changefreq: "weekly", lastmod: today },
+    { path: "/farsisaz-ha", priority: "0.95", changefreq: "weekly", lastmod: today },
+    { path: "/dns", priority: "0.6", changefreq: "monthly", lastmod: "2026-12-09" },
+    { path: "/settings", priority: "0.6", changefreq: "monthly", lastmod: "2026-12-09" },
+    ...translations.map((item) => ({
+      path: "/farsisaz-ha/" + encodeURIComponent(item.slug),
+      priority: "0.9", changefreq: "monthly", lastmod: item.updatedAt || today,
+    })),
+  ];
+  const entries = routes.map((route) =>
+    "  <url><loc>" + SITE_ORIGIN + escapeXml(route.path) + "</loc><lastmod>" +
+    escapeXml(route.lastmod) + "</lastmod><changefreq>" + route.changefreq +
+    "</changefreq><priority>" + route.priority + "</priority></url>"
+  ).join("\n");
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries + "\n</urlset>", {
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, max-age=300, s-maxage=900",
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+}
+function makeSiteSchema() {
+  return {
+    "@context": "https://schema.org", "@type": "WebSite",
+    "name": "RTX GAME MIX", "alternateName": ["RTX GAME", "RTX GAME MiXO6"],
+    "url": SITE_ORIGIN + "/", "inLanguage": "fa-IR",
+    "description": "RTX GAME MIX؛ مخزن فارسی‌ساز بازی‌های کامپیوتر و کامیونیتی گیمینگ MiXO6.",
+    "publisher": {
+      "@type": "Organization", "name": "RTX GAME MIX / MiXO6",
+      "url": SITE_ORIGIN + "/",
+      "sameAs": ["https://github.com/RIDOX-GAMING/RTX-GAME", "https://t.me/RTX_GAME_ir"],
+    },
+  };
+}
+function makePageSchema(pathname, translations, selected) {
+  if (selected) {
+    return {
+      "@context": "https://schema.org", "@type": "SoftwareApplication",
+      "name": selected.displayTitle || ("فارسی‌ساز " + selected.gameTitle),
+      "alternateName": [selected.gameTitle, selected.localizedTitle],
+      "description": selected.seoDescription || selected.description,
+      "url": SITE_ORIGIN + pathname,
+      "image": selected.image ? new URL(selected.image, SITE_ORIGIN).href : SITE_ORIGIN + "/logo.png",
+      "operatingSystem": selected.platform || "Windows",
+      "applicationCategory": "UtilitiesApplication", "inLanguage": "fa-IR",
+      "author": { "@type": "Organization", "name": selected.author || "MiXO6" },
+      "fileSize": selected.fileSizeBytes ? String(selected.fileSizeBytes) + " bytes" : undefined,
+    };
+  }
+  if (pathname === "/farsisaz-ha") {
+    return {
+      "@context": "https://schema.org", "@type": "CollectionPage",
+      "name": "مخزن فارسی‌ساز بازی‌ها | RTX GAME MIX",
+      "description": "آرشیو فارسی‌سازهای بازی‌های PC از RTX GAME و MiXO6.",
+      "url": SITE_ORIGIN + pathname, "inLanguage": "fa-IR",
+      "mainEntity": {
+        "@type": "ItemList", "numberOfItems": translations.length,
+        "itemListElement": translations.map((item, index) => ({
+          "@type": "ListItem", "position": index + 1,
+          "url": SITE_ORIGIN + "/farsisaz-ha/" + encodeURIComponent(item.slug),
+          "name": item.displayTitle || item.gameTitle,
+        })),
+      },
+    };
+  }
+  return makeSiteSchema();
+}
+function renderHomeHtml() {
+  return '<main lang="fa" dir="rtl"><h1>RTX GAME MIX؛ مخزن فارسی‌ساز بازی‌ها و کامیونیتی MiXO6</h1>' +
+    '<p>RTX GAME MIX مرجع فارسی‌ساز بازی‌های کامپیوتر است. فارسی‌ساز Double Dealers با نام فارسی کلاهبرداران را ببینید و سایر ترجمه‌های بازی را در مخزن پیدا کنید.</p>' +
+    '<p><a href="/farsisaz-ha">مشاهده مخزن فارسی‌سازها</a></p>' +
+    '<p>در RTX GAME MIX علاوه بر فارسی‌سازها، ابزار تست اتصال، تنظیمات گیمینگ و فضای کامیونیتی گیمرها هم در دسترس است.</p></main>';
+}
+function renderCatalogHtml(translations) {
+  const cards = translations.map((item) =>
+    '<article><a href="/farsisaz-ha/' + encodeURIComponent(item.slug) + '">' +
+    '<img src="' + escapeHtml(item.image || "/logo.png") + '" alt="تصویر فارسی‌ساز ' + escapeHtml(item.gameTitle) + '" width="360" loading="lazy">' +
+    '<h2>فارسی‌ساز ' + escapeHtml(item.gameTitle) + ' (' + escapeHtml(item.localizedTitle) + ')</h2>' +
+    '<p>' + escapeHtml(item.shortDescription || item.description) + '</p>' +
+    '<span>مشاهده مشخصات و دانلود</span></a></article>'
+  ).join("");
+  return '<main lang="fa" dir="rtl"><h1>مخزن فارسی‌ساز بازی‌ها | RTX GAME MIX</h1>' +
+    '<p>دانلود فارسی‌ساز بازی‌های کامپیوتر، تصاویر، مشخصات نسخه و راهنمای نصب از مخزن MiXO6.</p>' +
+    '<section aria-label="فهرست فارسی‌سازها">' + cards + '</section></main>';
+}
+function renderDetailHtml(item) {
+  const download = item.downloadUrl
+    ? '<p><a href="' + escapeHtml(item.downloadUrl) + '" download="' + escapeHtml(item.fileName) + '">دانلود فارسی‌ساز ' + escapeHtml(item.gameTitle) + '</a></p>'
+    : "";
+  return '<main lang="fa" dir="rtl"><nav><a href="/">خانه</a> / <a href="/farsisaz-ha">فارسی‌سازها</a></nav>' +
+    '<article><h1>دانلود فارسی‌ساز ' + escapeHtml(item.gameTitle) + ' (' + escapeHtml(item.localizedTitle) + ')</h1>' +
+    '<img src="' + escapeHtml(item.image || "/logo.png") + '" alt="تصویر فارسی‌ساز ' + escapeHtml(item.gameTitle) + '" width="800">' +
+    '<p>' + escapeHtml(item.description) + '</p><h2>مشخصات فارسی‌ساز</h2><ul>' +
+    '<li>بازی: ' + escapeHtml(item.gameTitle) + '</li><li>زبان: فارسی</li>' +
+    '<li>پلتفرم: ' + escapeHtml(item.platform || "Windows / PC") + '</li>' +
+    '<li>نسخه: ' + escapeHtml(item.version || "1.0") + '</li>' +
+    '<li>فایل: ' + escapeHtml(item.fileName || "") + '</li></ul>' +
+    '<h2>راهنمای نصب فارسی‌ساز</h2><p>فایل ZIP را دریافت و استخراج کنید، سپس فایل نصب را اجرا کنید و مراحل نصب را دنبال کنید.</p>' +
+    download + '<p><a href="/farsisaz-ha">بازگشت به مخزن فارسی‌سازها</a></p></article></main>';
+}
+async function getPageSeo(pathname, env, requestUrl) {
+  const translations = await readTranslations(env, requestUrl);
+  const base = {
+    title: "RTX GAME MIX | مخزن فارسی‌ساز بازی‌ها و MiXO6",
+    description: "RTX GAME MIX؛ مرجع فارسی‌ساز بازی‌های کامپیوتر، دانلود فارسی‌ساز Double Dealers (کلاهبرداران)، آرشیو ترجمه‌های MiXO6 و کامیونیتی گیمرها.",
+    canonical: SITE_ORIGIN + "/", image: SITE_ORIGIN + "/logo.png",
+    schema: makeSiteSchema(), prerender: renderHomeHtml(),
+  };
+  if (pathname === "/" || pathname === "/rtx-game-mix") return base;
+  if (pathname === "/farsisaz-ha") {
+    return {
+      title: "مخزن فارسی‌ساز بازی‌ها | دانلود فارسی‌ساز PC - RTX GAME MIX",
+      description: "مخزن فارسی‌سازهای بازی در RTX GAME MIX و MiXO6؛ دانلود ترجمه فارسی بازی‌های کامپیوتر، جست‌وجو، مشاهده تصاویر، نسخه‌ها، مشخصات فایل و راهنمای نصب.",
+      canonical: SITE_ORIGIN + "/farsisaz-ha",
+      image: SITE_ORIGIN + "/translations/double-dealers.webp",
+      schema: makePageSchema(pathname, translations, null),
+      prerender: renderCatalogHtml(translations),
+    };
+  }
+  if (pathname.startsWith("/farsisaz-ha/")) {
+    const slug = decodeURIComponent(pathname.slice("/farsisaz-ha/".length));
+    const selected = translations.find((item) => item.slug === slug);
+    if (!selected) return null;
+    return {
+      title: selected.seoTitle || ((selected.displayTitle || selected.gameTitle) + " | RTX GAME MIX"),
+      description: selected.seoDescription || selected.description,
+      canonical: SITE_ORIGIN + "/farsisaz-ha/" + encodeURIComponent(selected.slug),
+      image: selected.image ? new URL(selected.image, SITE_ORIGIN).href : SITE_ORIGIN + "/logo.png",
+      schema: makePageSchema(pathname, translations, selected),
+      prerender: renderDetailHtml(selected),
+    };
+  }
+  return null;
+}
+function applyPageSeo(response, metadata) {
+  if (!metadata || !response.ok) return response;
+  const contentType = response.headers.get("Content-Type") || "";
+  if (!contentType.includes("text/html")) return response;
+  const schemaText = JSON.stringify(metadata.schema || makeSiteSchema()).replace(/</g, "\\u003c");
+  return new HTMLRewriter()
+    .on("title", { element(element) { element.setInnerContent(metadata.title); } })
+    .on('meta[name="description"]', { element(element) { element.setAttribute("content", metadata.description); } })
+    .on('link[rel="canonical"]', { element(element) { element.setAttribute("href", metadata.canonical); } })
+    .on('meta[property="og:site_name"]', { element(element) { element.setAttribute("content", "RTX GAME MIX"); } })
+    .on('meta[property="og:title"]', { element(element) { element.setAttribute("content", metadata.title); } })
+    .on('meta[property="og:description"]', { element(element) { element.setAttribute("content", metadata.description); } })
+    .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", metadata.canonical); } })
+    .on('meta[property="og:image"]', { element(element) { element.setAttribute("content", metadata.image); } })
+    .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", metadata.title); } })
+    .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", metadata.description); } })
+    .on('meta[name="twitter:image"]', { element(element) { element.setAttribute("content", metadata.image); } })
+    .on('meta[name="twitter:card"]', { element(element) { element.setAttribute("content", "summary_large_image"); } })
+    .on("#root", { element(element) { element.setInnerContent(metadata.prerender || "", { html: true }); } })
+    .on("head", { element(element) { element.append('<script type="application/ld+json">' + schemaText + '</script>', { html: true }); } })
+    .transform(response);
+}
+async function handlePublicRoutes(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== "GET" && request.method !== "HEAD") return env.ASSETS.fetch(request);
+  if (url.pathname === "/games") return Response.redirect(SITE_ORIGIN + "/farsisaz-ha", 301);
+  if (url.pathname === "/rtx-game-mix") return Response.redirect(SITE_ORIGIN + "/", 301);
+  if (url.pathname === "/sitemap.xml") return buildSitemap(await readTranslations(env, url));
+  const isSeoPage =
+    url.pathname === "/" ||
+    url.pathname === "/farsisaz-ha" ||
+    url.pathname.startsWith("/farsisaz-ha/");
+
+  if (!isSeoPage) {
+    return env.ASSETS.fetch(request);
+  }
+
+  const metadata = await getPageSeo(url.pathname, env, url);
+  const response = await env.ASSETS.fetch(request);
+  return applyPageSeo(response, metadata);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -236,6 +444,6 @@ export default {
       return handleDnsTest(request, url);
     }
 
-    return env.ASSETS.fetch(request);
+    return handlePublicRoutes(request, env);
   },
 };

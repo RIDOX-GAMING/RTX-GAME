@@ -10,10 +10,12 @@ import {
   ArrowLeft,
   Gamepad2,
   CheckCircle2,
+  Send,
 } from "lucide-react";
 
 import {
   registerUser,
+  loginWithTelegram,
 } from "../services/auth";
 
 import { supabase } from "../lib/supabase";
@@ -33,9 +35,22 @@ export default function Register() {
   const [showRepeat, setShowRepeat] = useState(false);
 
   const [loading, setLoading] = useState(false);
+  const [telegramLoading, setTelegramLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
+
+  async function handleTelegramSignup() {
+    setError("");
+    setTelegramLoading(true);
+    try {
+      await loginWithTelegram();
+    } catch (err) {
+      console.error("Telegram signup error:", err);
+      setError(err?.message || "ساخت حساب با تلگرام انجام نشد؛ اتصال تلگرام هنوز در Supabase فعال نشده.");
+      setTelegramLoading(false);
+    }
+  }
 
   function validate() {
     const cleanUsername = username.trim();
@@ -297,6 +312,18 @@ export default function Register() {
         <p className="auth-description">
           به جمع RTX GAME خوش اومدی!
         </p>
+
+        <button
+          type="button"
+          className="telegram-button"
+          onClick={handleTelegramSignup}
+          disabled={loading || telegramLoading}
+        >
+          <Send size={19} />
+          {telegramLoading ? "داریم به تلگرام وصل می‌شیم..." : "ساخت حساب با تلگرام"}
+        </button>
+
+        <div className="auth-divider"><span>یا با ایمیل ثبت‌نام کن</span></div>
 
 
         {error && (

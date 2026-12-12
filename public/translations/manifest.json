@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-12",
+  "maintainer": "MiXO6",
+  "translations": [
+    {
+      "id": "double-dealers",
+      "slug": "double-dealers",
+      "gameTitle": "Double Dealers",
+      "localizedTitle": "کلاهبرداران",
+      "displayTitle": "فارسی‌ساز Double Dealers | کلاهبرداران",
+      "shortDescription": "فارسی‌ساز بازی Double Dealers با عنوان فارسی کلاهبرداران؛ نسخه فارسی آماده نصب برای ویندوز.",
+      "description": "معرفی فارسی‌ساز Double Dealers (کلاهبرداران) از RTX GAME و MiXO6. این صفحه شامل تصویر تأییدشده بازی، مشخصات بسته، نسخه و راهنمای نصب است. لینک دانلود پس از بارگذاری فایل در مخزن فعال می‌شود.",
+      "image": "/translations/double-dealers.webp",
+      "platform": "Windows / PC",
+      "language": "فارسی",
+      "version": "1.0",
+      "status": "pending_upload",
+      "author": "MiXO6",
+      "fileName": "MiXO6_Double_Dealers_farsisaz.zip",
+      "fileSizeBytes": 1794645,
+      "sha256": "5afa3c049203717d5ab8488460a036ff4bd982ccd8706b02c9461452aba89a09",
+      "downloadUrl": null,
+      "updatedAt": "2026-12-12",
+      "keywords": [
+        "RTX GAME MIX",
+        "RTX GAME MiXO6",
+        "فارسی ساز double dealers",
+        "دانلود فارسی ساز double dealers",
+        "فارسی‌ساز Double Dealers",
+        "Double Dealers Persian Patch",
+        "کلاهبرداران فارسی",
+        "فارسی ساز بازی Double Dealers"
+      ],
+      "seoTitle": "فارسی‌ساز Double Dealers (کلاهبرداران) | RTX GAME MIX",
+      "seoDescription": "معرفی فارسی‌ساز بازی Double Dealers (کلاهبرداران) از MiXO6 در RTX GAME MIX؛ تصویر رسمی، مشخصات فایل و راهنمای نصب فارسی."
+    }
+  ]
+}

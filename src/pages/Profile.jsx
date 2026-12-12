@@ -89,10 +89,18 @@ export default function Profile() {
       } else {
         const newAvatar = randomAvatar();
 
-        const defaultUsername =
+        const telegramUsername =
+          currentUser.user_metadata?.preferred_username ||
           currentUser.user_metadata?.username ||
+          "";
+        const safeTelegramUsername = String(telegramUsername)
+          .toLowerCase()
+          .replace(/[^a-z0-9_]/g, "")
+          .slice(0, 20);
+        const defaultUsername =
+          (safeTelegramUsername.length >= 3 && safeTelegramUsername) ||
           currentUser.email?.split("@")[0] ||
-          "RTX_User";
+          ("tg_" + currentUser.id.replace(/-/g, "").slice(0, 10));
 
         const { error: insertError } =
           await supabase
@@ -315,7 +323,7 @@ export default function Profile() {
             <div className="profile-field">
 
               <label>
-                ایمیل اکانت
+                ایمیل / روش ورود
               </label>
 
               <div className="profile-input disabled">
@@ -323,8 +331,8 @@ export default function Profile() {
                 <Mail size={17} />
 
                 <input
-                  type="email"
-                  value={user?.email || ""}
+                  type="text"
+                  value={user?.email || (user?.app_metadata?.provider === "custom:telegram" ? "ورود با تلگرام" : "ایمیل ثبت نشده")}
                   disabled
                   readOnly
                 />

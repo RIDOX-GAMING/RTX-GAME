@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 
 import {
-  Gamepad2,
   Home as HomeIcon,
   UserRound,
   LogIn,
@@ -23,13 +22,15 @@ import {
   Cpu,
 } from "lucide-react";
 
+import FarsiMark from "./components/FarsiMark";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Profile from "./pages/Profile";
 import Chat from "./pages/Chat";
 import DNS from "./pages/DNS";
-import Games from "./pages/Games";
+import Translations from "./pages/Translations";
+import TranslationDetails from "./pages/TranslationDetails";
 import Settings from "./pages/Settings";
 import Configs from "./pages/Configs";
 
@@ -65,7 +66,7 @@ function Navbar() {
 
   const navItems = [
     { to: "/", label: "خونه", icon: <HomeIcon size={18} /> },
-    { to: "/games", label: "بازی‌ها", icon: <Gamepad2 size={18} /> },
+    { to: "/farsisaz-ha", label: "فارسی‌سازها", icon: <FarsiMark size={18} /> },
     { to: "/dns", label: "تست اتصال", icon: <Globe size={18} /> },
     { to: "/chat", label: "چت", icon: <MessageCircle size={18} />, authOnly: true },
     { to: "/settings", label: "ترفندهای گیم", icon: <SettingsIcon size={18} /> },
@@ -87,12 +88,12 @@ function Navbar() {
 
   return (
     <aside className="site-sidebar" dir="rtl" aria-label="ناوبری اصلی RTX GAME">
-      <Link to="/" className="sidebar-brand" aria-label="RTX GAME - خانه">
+      <Link to="/" className="sidebar-brand" aria-label="RTX GAME MIX - خانه">
         <span className="sidebar-brand-mark">
           <img src="/logo.png" alt="RTX GAME" />
         </span>
         <span className="sidebar-brand-copy">
-          <strong>RTX GAME</strong>
+          <strong>RTX GAME MIX</strong>
           <small>GAMING NETWORK</small>
         </span>
       </Link>
@@ -185,7 +186,10 @@ function AppRoutes() {
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-      <Route path="/games" element={<Games />} />
+      <Route path="/farsisaz-ha" element={<Translations />} />
+      <Route path="/farsisaz-ha/:slug" element={<TranslationDetails />} />
+      <Route path="/games" element={<Navigate to="/farsisaz-ha" replace />} />
+      <Route path="/rtx-game-mix" element={<Navigate to="/" replace />} />
       <Route path="/dns" element={<DNS />} />
       <Route path="/chat" element={<Chat />} />
       <Route path="/settings" element={<Settings />} />
