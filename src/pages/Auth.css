@@ -381,3 +381,27 @@
   font-weight: 900;
   font-family: Arial, sans-serif;
 }
+
+.telegram-button {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(75, 166, 218, .35);
+  border-radius: 13px;
+  background: linear-gradient(120deg, rgba(35, 115, 165, .22), rgba(27, 62, 92, .42));
+  color: #e8f6ff;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.telegram-button svg { color: #65bdf0; }
+.telegram-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: rgba(91, 190, 245, .65);
+  background: linear-gradient(120deg, rgba(35, 125, 180, .35), rgba(34, 79, 116, .5));
+}
+.telegram-button:disabled { opacity: .6; cursor: not-allowed; }

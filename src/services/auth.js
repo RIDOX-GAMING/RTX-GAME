@@ -48,26 +48,23 @@ export async function getCurrentSession() {
   return session;
 }
 
-export async function loginWithGoogle() {
-  const { data, error } =
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin,
-      },
-    });
-
-  if (error) {
-    throw error;
-  }
-
-  return data;
-}
-
 export function onAuthStateChange(callback) {
   return supabase.auth.onAuthStateChange(
     (event, session) => {
       callback(event, session);
     }
   );
+}
+
+export async function loginWithTelegram() {
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "custom:telegram",
+    options: {
+      redirectTo: window.location.origin,
+      scopes: "openid profile",
+    },
+  });
+
+  if (error) throw error;
+  return data;
 }

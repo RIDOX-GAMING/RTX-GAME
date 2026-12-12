@@ -7,11 +7,12 @@ import {
   EyeOff,
   ArrowLeft,
   Gamepad2,
+  Send,
 } from "lucide-react";
 
 import {
   loginUser,
-  loginWithGoogle,
+  loginWithTelegram,
 } from "../services/auth";
 
 import "./Auth.css";
@@ -26,8 +27,7 @@ export default function Login() {
     useState(false);
 
   const [loading, setLoading] = useState(false);
-  const [googleLoading, setGoogleLoading] =
-    useState(false);
+  const [telegramLoading, setTelegramLoading] = useState(false);
 
   const [error, setError] = useState("");
 
@@ -66,24 +66,24 @@ export default function Login() {
     }
   }
 
-  async function handleGoogleLogin() {
+  async function handleTelegramLogin() {
     setError("");
-    setGoogleLoading(true);
+    setTelegramLoading(true);
 
     try {
-      await loginWithGoogle();
+      await loginWithTelegram();
     } catch (err) {
       console.error(
-        "Google login error:",
+        "Telegram login error:",
         err
       );
 
       setError(
         err?.message ||
-          "ورود با گوگل انجام نشد؛ دوباره امتحان کن."
+          "ورود با تلگرام انجام نشد؛ تنظیمات اتصال هنوز کامل نیست یا دوباره امتحان کن."
       );
 
-      setGoogleLoading(false);
+      setTelegramLoading(false);
     }
   }
 
@@ -128,19 +128,12 @@ export default function Login() {
 
         <button
           type="button"
-          className="google-button"
-          onClick={handleGoogleLogin}
-          disabled={
-            loading || googleLoading
-          }
+          className="telegram-button"
+          onClick={handleTelegramLogin}
+          disabled={loading || telegramLoading}
         >
-         <span className="google-g">
-  G
-</span>
-
-          {googleLoading
-            ? "داریم وصل می‌شیم..."
-            : "ورود با گوگل"}
+          <Send size={19} />
+          {telegramLoading ? "داریم به تلگرام وصل می‌شیم..." : "ورود با تلگرام"}
         </button>
 
         <div className="auth-divider">
