@@ -1,7 +1,8 @@
 import {
-  ArrowLeft, ArrowUpLeft, Languages, Globe, MessageCircle, Settings, Zap,
+  ArrowLeft, ArrowUpLeft, Globe, MessageCircle, Settings, Zap,
   Package, UserRound, Users, Sparkles, ShieldCheck,
 } from "lucide-react";
+import FarsiMark from "../components/FarsiMark";
 import { Link } from "react-router-dom";
 import "./Home.css";
 
@@ -57,7 +58,7 @@ function WordOrbit({words,className,radius}) {
 }
 
 const sections = [
-  {title:"فارسی‌سازها",subtitle:"ترجمه فارسی بازی‌های PC",icon:<Languages size={21}/>,to:"/farsisaz-ha",tag:"PERSIAN PATCHES",tone:"gold"},
+  {title:"فارسی‌سازها",subtitle:"ترجمه فارسی بازی‌های PC",icon:<FarsiMark size={21} />,to:"/farsisaz-ha",tag:"PERSIAN PATCHES",tone:"gold"},
   {title:"تست اتصال",subtitle:"ببین اتصالت چه وضعیه",icon:<Globe size={21}/>,to:"/dns",tag:"NETWORK LAB",tone:"cyan"},
   {title:"چت عمومی",subtitle:"با بقیه گپ بزن",icon:<MessageCircle size={21}/>,to:"/chat",tag:"COMMUNITY",tone:"red"},
   {title:"ترفندهای گیم",subtitle:"تنظیمات و نکته‌های بازی",icon:<Settings size={21}/>,to:"/settings",tag:"GAME TUNING",tone:"violet"},
@@ -77,7 +78,7 @@ export default function Home() {
           <h1>RTX GAME MIX؛<br/><em>بازی رو فارسی تجربه کن.</em></h1>
           <p className="home-intro">فارسی‌ساز بازی‌های PC رو پیدا کن، تنظیماتتو بهتر کن، با بقیه گپ بزن و هم‌تیمی پیدا کن؛ همه‌ش همین‌جاست.</p>
           <div className="home-actions">
-            <Link to="/farsisaz-ha" className="home-primary-action"><Languages size={18}/> دیدن فارسی‌سازها <ArrowLeft size={17}/></Link>
+            <Link to="/farsisaz-ha" className="home-primary-action"><FarsiMark size={18} /> دیدن فارسی‌سازها <ArrowLeft size={17}/></Link>
             <a href={TEAMMATE_URL} target="_blank" rel="noopener noreferrer" className="home-secondary-action"><Users size={18}/> هم‌تیمی پیدا کن <ArrowUpLeft size={16}/></a>
           </div>
           <div className="home-proof-row">

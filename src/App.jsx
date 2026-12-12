@@ -8,7 +8,6 @@ import {
 } from "react-router-dom";
 
 import {
-  Languages,
   Home as HomeIcon,
   UserRound,
   LogIn,
@@ -23,6 +22,7 @@ import {
   Cpu,
 } from "lucide-react";
 
+import FarsiMark from "./components/FarsiMark";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -66,7 +66,7 @@ function Navbar() {
 
   const navItems = [
     { to: "/", label: "خونه", icon: <HomeIcon size={18} /> },
-    { to: "/farsisaz-ha", label: "فارسی‌سازها", icon: <Languages size={18} /> },
+    { to: "/farsisaz-ha", label: "فارسی‌سازها", icon: <FarsiMark size={18} /> },
     { to: "/dns", label: "تست اتصال", icon: <Globe size={18} /> },
     { to: "/chat", label: "چت", icon: <MessageCircle size={18} />, authOnly: true },
     { to: "/settings", label: "ترفندهای گیم", icon: <SettingsIcon size={18} /> },

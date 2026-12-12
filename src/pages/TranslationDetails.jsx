@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, ArrowUpRight, Check, ChevronLeft, Download,
-  FileArchive, FileCheck2, HardDrive, Languages, LoaderCircle,
+  FileArchive, FileCheck2, HardDrive, LoaderCircle,
   Monitor, Sparkles, X,
 } from "lucide-react";
+import FarsiMark from "../components/FarsiMark";
 import { fetchTranslations, formatFileSize, updatePageSeo } from "../services/translations";
 import "./TranslationDetails.css";
 
@@ -81,7 +82,7 @@ export default function TranslationDetails() {
           <h2>{item.localizedTitle}</h2>
           <p>{item.description}</p>
           <div className="translation-detail-tags">
-            <span><Languages size={14} /> زبان: {item.language}</span>
+            <span><FarsiMark size={14} /> زبان: {item.language}</span>
             <span><Monitor size={14} /> {item.platform}</span>
             <span>نسخه {item.version}</span>
           </div>

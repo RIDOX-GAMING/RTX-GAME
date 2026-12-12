@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft, ArrowUpLeft, BookOpen, Download, FileArchive,
-  Languages, Search, ShieldCheck, Sparkles, X,
+  Search, ShieldCheck, Sparkles, X,
 } from "lucide-react";
+import FarsiMark from "../components/FarsiMark";
 import { fetchTranslations, updatePageSeo } from "../services/translations";
 import "./Translations.css";
 
@@ -83,7 +84,7 @@ export default function Translations() {
         <div className="translations-hero-art" aria-hidden="true">
           <div className="translation-orbit orbit-a" />
           <div className="translation-orbit orbit-b" />
-          <div className="translation-orbit-core"><Languages size={48} /></div>
+          <div className="translation-orbit-core"><FarsiMark size={48} /></div>
           <span className="translation-orbit-label">LOCALIZE / PLAY</span>
         </div>
       </section>
@@ -99,7 +100,7 @@ export default function Translations() {
             <h2>{featured.gameTitle}<small>{featured.localizedTitle}</small></h2>
             <p>{featured.shortDescription}</p>
             <div className="translation-pills">
-              <span><Languages size={13} /> {featured.language}</span>
+              <span><FarsiMark size={13} /> {featured.language}</span>
               <span>{featured.platform}</span>
               <span>نسخه {featured.version}</span>
             </div>
