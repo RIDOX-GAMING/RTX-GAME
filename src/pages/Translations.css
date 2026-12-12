@@ -22,7 +22,7 @@
 .orbit-a:before{top:14px;left:45px}.orbit-a:after{bottom:15px;right:50px;background:#d64b55;box-shadow:0 0 18px #d64b55}
 .orbit-b:before{top:24px;right:35px;width:5px;height:5px}.orbit-b:after{bottom:26px;left:32px;width:5px;height:5px}
 .translation-orbit-core{width:126px;height:126px;display:grid;place-items:center;border:1px solid rgba(234,197,143,.35);border-radius:38px;color:#f1c987;background:linear-gradient(145deg,rgba(136,55,47,.9),rgba(33,24,28,.98));box-shadow:0 0 50px rgba(177,64,56,.2),inset 0 1px 0 rgba(255,255,255,.16);transform:rotate(-8deg)}
-.translation-orbit-core .translation-mark{filter:drop-shadow(0 0 15px rgba(239,185,112,.3));transform:rotate(8deg)}
+.translation-orbit-core .translation-mark{filter:none;transform:rotate(8deg);object-fit:contain}
 .translation-orbit-label{position:absolute;bottom:15px;color:#83756c;font:800 8px Arial,sans-serif;letter-spacing:3px}
 @keyframes translationOrbit{to{transform:rotate(335deg)}}@keyframes translationOrbitReverse{to{transform:rotate(-385deg)}}
 .translation-featured{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;margin-top:24px;min-height:300px;border:1px solid rgba(221,177,116,.22);border-radius:24px;overflow:hidden;background:linear-gradient(120deg,rgba(34,28,30,.97),rgba(19,22,29,.97));box-shadow:0 18px 55px rgba(0,0,0,.2)}
@@ -87,45 +87,9 @@
 @media(prefers-reduced-motion:reduce){.translations-page *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 
-/* Translation mark: two language pages with opposing arrows. */
+/* Approved glossy bilingual icon, served as a compact transparent WebP. */
 .translation-mark {
   display: block;
   flex: 0 0 auto;
-  overflow: visible;
-  filter: drop-shadow(0 0 9px rgba(239,185,112,.22));
-}
-.translation-mark-page {
-  fill: rgba(40,29,30,.94);
-  stroke: #e8bc83;
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-}
-.translation-mark-page-front {
-  fill: rgba(73,35,35,.98);
-  stroke: #f0c98e;
-}
-.translation-mark-fold {
-  stroke: rgba(240,201,142,.75);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.translation-mark-latin {
-  fill: #f4d5a5;
-  font-family: Arial, sans-serif;
-  font-size: 19px;
-  font-weight: 900;
-}
-.translation-mark-persian {
-  fill: #fff0d4;
-  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
-  font-size: 21px;
-  font-weight: 900;
-}
-.translation-mark-arrow {
-  fill: none;
-  stroke: #dc756b;
-  stroke-width: 2.4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  object-fit: contain;
 }

@@ -85,7 +85,7 @@ export default function Translations() {
         <div className="translations-hero-art" aria-hidden="true">
           <div className="translation-orbit orbit-a" />
           <div className="translation-orbit orbit-b" />
-          <div className="translation-orbit-core"><TranslationMark size={48} /></div>
+          <div className="translation-orbit-core"><TranslationMark size={112} /></div>
           <span className="translation-orbit-label">LOCALIZE / PLAY</span>
         </div>
       </section>
