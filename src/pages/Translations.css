@@ -22,7 +22,7 @@
 .orbit-a:before{top:14px;left:45px}.orbit-a:after{bottom:15px;right:50px;background:#d64b55;box-shadow:0 0 18px #d64b55}
 .orbit-b:before{top:24px;right:35px;width:5px;height:5px}.orbit-b:after{bottom:26px;left:32px;width:5px;height:5px}
 .translation-orbit-core{width:126px;height:126px;display:grid;place-items:center;border:1px solid rgba(234,197,143,.35);border-radius:38px;color:#f1c987;background:linear-gradient(145deg,rgba(136,55,47,.9),rgba(33,24,28,.98));box-shadow:0 0 50px rgba(177,64,56,.2),inset 0 1px 0 rgba(255,255,255,.16);transform:rotate(-8deg)}
-.translation-orbit-core svg{filter:drop-shadow(0 0 15px rgba(239,185,112,.3));transform:rotate(8deg)}
+.translation-orbit-core .translation-mark{filter:drop-shadow(0 0 15px rgba(239,185,112,.3));transform:rotate(8deg)}
 .translation-orbit-label{position:absolute;bottom:15px;color:#83756c;font:800 8px Arial,sans-serif;letter-spacing:3px}
 @keyframes translationOrbit{to{transform:rotate(335deg)}}@keyframes translationOrbitReverse{to{transform:rotate(-385deg)}}
 .translation-featured{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;margin-top:24px;min-height:300px;border:1px solid rgba(221,177,116,.22);border-radius:24px;overflow:hidden;background:linear-gradient(120deg,rgba(34,28,30,.97),rgba(19,22,29,.97));box-shadow:0 18px 55px rgba(0,0,0,.2)}
@@ -85,3 +85,31 @@
 @media(max-width:900px){.translations-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.translations-hero-art{min-height:220px}.translations-hero{padding:28px}.translations-toolbar{align-items:stretch;flex-direction:column}.translations-search{width:100%}}
 @media(max-width:620px){.translations-page{padding:18px 2px 45px}.translations-hero{grid-template-columns:1fr;padding:24px 20px;gap:3px}.translations-hero h1{font-size:37px}.translations-hero-art{min-height:180px}.orbit-a{width:245px;height:120px}.orbit-b{width:180px;height:180px}.translation-orbit-core{width:100px;height:100px;border-radius:30px}.translation-featured{grid-template-columns:1fr}.translation-featured-image{min-height:190px}.translation-featured-copy{padding:23px}.translation-featured-index{font-size:90px;bottom:-25px}.translations-section-heading{align-items:flex-start;flex-direction:column}.translations-grid{grid-template-columns:1fr;gap:13px}.translation-card-image{aspect-ratio:16/8.5}.translations-filters{display:grid;grid-template-columns:repeat(3,1fr)}.translations-filters button{padding-inline:6px;font-size:8px}.translations-source-note{align-items:flex-start;flex-wrap:wrap}.translations-source-note>div:nth-child(2){flex-basis:calc(100% - 55px)}.translations-source-note>a{margin-right:51px}}
 @media(prefers-reduced-motion:reduce){.translations-page *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Bilingual translation mark: Latin A paired with the Persian letter Fe. */
+.translation-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
+  unicode-bidi: isolate;
+  line-height: .92;
+  white-space: nowrap;
+}
+.translation-mark-latin {
+  color: #f0d7ad;
+  font-family: Arial, sans-serif;
+  font-size: .88em;
+  font-weight: 900;
+  letter-spacing: -.08em;
+}
+.translation-mark-persian {
+  margin-left: -1px;
+  color: #fff0d4;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 1.02em;
+  font-weight: 950;
+  line-height: 1;
+  transform: translateY(1px);
+}

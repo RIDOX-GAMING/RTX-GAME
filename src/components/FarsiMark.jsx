@@ -1,7 +1,8 @@
-export default function FarsiMark({ size = 18, color = "inherit", glow = false }) {
+export default function FarsiMark({ size = 18, color = "inherit", glow = false, className = "" }) {
   return (
     <span
       aria-hidden="true"
+      className={["farsi-mark", className].filter(Boolean).join(" ")}
       style={{
         display: "inline-flex",
         flex: "0 0 auto",

@@ -66,7 +66,7 @@ function Navbar() {
 
   const navItems = [
     { to: "/", label: "خونه", icon: <HomeIcon size={18} /> },
-    { to: "/farsisaz-ha", label: "فارسی‌سازها", icon: <FarsiMark size={18} /> },
+    { to: "/farsisaz-ha", label: "فارسی‌سازها", icon: <FarsiMark size={18} className="sidebar-farsi-mark" /> },
     { to: "/dns", label: "تست اتصال", icon: <Globe size={18} /> },
     { to: "/chat", label: "چت", icon: <MessageCircle size={18} />, authOnly: true },
     { to: "/settings", label: "ترفندهای گیم", icon: <SettingsIcon size={18} /> },

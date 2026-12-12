@@ -5,6 +5,7 @@ import {
   Search, ShieldCheck, Sparkles, X,
 } from "lucide-react";
 import FarsiMark from "../components/FarsiMark";
+import TranslationMark from "../components/TranslationMark";
 import { fetchTranslations, updatePageSeo } from "../services/translations";
 import "./Translations.css";
 
@@ -84,7 +85,7 @@ export default function Translations() {
         <div className="translations-hero-art" aria-hidden="true">
           <div className="translation-orbit orbit-a" />
           <div className="translation-orbit orbit-b" />
-          <div className="translation-orbit-core"><FarsiMark size={48} glow /></div>
+          <div className="translation-orbit-core"><TranslationMark size={48} /></div>
           <span className="translation-orbit-label">LOCALIZE / PLAY</span>
         </div>
       </section>
