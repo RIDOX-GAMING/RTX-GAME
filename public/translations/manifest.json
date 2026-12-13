@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-13",
   "maintainer": "MiXO6",
   "translations": [
     {
@@ -34,6 +34,39 @@
       ],
       "seoTitle": "فارسی‌ساز Double Dealers (کلاهبرداران) | RTX GAME MIX",
       "seoDescription": "معرفی فارسی‌ساز بازی Double Dealers (کلاهبرداران) از MiXO6 در RTX GAME MIX؛ تصویر رسمی، مشخصات فایل و راهنمای نصب فارسی."
+    },
+    {
+      "id": "bleeding-nightmare",
+      "slug": "bleeding-nightmare",
+      "gameTitle": "Bleeding Nightmare",
+      "localizedTitle": "کابوس خونی",
+      "displayTitle": "فارسی‌ساز Bleeding Nightmare | کابوس خونی",
+      "shortDescription": "فارسی‌ساز Bleeding Nightmare برای نسخه هماهنگ‌شده P2P؛ سازگاری با نسخه‌های دیگر تضمین نشده.",
+      "description": "فارسی‌ساز Bleeding Nightmare (کابوس خونی) از MiXO6. این بسته برای ساختار نسخه هماهنگ‌شده P2P بازی تهیه شده و ممکن است با نسخه‌های دیگر بازی سازگار نباشد. فایل دانلود شامل نصب‌کننده و راهنمای آفلاین است.",
+      "image": "/translations/bleeding-nightmare.svg",
+      "platform": "Windows / PC",
+      "language": "فارسی",
+      "version": "P2P Edition",
+      "status": "available",
+      "author": "MiXO6",
+      "fileName": "BleedingNightmare.zip",
+      "fileSizeBytes": 32241160,
+      "sha256": "1a5e4e38b6a6234de08ab7f3696859097fb66b0c626acc37184bacbbbdcab9c2",
+      "downloadUrl": "https://kcsmtywrizaoeyvogezf.supabase.co/storage/v1/object/public/game-downloads/BleedingNightmare.zip",
+      "securityNotice": "این نصب‌کننده امضای دیجیتال Authenticode ندارد و در اینجا به‌طور مستقل از نظر بدافزار اسکن نشده است. اگر Windows Security یا آنتی‌ویروس هشدار داد، اجرا را متوقف کن و هشدار را نادیده نگیر.",
+      "updatedAt": "2026-12-13",
+      "keywords": [
+        "RTX GAME MIX",
+        "RTX GAME MiXO6",
+        "Bleeding Nightmare Persian Patch",
+        "Bleeding Nightmare فارسی ساز",
+        "فارسی‌ساز کابوس خونی",
+        "دانلود فارسی‌ساز Bleeding Nightmare",
+        "MiXO6 Bleeding Nightmare",
+        "P2P Persian Localization"
+      ],
+      "seoTitle": "فارسی‌ساز Bleeding Nightmare (کابوس خونی) | RTX GAME MIX",
+      "seoDescription": "معرفی فارسی‌ساز Bleeding Nightmare (کابوس خونی) از MiXO6 برای نسخه هماهنگ‌شده P2P؛ مشخصات فایل، هش دانلود و راهنمای نصب."
     }
   ]
 }
