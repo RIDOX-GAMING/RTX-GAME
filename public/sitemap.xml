@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://rtx-game.rtx-game.workers.dev/</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://rtx-game.rtx-game.workers.dev/dns</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://rtx-game.rtx-game.workers.dev/settings</loc><lastmod>2026-12-12</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://rtx-game.rtx-game.workers.dev/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/logo.png</image:loc><image:title>RTX GAME؛ پورتال گیمینگ فارسی</image:title></image:image>
+  </url>
+  <url>
+    <loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/bleeding-nightmare.svg</image:loc><image:title>فارسی‌ساز Bleeding Nightmare؛ کابوس خونی</image:title></image:image>
+    <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/double-dealers.webp</image:loc><image:title>فارسی‌ساز Double Dealers؛ کلاهبرداران</image:title></image:image>
+  </url>
+  <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha/bleeding-nightmare</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/bleeding-nightmare.svg</image:loc><image:title>کاور فارسی‌ساز کابوس خونی</image:title></image:image></url>
+  <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha/double-dealers</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/double-dealers.webp</image:loc><image:title>کاور فارسی‌ساز کلاهبرداران</image:title></image:image></url>
+  <url><loc>https://rtx-game.rtx-game.workers.dev/dns</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://rtx-game.rtx-game.workers.dev/settings</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
