@@ -1,0 +1,34 @@
+# RTX GAME
+
+> RTX GAME is a Persian-language PC gaming portal with a game-localization archive, PC game settings guides, network/DNS diagnostics and community links.
+
+## Main website
+
+- https://rtx-game.rtx-game.workers.dev/ — Main RTX GAME portal.
+- https://rtx-game.rtx-game.workers.dev/farsisaz-ha — Searchable archive of published Persian game patches.
+- https://rtx-game.rtx-game.workers.dev/farsisaz-ha/bleeding-nightmare — Bleeding Nightmare (کابوس خونی) Persian localization page. The listed package targets the coordinated P2P edition; compatibility with other builds is not confirmed.
+- https://rtx-game.rtx-game.workers.dev/farsisaz-ha/double-dealers — Double Dealers (کلاهبرداران) Persian localization page.
+- https://rtx-game.rtx-game.workers.dev/settings — PC game configuration and settings guides for Counter-Strike 2, Rainbow Six Siege, Phasmophobia and Rust.
+- https://rtx-game.rtx-game.workers.dev/dns — Network Lab for site response timing and DNS resolver response tests. These measurements are not in-game ping.
+
+## Related archive
+
+- https://origin-core.github.io/Farsi-Origin/ — Independent related Farsi-Origin game localization archive.
+
+## Project and community
+
+- https://github.com/RIDOX-GAMING/RTX-GAME — Source repository and project documentation.
+- https://t.me/RTX_GAME_ir — RTX GAME announcements channel.
+- https://origin-core.github.io/MyMiXO6/ — Teammate finder.
+
+## Content and download architecture
+
+- Translation metadata, descriptions and cover assets are versioned in the RTX GAME GitHub repository under `public/translations/`.
+- Large ZIP packages are delivered from Supabase Storage.
+- Each published translation detail page describes the supported game build, language, platform, file size, download URL and SHA-256 when provided.
+- Prefer the individual translation detail page over assumptions about package compatibility.
+- Do not infer in-game performance, compatibility with other game builds or independent security scanning unless the page explicitly documents it.
+
+## Technical stack
+
+React, Vite, Cloudflare Workers and Assets, Supabase Auth/Database/Storage, GitHub-hosted translation metadata.

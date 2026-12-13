@@ -75,8 +75,8 @@ export default function Home() {
         <div className="home-hero-copy">
           <div className="home-eyebrow"><span className="home-eyebrow-line"/> RTX GAME MIX / MiXO6 NETWORK</div>
           <span className="home-kicker"><Sparkles size={14}/> RTX GAME MIX · دنیای گیمینگ MiXO6</span>
-          <h1>RTX GAME MIX؛<br/><em>بازی رو فارسی تجربه کن.</em></h1>
-          <p className="home-intro">فارسی‌ساز بازی‌های PC رو پیدا کن، تنظیماتتو بهتر کن، با بقیه گپ بزن و هم‌تیمی پیدا کن؛ همه‌ش همین‌جاست.</p>
+          <h1>RTX GAME MIX؛<br/><em>پورتال گیمینگ فارسی.</em></h1>
+          <p className="home-intro">فارسی‌ساز بازی‌های PC، راهنمای تنظیمات، تست اتصال و بخش‌های کامیونیتی رو از یک پورتال پیدا کن؛ هر چیزی که برای تجربه بهتر گیمینگ لازم داری، اینجاست.</p>
           <div className="home-actions">
             <Link to="/farsisaz-ha" className="home-primary-action"><FarsiMark size={18} /> دیدن فارسی‌سازها <ArrowLeft size={17}/></Link>
             <a href={TEAMMATE_URL} target="_blank" rel="noopener noreferrer" className="home-secondary-action"><Users size={18}/> هم‌تیمی پیدا کن <ArrowUpLeft size={16}/></a>
@@ -143,6 +143,7 @@ export default function Home() {
         <div className="home-channel-emblem"><SendIcon/></div>
         <div className="home-channel-copy"><span>RTX GAME / OFFICIAL CHANNEL</span><h2>از خبرهای جدید جا نمونی.</h2><p>آپدیت‌ها و خبرهای RTX GAME رو تو کانال تلگرام ببین.</p></div>
         <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer">بزن بریم تلگرام <ArrowLeft size={17}/></a>
+          <a href="https://origin-core.github.io/Farsi-Origin/" target="_blank" rel="noopener noreferrer">آرشیو Farsi-Origin <ArrowUpLeft size={16}/></a>
       </section>
     </main>
   );

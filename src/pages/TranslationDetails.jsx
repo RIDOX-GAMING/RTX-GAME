@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, ArrowUpRight, Check, ChevronLeft, Download,
   FileArchive, FileCheck2, HardDrive, LoaderCircle,
-  Monitor, ShieldAlert, Sparkles, X,
+  Monitor, Sparkles, X,
 } from "lucide-react";
 import FarsiMark from "../components/FarsiMark";
 import { fetchTranslations, formatFileSize, updatePageSeo } from "../services/translations";
@@ -86,15 +86,6 @@ export default function TranslationDetails() {
             <span><Monitor size={14} /> {item.platform}</span>
             <span>نسخه {item.version}</span>
           </div>
-          {item.securityNotice && (
-            <aside className="translation-security-note" role="note">
-              <ShieldAlert size={19} />
-              <div>
-                <strong>نکته امنیتی قبل از اجرا</strong>
-                <p>{item.securityNotice}</p>
-              </div>
-            </aside>
-          )}
           <button type="button" className={"translation-download-button" + (item.downloadUrl ? "" : " is-pending")} onClick={handleDownload} disabled={!item.downloadUrl}>
             <Download size={18} />
             <span>{item.downloadUrl ? "دانلود فارسی‌ساز" : "فایل دانلود هنوز به سایت منتقل نشده"}</span>
@@ -112,21 +103,42 @@ export default function TranslationDetails() {
           <div className="translation-info-row"><span>نسخه</span><strong>{item.version}</strong></div>
           <div className="translation-info-row"><span>سیستم‌عامل</span><strong>{item.platform}</strong></div>
           <div className="translation-info-row"><span>سازنده</span><strong>{item.author || "MiXO6"}</strong></div>
+          {item.compatibilityNote && <div className="translation-info-row"><span>سازگاری نسخه</span><strong>{item.compatibilityNote}</strong></div>}
+          {item.signatureStatus && <div className="translation-info-row"><span>امضای دیجیتال</span><strong>{item.signatureStatus}</strong></div>}
           <div className="translation-hash"><span>SHA-256</span><code>{item.sha256}</code></div>
         </div>
 
         <article className="translation-install-panel">
           <div className="translation-panel-heading"><FileArchive size={18} /><h2>راهنمای نصب</h2></div>
           <ol>
-            <li><span>۱</span><div><strong>فایل فشرده را دریافت کن</strong><p>بسته فارسی‌ساز را از دکمه دانلود همین صفحه دریافت کن.</p></div></li>
-            <li><span>۲</span><div><strong>محتویات ZIP را استخراج کن</strong><p>فایل فشرده را در یک پوشه جداگانه Extract کن.</p></div></li>
-            <li><span>۳</span><div><strong>فایل نصب را اجرا کن</strong><p>فایل Setup را اجرا کن و مراحل نمایش‌داده‌شده در نصب‌کننده را دنبال کن.</p></div></li>
+            {(item.installationSteps?.length ? item.installationSteps : [
+              { title: "فایل فشرده را دریافت کن", description: "بسته فارسی‌ساز را از دکمه دانلود همین صفحه دریافت کن." },
+              { title: "محتویات ZIP را استخراج کن", description: "فایل فشرده را در یک پوشه جداگانه Extract کن." },
+              { title: "راهنمای نصب را بخوان", description: "راهنمای داخل بسته را بررسی کن و مراحل را مطابق نسخه بازی دنبال کن." },
+            ]).map((step, index) => (
+              <li key={step.title + index}><span>{(index + 1).toLocaleString("fa-IR")}</span><div><strong>{step.title}</strong><p>{step.description}</p></div></li>
+            ))}
           </ol>
-          <div className="translation-install-foot"><HardDrive size={16} /> قبل از نصب، بازی را ببند و مسیر نصب را با دقت انتخاب کن.</div>
+          <div className="translation-install-foot"><HardDrive size={16} /> راهنمای هر بسته با نسخه و فایل همان فارسی‌ساز هماهنگ شده است.</div>
         </article>
       </section>
 
-      <div className="translation-back-row"><Link to="/farsisaz-ha"><ArrowLeft size={17} /> بازگشت به مخزن فارسی‌سازها</Link></div>
+      {item.faq?.length > 0 && (
+        <section className="translation-faq" aria-labelledby="translation-faq-title">
+          <div className="translation-panel-heading"><FileCheck2 size={18} /><h2 id="translation-faq-title">پرسش‌های متداول</h2></div>
+          {item.faq.map((entry, index) => (
+            <article key={entry.question + index}>
+              <h3>{entry.question}</h3>
+              <p>{entry.answer}</p>
+            </article>
+          ))}
+        </section>
+      )}
+
+      <div className="translation-back-row">
+        <Link to="/farsisaz-ha"><ArrowLeft size={17} /> بازگشت به مخزن فارسی‌سازها</Link>
+        <a href="https://origin-core.github.io/Farsi-Origin/" target="_blank" rel="noopener noreferrer">آرشیو مرتبط Farsi-Origin <ArrowUpRight size={15}/></a>
+      </div>
 
       {downloadEffect && (
         <div className="translation-download-overlay" role="status" aria-live="polite">
