@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import {
   ArrowLeft, ArrowUpRight, Check, ChevronLeft, Download,
   FileArchive, FileCheck2, HardDrive, LoaderCircle,
-  Monitor, Sparkles, X,
+  Monitor, ShieldAlert, Sparkles, X,
 } from "lucide-react";
 import FarsiMark from "../components/FarsiMark";
 import { fetchTranslations, formatFileSize, updatePageSeo } from "../services/translations";
@@ -86,6 +86,15 @@ export default function TranslationDetails() {
             <span><Monitor size={14} /> {item.platform}</span>
             <span>نسخه {item.version}</span>
           </div>
+          {item.securityNotice && (
+            <aside className="translation-security-note" role="note">
+              <ShieldAlert size={19} />
+              <div>
+                <strong>نکته امنیتی قبل از اجرا</strong>
+                <p>{item.securityNotice}</p>
+              </div>
+            </aside>
+          )}
           <button type="button" className={"translation-download-button" + (item.downloadUrl ? "" : " is-pending")} onClick={handleDownload} disabled={!item.downloadUrl}>
             <Download size={18} />
             <span>{item.downloadUrl ? "دانلود فارسی‌ساز" : "فایل دانلود هنوز به سایت منتقل نشده"}</span>
