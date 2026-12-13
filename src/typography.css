@@ -1,0 +1,221 @@
+/* RTX GAME — Persian-first typography system */
+@font-face {
+  font-family: "Estedad";
+  src: url("https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/Estedad%5Bwght%5D.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  font-family: "Estedad", "Vazirmatn", Tahoma, Arial, sans-serif;
+  font-size: 16px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+html,
+body {
+  font-family: "Estedad", "Vazirmatn", Tahoma, Arial, sans-serif !important;
+  font-size: 16px !important;
+}
+
+body,
+body button,
+body input,
+body textarea,
+body select {
+  font-family: "Estedad", "Vazirmatn", Tahoma, Arial, sans-serif !important;
+}
+
+body {
+  line-height: 1.9;
+  letter-spacing: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Estedad", "Vazirmatn", Tahoma, Arial, sans-serif !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5;
+}
+
+/* Reading text: paragraphs, lists, and form labels never fall below a readable size. */
+body :is(p, li, label) {
+  font-size: max(14px, 0.9em) !important;
+  line-height: 1.95 !important;
+}
+
+body :is(button, input, textarea, select) {
+  font-size: max(14px, 0.875em) !important;
+  line-height: 1.65 !important;
+}
+
+/* Compact UI copy, metadata and tags are scaled up without affecting icons or headings. */
+body :is(
+  [class*="description"],
+  [class*="subtitle"],
+  [class*="caption"],
+  [class*="meta"],
+  [class*="hint"],
+  [class*="text"],
+  [class*="copy"],
+  [class*="notice"],
+  [class*="label"],
+  [class*="tag"],
+  [class*="badge"],
+  [class*="pill"],
+  [class*="proof"],
+  [class*="stats"],
+  [class*="foot"],
+  [class*="overline"],
+  [class*="eyebrow"],
+  .translation-info-row,
+  .translation-hash,
+  .translation-install-panel li strong,
+  .translation-install-panel li p,
+  .translation-detail-byline,
+  .translation-back-row a,
+  .translations-state,
+  .translation-card-footer,
+  .translations-source-note,
+  .chat-meta time,
+  .chat-online,
+  .dns-metric-label,
+  .dns-result-foot,
+  .dns-endpoint-label,
+  .connection-copy small,
+  .connection-metric span,
+  .game-meta span,
+  .game-card-footer,
+  .games-count,
+  .configs-info strong,
+  .configs-info span,
+  .footer-brand strong,
+  .footer-brand span,
+  .footer-copy,
+  .footer-telegram,
+  .sidebar-account-text strong,
+  .sidebar-account-text small
+) {
+  font-size: max(13px, 0.82em) !important;
+  line-height: 1.8 !important;
+}
+
+body small {
+  font-size: max(13px, 0.82em) !important;
+  line-height: 1.8 !important;
+}
+
+/* Keep long technical values readable and selectable. */
+code,
+pre {
+  font-family: Consolas, "Courier New", monospace !important;
+  letter-spacing: 0 !important;
+  overflow-wrap: anywhere;
+}
+
+::placeholder {
+  font-family: "Estedad", "Vazirmatn", Tahoma, Arial, sans-serif !important;
+  opacity: 1;
+}
+
+/* Mobile navigation: two readable rows instead of eight tiny labels. */
+@media (max-width: 760px) {
+  .site-sidebar {
+    right: 8px !important;
+    left: 8px !important;
+    bottom: 8px !important;
+    width: auto !important;
+    height: 112px !important;
+    padding: 7px 9px !important;
+    border-radius: 20px !important;
+  }
+
+  .sidebar-nav {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(2, minmax(0, 1fr)) !important;
+    align-items: stretch !important;
+    gap: 4px !important;
+    height: 100% !important;
+    overflow: visible !important;
+  }
+
+  .sidebar-link {
+    min-width: 0 !important;
+    min-height: 44px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 3px 2px !important;
+    font-size: 13px !important;
+  }
+
+  .sidebar-link-icon {
+    width: 21px !important;
+    height: 21px !important;
+    flex: 0 0 21px !important;
+  }
+
+  .sidebar-link-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+  }
+
+  .sidebar-link-label {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    text-align: center !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+  }
+
+  .sidebar-external-icon {
+    width: 9px !important;
+    height: 9px !important;
+  }
+
+  .app-main {
+    padding-bottom: 145px !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .site-sidebar {
+    height: 108px !important;
+    padding: 6px 7px !important;
+  }
+
+  .sidebar-nav {
+    gap: 3px !important;
+  }
+
+  .sidebar-link {
+    min-height: 42px !important;
+  }
+
+  .sidebar-link-label {
+    font-size: 11.5px !important;
+  }
+
+  .app-main {
+    padding-bottom: 139px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
