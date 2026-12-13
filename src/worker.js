@@ -262,7 +262,7 @@ function buildSitemap(translations) {
   const publicTranslations = translations.filter((item) => item?.status === "available" && item.slug);
   const latestTranslationDate = publicTranslations
     .map((item) => item.updatedAt)
-    .filter((value) => /^\\d{4}-\\d{2}-\\d{2}$/.test(value || ""))
+    .filter((value) => /^\d{4}-\d{2}-\d{2}$/.test(value || ""))
     .sort()
     .at(-1) || SITE_LASTMOD;
   const routes = [
@@ -283,7 +283,7 @@ function buildSitemap(translations) {
     { path: "/settings", lastmod: SITE_LASTMOD },
     ...publicTranslations.map((item) => ({
       path: "/farsisaz-ha/" + encodeURIComponent(item.slug),
-      lastmod: /^\\d{4}-\\d{2}-\\d{2}$/.test(item.updatedAt || "") ? item.updatedAt : SITE_LASTMOD,
+      lastmod: /^\d{4}-\d{2}-\d{2}$/.test(item.updatedAt || "") ? item.updatedAt : SITE_LASTMOD,
       images: item.image ? [{ src: item.image, title: item.imageAlt || item.displayTitle || item.gameTitle }] : [],
     })),
   ];
@@ -295,7 +295,7 @@ function buildSitemap(translations) {
     }).join("");
     return "  <url><loc>" + SITE_ORIGIN + escapeXml(route.path) + "</loc><lastmod>" +
       escapeXml(route.lastmod) + "</lastmod>" + images + "</url>";
-  }).join("\\n");
+  }).join("\n");
   return new Response('<?xml version="1.0" encoding="UTF-8"?>\\n' +
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\\n' +
     entries + "\\n</urlset>", {
@@ -628,6 +628,8 @@ function applyPageSeo(response, metadata) {
     .on('meta[property="og:description"]', { element(element) { element.setAttribute("content", metadata.description); } })
     .on('meta[property="og:url"]', { element(element) { element.setAttribute("content", metadata.canonical); } })
     .on('meta[property="og:image"]', { element(element) { element.setAttribute("content", metadata.image); } })
+    .on('meta[property="og:image:alt"]', { element(element) { element.setAttribute("content", metadata.imageAlt || metadata.title); } })
+    .on('meta[property="og:type"]', { element(element) { element.setAttribute("content", metadata.ogType || "website"); } })
     .on('meta[name="twitter:title"]', { element(element) { element.setAttribute("content", metadata.title); } })
     .on('meta[name="twitter:description"]', { element(element) { element.setAttribute("content", metadata.description); } })
     .on('meta[name="twitter:image"]', { element(element) { element.setAttribute("content", metadata.image); } })
