@@ -104,7 +104,6 @@ export default function TranslationDetails() {
           <div className="translation-info-row"><span>سیستم‌عامل</span><strong>{item.platform}</strong></div>
           <div className="translation-info-row"><span>سازنده</span><strong>{item.author || "MiXO6"}</strong></div>
           {item.compatibilityNote && <div className="translation-info-row"><span>سازگاری نسخه</span><strong>{item.compatibilityNote}</strong></div>}
-          {item.signatureStatus && <div className="translation-info-row"><span>امضای دیجیتال</span><strong>{item.signatureStatus}</strong></div>}
           <div className="translation-hash"><span>SHA-256</span><code>{item.sha256}</code></div>
         </div>
 
