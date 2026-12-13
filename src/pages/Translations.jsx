@@ -21,8 +21,8 @@ export default function Translations() {
 
   useEffect(() => {
     updatePageSeo({
-      title: "مخزن فارسی‌ساز بازی‌ها | RTX GAME MIX و MiXO6",
-      description: "مخزن فارسی‌سازهای بازی در RTX GAME MIX؛ دانلود فارسی‌ساز بازی‌های PC، دیدن تصاویر، نسخه‌ها، مشخصات فایل و راهنمای نصب. هر فارسی‌ساز صفحه اختصاصی و لینک قابل جست‌وجو دارد.",
+      title: "دانلود فارسی‌ساز بازی‌های PC؛ مخزن RTX GAME و MiXO6",
+      description: "آرشیو فارسی‌ساز بازی‌های کامپیوتر در RTX GAME؛ جست‌وجوی عنوان بازی و فارسی، مشاهده نسخه سازگار، کاور، مشخصات ZIP، هش SHA-256 و راهنمای نصب هر بسته.",
       canonical: SITE + "/farsisaz-ha",
       image: items[0]?.image || SITE + "/logo.png",
     });
@@ -172,7 +172,8 @@ export default function Translations() {
       <section className="translations-source-note">
         <div className="translations-source-icon"><ShieldCheck size={20} /></div>
         <div><strong>اطلاعات از مخزن رسمی RTX GAME</strong><p>مشخصات، تصویر و فهرست فارسی‌سازها از فایل‌های نسخه‌بندی‌شده مخزن GitHub بارگذاری می‌شن؛ نیازی به ذخیره این محتوا در دیتابیس Supabase نیست.</p></div>
-        <a href="https://github.com/RIDOX-GAMING/RTX-GAME/tree/main/public/translations" target="_blank" rel="noreferrer">مخزن GitHub <ArrowUpLeft size={14} /></a>
+        <a href="https://origin-core.github.io/Farsi-Origin/" target="_blank" rel="noopener noreferrer">آرشیو Farsi-Origin <ArrowUpLeft size={14} /></a>
+        <a href="https://github.com/RIDOX-GAMING/RTX-GAME/tree/main/public/translations" target="_blank" rel="noopener noreferrer">مخزن GitHub <ArrowUpLeft size={14} /></a>
       </section>
     </main>
   );
