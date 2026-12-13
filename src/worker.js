@@ -495,9 +495,6 @@ function renderDetailHtml(item) {
   const compatibility = item.compatibilityNote
     ? '<p><strong>سازگاری نسخه:</strong> ' + escapeHtml(item.compatibilityNote) + '</p>'
     : "";
-  const signature = item.signatureStatus
-    ? '<li>وضعیت امضای نصب‌کننده: ' + escapeHtml(item.signatureStatus) + '</li>'
-    : "";
   return '<main lang="fa" dir="rtl"><nav aria-label="مسیر صفحه"><a href="/">خانه</a> / <a href="/farsisaz-ha">مخزن فارسی‌سازها</a> / <span>' + escapeHtml(item.gameTitle) + '</span></nav>' +
     '<article><h1>دانلود فارسی‌ساز ' + escapeHtml(item.gameTitle) + ' (' + escapeHtml(item.localizedTitle) + ') برای کامپیوتر</h1>' +
     '<img src="' + escapeHtml(item.image || "/logo.png") + '" alt="' + escapeHtml(item.imageAlt || ("کاور فارسی‌ساز " + item.gameTitle)) + '" width="960" loading="eager">' +
