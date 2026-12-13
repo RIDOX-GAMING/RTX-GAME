@@ -495,9 +495,6 @@ function renderDetailHtml(item) {
   const compatibility = item.compatibilityNote
     ? '<p><strong>سازگاری نسخه:</strong> ' + escapeHtml(item.compatibilityNote) + '</p>'
     : "";
-  const signature = item.signatureStatus
-    ? '<li>وضعیت امضای نصب‌کننده: ' + escapeHtml(item.signatureStatus) + '</li>'
-    : "";
   return '<main lang="fa" dir="rtl"><nav aria-label="مسیر صفحه"><a href="/">خانه</a> / <a href="/farsisaz-ha">مخزن فارسی‌سازها</a> / <span>' + escapeHtml(item.gameTitle) + '</span></nav>' +
     '<article><h1>دانلود فارسی‌ساز ' + escapeHtml(item.gameTitle) + ' (' + escapeHtml(item.localizedTitle) + ') برای کامپیوتر</h1>' +
     '<img src="' + escapeHtml(item.image || "/logo.png") + '" alt="' + escapeHtml(item.imageAlt || ("کاور فارسی‌ساز " + item.gameTitle)) + '" width="960" loading="eager">' +
@@ -509,7 +506,7 @@ function renderDetailHtml(item) {
     '<li>نسخه هدف: ' + escapeHtml(item.version || "نامشخص") + '</li>' +
     '<li>نام فایل: ' + escapeHtml(item.fileName || "") + '</li>' +
     '<li>حجم فایل: ' + escapeHtml(item.fileSizeBytes ? (item.fileSizeBytes / (1024 * 1024)).toFixed(2) + " MB" : "نامشخص") + '</li>' +
-    '<li>سازنده: ' + escapeHtml(item.author || "MiXO6") + '</li>' + signature + '</ul>' +
+    '<li>سازنده: ' + escapeHtml(item.author || "MiXO6") + '</li>' + '</ul>' +
     '<h2>راهنمای نصب فارسی‌ساز</h2><ol>' + stepsHtml + '</ol>' +
     faqHtml + download +
     '<p>آرشیو مرتبط: <a href="' + FARSI_ORIGIN_ARCHIVE + '" target="_blank" rel="noopener noreferrer">Farsi-Origin؛ آرشیو فارسی‌ساز بازی‌ها</a>.</p>' +
