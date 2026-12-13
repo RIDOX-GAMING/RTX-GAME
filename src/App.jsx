@@ -41,6 +41,7 @@ import "./App.css";
 import "./theme.css";
 
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
+const FARSI_ORIGIN_ARCHIVE = "https://origin-core.github.io/Farsi-Origin/";
 
 function ProtectedRoute({ children }) {
   const { loading, isAuthenticated } = useAuth();
@@ -223,6 +224,9 @@ export default function App() {
                 </div>
               </div>
               <span className="footer-copy">© RTX GAME</span>
+              <a href={FARSI_ORIGIN_ARCHIVE} target="_blank" rel="noopener noreferrer" className="footer-telegram">
+                <ExternalLink size={14} /> آرشیو Farsi-Origin
+              </a>
               <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="footer-telegram">
                 <Send size={14} /> تلگرام
               </a>
