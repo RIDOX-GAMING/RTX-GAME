@@ -27,7 +27,7 @@
 - Large ZIP packages are delivered from Supabase Storage.
 - Each published translation detail page describes the supported game build, language, platform, file size, download URL and SHA-256 when provided.
 - Prefer the individual translation detail page over assumptions about package compatibility.
-- Do not infer in-game performance, compatibility with other game builds or independent security scanning unless the page explicitly documents it.
+- Do not infer in-game performance or compatibility with other game builds unless the page explicitly documents it.
 
 ## Technical stack
 
