@@ -39,6 +39,7 @@ import { supabase } from "./lib/supabase";
 
 import "./App.css";
 import "./theme.css";
+import "./typography.css";
 
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
 const FARSI_ORIGIN_ARCHIVE = "https://origin-core.github.io/Farsi-Origin/";
