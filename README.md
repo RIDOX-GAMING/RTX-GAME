@@ -161,6 +161,7 @@ VITE_SUPABASE_PUBLISHABLE_KEY=YOUR_SUPABASE_PUBLISHABLE_KEY
 - HTML اولیه سمت Worker برای صفحه اصلی، آرشیو، راهنمای DNS، تنظیمات و جزئیات فارسی‌سازها.
 - داده ساختاریافته‌ی WebSite، Organization، CollectionPage، WebPage، BreadcrumbList و اطلاعات دانلود متناسب با محتوا.
 - `robots.txt` و نقشه سایت در `/sitemap.xml`؛ نقشه سایت به‌صورت پویا از manifest، صفحه‌های منتشرشده و کاورها ساخته می‌شود.
+- فایل تکمیلی `/llms.txt` نقشه‌ای خلاصه از صفحات عمومی و ساختار محتوای پروژه برای ابزارهای هوش مصنوعی فراهم می‌کند؛ جایگزین Search Console یا sitemap نیست.
 - لینک‌های داخلی قابل‌خزش، متن جایگزین تصویر و پیوند بین آرشیو RTX GAME و Farsi-Origin.
 
 ### ثبت و بررسی در Google Search Console
