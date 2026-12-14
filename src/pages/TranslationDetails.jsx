@@ -91,7 +91,7 @@ export default function TranslationDetails() {
             <span>{item.downloadUrl ? "دانلود فارسی‌ساز" : "دریافت به‌زودی فعال می‌شود"}</span>
             <ArrowUpRight size={17} />
           </button>
-          <div className="translation-detail-byline">منتشرشده توسط <strong>{item.author || "MiXO6"}</strong> در مخزن RTX GAME</div>
+          <div className="translation-detail-byline">تیم سازنده: <strong>{item.author || "MiXO6"}</strong></div>
         </div>
       </section>
 
