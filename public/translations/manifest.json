@@ -11,16 +11,16 @@
       "displayTitle": "Going my way? — مسافر؟",
       "shortDescription": "ترجمه فارسی بتا برای بازی Going my way? همراه با نصب‌کننده و راهنمای آفلاین بدون اسپویل.",
       "description": "فارسی‌ساز بازی Going my way? از تیم MiXO6 برای Windows / PC. این بسته شامل نصب‌کننده و راهنمای آفلاین بدون اسپویل است. ترجمه در حال حاضر در مرحله بتا قرار دارد و ممکن است برخی عبارت‌ها در نسخه‌های بعدی بازبینی شوند.",
-      "image": "/logo.png",
+      "image": "/translations/GoingMyWay.webp",
       "platform": "Windows / PC",
       "language": "فارسی",
       "version": "بتا",
       "status": "available",
       "author": "MiXO6",
-      "fileName": "MiXO6_GoingMyWay_Persian_Setup.zip",
+      "fileName": "GoingMyWay.zip",
       "fileSizeBytes": 1944792,
       "sha256": "9ce9b6c84f420eec94d2e4bfe84835dca2690ae594d24398bdc72d01e99218ed",
-      "downloadUrl": "",
+      "downloadUrl": "/downloads/GoingMyWay.zip",
       "updatedAt": "2026-12-14",
       "keywords": [
         "Going my way?",
@@ -32,7 +32,7 @@
       ],
       "seoTitle": "دانلود فارسی‌ساز Going my way? (مسافر؟) | RTX GAME و MiXO6",
       "seoDescription": "فارسی‌ساز بتای Going my way? برای کامپیوتر از تیم MiXO6؛ همراه نصب‌کننده، راهنمای آفلاین بدون اسپویل و مشخصات فایل.",
-      "imageAlt": "نشان RTX GAME برای صفحه فارسی‌ساز Going my way?",
+      "imageAlt": "کاور فارسی‌ساز بازی Going my way? با عنوان فارسی مسافر؟",
       "installationSteps": [
         {
           "title": "فایل ZIP را استخراج کن",
