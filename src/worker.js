@@ -395,7 +395,7 @@ function makePageSchema(pathname, translations, selected) {
       "@type": "CollectionPage",
       "@id": pageUrl + "#collection",
       "name": "مخزن فارسی‌ساز بازی‌های کامپیوتر | RTX GAME",
-      "description": "فهرست فارسی‌سازهای بازی‌های PC از RTX GAME و MiXO6؛ جست‌وجو، مشاهده مشخصات، نسخه سازگار، تصویر و لینک دانلود هر بسته.",
+      "description": "محل قرارگیری فارسی‌سازهای تیم‌های فارسی‌سازی RTX GAME، FARSI ORIGIN و MiX؛ مشاهده کاور، مشخصات و راهنمای هر ترجمه.",
       "url": pageUrl,
       "inLanguage": "fa-IR",
       "dateModified": publicTranslations.map((item) => item.updatedAt || "").sort().at(-1) || SITE_LASTMOD,
@@ -469,7 +469,7 @@ function renderCatalogHtml(translations) {
   return '<main lang="fa" dir="rtl">' +
     '<nav aria-label="مسیر صفحه"><a href="/">خانه</a> / <span>فارسی‌سازها</span></nav>' +
     '<h1>مخزن فارسی‌ساز بازی‌های کامپیوتر | دانلود ترجمه فارسی PC</h1>' +
-    '<p>در آرشیو RTX GAME و MiXO6، فارسی‌سازهای منتشرشده برای بازی‌های کامپیوتر را جست‌وجو کن. هر صفحه شامل نام بازی، عنوان فارسی، کاور، نسخه هدف، مشخصات فایل، هش دانلود و توضیحات نصب همان بسته است.</p>' +
+    '<p>محل قرارگیری فارسی‌سازهای تیم‌های فارسی‌سازی RTX GAME، FARSI ORIGIN و MiX.</p><p>تمام فایل‌ها تست شده و سالم هستند.</p>' +
     '<p>برای دیدن ترجمه‌های مرتبط در یک آرشیو دیگر، <a href="' + FARSI_ORIGIN_ARCHIVE + '" target="_blank" rel="noopener noreferrer">مخزن Farsi-Origin</a> را هم بررسی کن.</p>' +
     '<h2>فارسی‌سازهای منتشرشده</h2>' +
     '<section aria-label="فهرست فارسی‌سازها">' + cards + '</section>' +

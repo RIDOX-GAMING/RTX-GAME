@@ -88,7 +88,7 @@ export default function TranslationDetails() {
           </div>
           <button type="button" className={"translation-download-button" + (item.downloadUrl ? "" : " is-pending")} onClick={handleDownload} disabled={!item.downloadUrl}>
             <Download size={18} />
-            <span>{item.downloadUrl ? "دانلود فارسی‌ساز" : "فایل دانلود هنوز به سایت منتقل نشده"}</span>
+            <span>{item.downloadUrl ? "دانلود فارسی‌ساز" : "دریافت به‌زودی فعال می‌شود"}</span>
             <ArrowUpRight size={17} />
           </button>
           <div className="translation-detail-byline">منتشرشده توسط <strong>{item.author || "MiXO6"}</strong> در مخزن RTX GAME</div>

@@ -1,8 +1,67 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "maintainer": "MiXO6",
   "translations": [
+    {
+      "id": "going-my-way",
+      "slug": "going-my-way",
+      "gameTitle": "Going my way?",
+      "localizedTitle": "مسافر؟",
+      "displayTitle": "Going my way? — مسافر؟",
+      "shortDescription": "ترجمه فارسی بتا برای بازی Going my way? همراه با نصب‌کننده و راهنمای آفلاین بدون اسپویل.",
+      "description": "فارسی‌ساز بازی Going my way? از تیم MiXO6 برای Windows / PC. این بسته شامل نصب‌کننده و راهنمای آفلاین بدون اسپویل است. ترجمه در حال حاضر در مرحله بتا قرار دارد و ممکن است برخی عبارت‌ها در نسخه‌های بعدی بازبینی شوند.",
+      "image": "/translations/GoingMyWay.webp",
+      "platform": "Windows / PC",
+      "language": "فارسی",
+      "version": "بتا",
+      "status": "available",
+      "author": "MiXO6",
+      "fileName": "GoingMyWay.zip",
+      "fileSizeBytes": 1944792,
+      "sha256": "9ce9b6c84f420eec94d2e4bfe84835dca2690ae594d24398bdc72d01e99218ed",
+      "downloadUrl": "/downloads/GoingMyWay.zip",
+      "updatedAt": "2026-12-14",
+      "keywords": [
+        "Going my way?",
+        "Going My Way",
+        "فارسی‌ساز",
+        "ترجمه فارسی",
+        "مسافر؟",
+        "MiXO6"
+      ],
+      "seoTitle": "دانلود فارسی‌ساز Going my way? (مسافر؟) | RTX GAME و MiXO6",
+      "seoDescription": "فارسی‌ساز بتای Going my way? برای کامپیوتر از تیم MiXO6؛ همراه نصب‌کننده، راهنمای آفلاین بدون اسپویل و مشخصات فایل.",
+      "imageAlt": "کاور فارسی‌ساز بازی Going my way? با عنوان فارسی مسافر؟",
+      "installationSteps": [
+        {
+          "title": "فایل ZIP را استخراج کن",
+          "description": "محتویات بسته GoingMyWay.zip را در یک پوشه استخراج کن."
+        },
+        {
+          "title": "نصاب فارسی‌ساز را اجرا کن",
+          "description": "فایل MiXO6_GoingMyWay_Persian_Setup.exe را از پوشه استخراج‌شده اجرا کن و مراحل نمایش‌داده‌شده در نصاب را دنبال کن."
+        },
+        {
+          "title": "راهنمای آفلاین را بخوان",
+          "description": "فایل HTML همراه بسته، راهنمای فارسی و بدون اسپویل است و برای نمایش به اینترنت نیاز ندارد."
+        }
+      ],
+      "faq": [
+        {
+          "question": "این بسته شامل چه فایل‌هایی است؟",
+          "answer": "بسته شامل نصب‌کننده فارسی‌ساز و یک راهنمای HTML آفلاین است."
+        },
+        {
+          "question": "آیا راهنمای همراه بسته بدون اینترنت باز می‌شود؟",
+          "answer": "بله؛ راهنما به‌صورت یک فایل مستقل داخل ZIP قرار دارد."
+        },
+        {
+          "question": "وضعیت ترجمه چیست؟",
+          "answer": "این انتشار در مرحله بتا است و ممکن است بعضی عبارت‌ها در نسخه‌های بعدی بازبینی شوند."
+        }
+      ]
+    },
     {
       "id": "double-dealers",
       "slug": "double-dealers",
