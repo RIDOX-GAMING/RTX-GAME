@@ -22,7 +22,7 @@ export default function Translations() {
   useEffect(() => {
     updatePageSeo({
       title: "دانلود فارسی‌ساز بازی‌های PC؛ مخزن RTX GAME و MiXO6",
-      description: "آرشیو فارسی‌ساز بازی‌های کامپیوتر در RTX GAME؛ جست‌وجوی عنوان بازی و فارسی، مشاهده نسخه سازگار، کاور، مشخصات ZIP، هش SHA-256 و راهنمای نصب هر بسته.",
+      description: "محل قرارگیری فارسی‌سازهای تیم‌های فارسی‌سازی RTX GAME، FARSI ORIGIN و MiX؛ مشاهده کاور، مشخصات و راهنمای هر ترجمه.",
       canonical: SITE + "/farsisaz-ha",
       image: items[0]?.image || SITE + "/logo.png",
     });
@@ -71,8 +71,7 @@ export default function Translations() {
           <div className="translations-eyebrow"><span /> RTX GAME / LOCALIZATION ARCHIVE</div>
           <h1>بازی رو <em>فارسی</em> تجربه کن.</h1>
           <p>
-            مخزن فارسی‌سازهای MiXO6 در RTX GAME MIX؛ هر ترجمه با صفحه اختصاصی،
-            تصویر، مشخصات نسخه و فایل دریافت خودش.
+            محل قرارگیری فارسی‌سازهای تیم‌های فارسی‌سازی RTX GAME، FARSI ORIGIN و MiX.
           </p>
           <div className="translations-hero-stats">
             <div><strong>{items.length.toLocaleString("fa-IR")}</strong><span>فارسی‌ساز ثبت‌شده</span></div>
@@ -94,7 +93,7 @@ export default function Translations() {
         <section className="translation-featured">
           <div className="translation-featured-image">
             <img src={featured.image} alt={"تصویر فارسی‌ساز " + featured.gameTitle + " - " + featured.localizedTitle} />
-            <span className="translation-featured-tag"><Sparkles size={13} /> اولین انتشار MiXO6</span>
+            <span className="translation-featured-tag"><Sparkles size={13} /> تازه‌ترین فارسی‌ساز</span>
           </div>
           <div className="translation-featured-copy">
             <span className="translation-overline">FEATURED TRANSLATION / 001</span>
@@ -171,7 +170,7 @@ export default function Translations() {
 
       <section className="translations-source-note">
         <div className="translations-source-icon"><ShieldCheck size={20} /></div>
-        <div><strong>اطلاعات از مخزن رسمی RTX GAME</strong><p>مشخصات، تصویر و فهرست فارسی‌سازها از فایل‌های نسخه‌بندی‌شده مخزن GitHub بارگذاری می‌شن؛ نیازی به ذخیره این محتوا در دیتابیس Supabase نیست.</p></div>
+        <div><strong>تمام فایل‌ها تست شده و سالم هستند.</strong></div>
         <a href="https://origin-core.github.io/Farsi-Origin/" target="_blank" rel="noopener noreferrer">آرشیو Farsi-Origin <ArrowUpLeft size={14} /></a>
         <a href="https://github.com/RIDOX-GAMING/RTX-GAME/tree/main/public/translations" target="_blank" rel="noopener noreferrer">مخزن GitHub <ArrowUpLeft size={14} /></a>
       </section>
