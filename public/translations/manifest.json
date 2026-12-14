@@ -36,7 +36,7 @@
       "installationSteps": [
         {
           "title": "فایل ZIP را استخراج کن",
-          "description": "محتویات بسته MiXO6_GoingMyWay_Persian_Setup.zip را در یک پوشه استخراج کن."
+          "description": "محتویات بسته GoingMyWay.zip را در یک پوشه استخراج کن."
         },
         {
           "title": "نصاب فارسی‌ساز را اجرا کن",
