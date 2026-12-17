@@ -19,7 +19,7 @@ export async function fetchTranslations(signal) {
   return manifest.translations;
 }
 
-export function updatePageSeo({ title, description, canonical, image }) {
+export function updatePageSeo({ title, description, canonical, image, keywords }) {
   if (title) document.title = title;
 
   const setMeta = (selector, attribute, value) => {
@@ -35,6 +35,7 @@ export function updatePageSeo({ title, description, canonical, image }) {
   };
 
   setMeta('meta[name="description"]', "content", description);
+  setMeta('meta[name="keywords"]', "content", Array.isArray(keywords) ? keywords.join(", ") : keywords);
   setMeta('meta[property="og:title"]', "content", title);
   setMeta('meta[property="og:description"]', "content", description);
   setMeta('meta[property="og:url"]', "content", canonical);
