@@ -7,12 +7,14 @@
   </url>
   <url>
     <loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/bleeding-nightmare.svg</image:loc><image:title>فارسی‌ساز Bleeding Nightmare؛ کابوس خونی</image:title></image:image>
     <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/double-dealers.webp</image:loc><image:title>فارسی‌ساز Double Dealers؛ کلاهبرداران</image:title></image:image>
+    <image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/totally-safe-moon-project.webp</image:loc><image:title>کاور فارسی‌ساز Totally Safe Moon Project؛ پروژه ماه کاملاً امن</image:title></image:image>
   </url>
   <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha/bleeding-nightmare</loc><lastmod>2026-12-13</lastmod><image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/bleeding-nightmare.svg</image:loc><image:title>کاور فارسی‌ساز کابوس خونی</image:title></image:image></url>
   <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha/double-dealers</loc><lastmod>2026-12-12</lastmod><image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/double-dealers.webp</image:loc><image:title>کاور فارسی‌ساز کلاهبرداران</image:title></image:image></url>
+  <url><loc>https://rtx-game.rtx-game.workers.dev/farsisaz-ha/totally-safe-moon-project</loc><lastmod>2026-12-17</lastmod><image:image><image:loc>https://rtx-game.rtx-game.workers.dev/translations/totally-safe-moon-project.webp</image:loc><image:title>فارسی‌ساز Totally Safe Moon Project؛ پروژه ماه کاملاً امن</image:title></image:image></url>
   <url><loc>https://rtx-game.rtx-game.workers.dev/dns</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://rtx-game.rtx-game.workers.dev/settings</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>
