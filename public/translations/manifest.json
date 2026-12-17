@@ -1,8 +1,93 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-17",
   "maintainer": "MiXO6",
   "translations": [
+    {
+      "id": "totally-safe-moon-project",
+      "slug": "totally-safe-moon-project",
+      "gameTitle": "Totally Safe Moon Project",
+      "localizedTitle": "پروژه ماه کاملاً امن",
+      "displayTitle": "فارسی‌ساز Totally Safe Moon Project | پروژه ماه کاملاً امن",
+      "shortDescription": "فارسی‌ساز آزمایشی Totally Safe Moon Project برای ویندوز ۶۴ بیتی؛ همراه نصب‌کننده اختصاصی RTX GAME و راهنمای فارسی آفلاین.",
+      "description": "فارسی‌ساز بازی Totally Safe Moon Project از تیم RTX GAME برای Windows 64-bit منتشر شده است. این بسته شامل نصب‌کننده اختصاصی و راهنمای فارسی آفلاین است. نصب‌کننده می‌تواند مسیرهای رایج بازی را به‌صورت خودکار بررسی کند و در صورت نیاز امکان انتخاب دستی پوشه‌ای را می‌دهد که فایل اجرایی بازی و پوشه Totally Safe Moon Project_Data در آن قرار دارند. در صورت نبود BepInEx نسخه ۵، نصب‌کننده آن را دریافت و نصب می‌کند. این بسته برای نسخه Unity Mono تهیه شده و در حال حاضر در مرحله بتا قرار دارد؛ ممکن است بعضی ترجمه‌ها یا بخش‌های رابط کاربری نیازمند بازبینی باشند.",
+      "image": "/translations/totally-safe-moon-project.webp",
+      "platform": "Windows 64-bit",
+      "language": "فارسی",
+      "version": "1.0.2 Beta",
+      "status": "available",
+      "author": "RTX GAME",
+      "fileName": "TotallySafeMoonProject_Persian_v1.0.2.zip",
+      "fileSizeBytes": 1970216,
+      "sha256": "993a37b802ba75332bec93d970eb763b329953b97030437fe080cd0c4996357e",
+      "downloadUrl": "/downloads/TotallySafeMoonProject_Persian_v1.0.2.zip",
+      "updatedAt": "2026-12-17",
+      "keywords": [
+        "Totally Safe Moon Project",
+        "Totally Safe Moon Project Persian Patch",
+        "Totally Safe Moon Project فارسی ساز",
+        "دانلود فارسی‌ساز Totally Safe Moon Project",
+        "فارسی‌ساز پروژه ماه کاملاً امن",
+        "پروژه ماه کاملاً امن",
+        "RTX GAME",
+        "RTXG-AME",
+        "Unity Mono",
+        "BepInEx 5"
+      ],
+      "seoTitle": "دانلود فارسی‌ساز Totally Safe Moon Project (پروژه ماه کاملاً امن) | RTX GAME",
+      "seoDescription": "دانلود فارسی‌ساز Totally Safe Moon Project برای کامپیوتر؛ نسخه 1.0.2 بتا، نصب‌کننده اختصاصی RTX GAME، راهنمای آفلاین، ویندوز ۶۴ بیتی و Unity Mono.",
+      "seoKeywords": "Totally Safe Moon Project فارسی ساز, دانلود فارسی‌ساز Totally Safe Moon Project, پروژه ماه کاملاً امن, RTX GAME, RTXG-AME, Persian Patch, Unity Mono, BepInEx 5",
+      "imageAlt": "کاور فارسی‌ساز Totally Safe Moon Project با عنوان فارسی پروژه ماه کاملاً امن و نشان RTX GAME",
+      "compatibilityNote": "Windows 64-bit و Unity Mono. نصب‌کننده در صورت نبود BepInEx نسخه ۵ آن را نصب می‌کند. از BepInEx نسخه IL2CPP برای این بازی استفاده نکنید.",
+      "installationSteps": [
+        {
+          "title": "فایل ZIP را استخراج کن",
+          "description": "محتویات TotallySafeMoonProject_Persian_v1.0.2.zip را در یک پوشه جداگانه استخراج کن."
+        },
+        {
+          "title": "نصاب فارسی‌ساز را اجرا کن",
+          "description": "فایل RTXG-AME-TSMP-Persian-Setup-v1.0.2.exe را اجرا کن."
+        },
+        {
+          "title": "مسیر بازی را مشخص کن",
+          "description": "ابتدا تشخیص خودکار را امتحان کن. اگر بازی پیدا نشد، پوشه‌ای را انتخاب کن که فایل Totally Safe Moon Project.exe و پوشه Totally Safe Moon Project_Data کنار هم قرار دارند."
+        },
+        {
+          "title": "نصب را کامل کن",
+          "description": "مسیر نمایش‌داده‌شده را بررسی کن و روی نصب فارسی‌ساز بزن. اگر BepInEx نسخه ۵ نصب نباشد، نصاب آن را به‌صورت خودکار دریافت و نصب می‌کند."
+        },
+        {
+          "title": "بازی را اجرا کن",
+          "description": "پس از پیام پایان نصب، پنجره نصاب را ببند و بازی را از فایل اجرایی اصلی اجرا کن."
+        }
+      ],
+      "faq": [
+        {
+          "question": "این فارسی‌ساز برای چه سیستم‌عاملی است؟",
+          "answer": "این بسته برای ویندوز ۶۴ بیتی آماده شده است."
+        },
+        {
+          "question": "آیا باید BepInEx را جداگانه نصب کنم؟",
+          "answer": "خیر. طبق راهنمای بسته، اگر BepInEx نسخه ۵ روی سیستم نصب نباشد، نصاب آن را به‌صورت خودکار دریافت و نصب می‌کند."
+        },
+        {
+          "question": "آیا نسخه IL2CPP مناسب است؟",
+          "answer": "خیر. راهنمای این بسته تأکید می‌کند که برای این بازی از BepInEx نسخه IL2CPP استفاده نشود."
+        },
+        {
+          "question": "وضعیت ترجمه نهایی است؟",
+          "answer": "خیر. نسخه 1.0.2 در مرحله بتا است و ممکن است بعضی ترجمه‌ها، چینش متن‌ها یا بخش‌هایی از رابط کاربری نیازمند بازبینی باشند."
+        },
+        {
+          "question": "چطور فارسی‌ساز را حذف کنم؟",
+          "answer": "از بخش برنامه‌های نصب‌شده ویندوز مورد RTXG-AME / Totally Safe Moon Persian را حذف کن یا از فایل حذف‌کننده‌ای که نصاب در مسیر نصب ساخته استفاده کن. فایل‌های اصلی بازی و سایر مودها را دستی پاک نکن."
+        },
+        {
+          "question": "اگر بازی اجرا نشد چه گزارشی بفرستم؟",
+          "answer": "بازی را ببند و فایل BepInEx\\LogOutput.log را همراه نام بخش مشکل‌دار و تصویر صفحه برای تیم پشتیبانی RTX GAME ارسال کن."
+        }
+      ]
+    },
     {
       "id": "going-my-way",
       "slug": "going-my-way",
