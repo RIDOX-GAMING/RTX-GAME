@@ -40,6 +40,7 @@ export default function TranslationDetails() {
       description: item.seoDescription || item.description,
       canonical: SITE + "/farsisaz-ha/" + item.slug,
       image: item.image ? new URL(item.image, SITE).href : SITE + "/logo.png",
+      keywords: item.seoKeywords || item.keywords,
     });
   }, [item]);
 
