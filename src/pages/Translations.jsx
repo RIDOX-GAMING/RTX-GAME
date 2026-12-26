@@ -89,48 +89,23 @@ export default function Translations() {
       </section>
 
       <section className="translations-telegram-gateway">
-        <div className="translations-telegram-copy">
-          <div className="telegram-request-chip"><i /> RTX GAME / PATCH REQUEST</div>
-          <span className="telegram-copy-overline">YOUR GAME. YOUR LANGUAGE.</span>
-          <h2>فارسی‌ساز بازیتو <em>پیدا نکردی؟</em></h2>
+        <div className="telegram-gateway-copy">
+          <span className="telegram-gateway-kicker"><i /> RTX GAME / TELEGRAM</span>
+          <h2>فارسی‌ساز بازیتو پیدا نکردی؟</h2>
           <p>بیا تلگرام ببینم بازی مورد نظرت چیه، فارسی‌سازیش کنیم جیگر!</p>
-
           <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="translations-telegram-button">
-            <span className="telegram-button-icon"><Send size={24} /></span>
-            <span className="telegram-button-label">
-              <strong>درخواست فارسی‌ساز</strong>
-              <small>اسم بازی رو بفرست تا بررسیش کنیم</small>
+            <span className="telegram-button-icon"><Send size={23} /></span>
+            <span className="telegram-button-copy">
+              <strong>ورود به کانال تلگرام</strong>
+              <small>درخواست فارسی‌ساز بازی مورد نظرت</small>
             </span>
-            <span className="telegram-button-arrow"><ArrowUpLeft size={22} /></span>
+            <ArrowUpLeft size={20} />
           </a>
-          <div className="telegram-gateway-signature">
-            <span>RTX GAME</span><i /><span>MiXO6 LOCALIZATION</span>
-          </div>
         </div>
-
-        <div className="translations-telegram-art" aria-hidden="true">
-          <div className="telegram-art-grid" />
-          <span className="telegram-orbit telegram-orbit-one" />
-          <span className="telegram-orbit telegram-orbit-two" />
-          <span className="telegram-orbit telegram-orbit-three" />
-          <div className="telegram-planet">
-            <span className="telegram-planet-glow" />
-            <Send size={48} />
-          </div>
-          <div className="telegram-float-card telegram-float-card-one">
-            <span>GAME REQUEST</span>
-            <strong>???</strong>
-            <i><b /></i>
-          </div>
-          <div className="telegram-float-card telegram-float-card-two">
-            <span>LANGUAGE</span>
-            <strong>FA <em>فارسی</em></strong>
-            <i><b /></i>
-          </div>
-          <span className="telegram-orbit-node telegram-orbit-node-one" />
-          <span className="telegram-orbit-node telegram-orbit-node-two" />
-          <span className="telegram-art-index">01 / SEND YOUR GAME</span>
+        <div className="telegram-icon-float" aria-hidden="true">
+          <span className="telegram-icon-orb"><Send size={52} /></span>
         </div>
+        <span className="telegram-gateway-signature">RTX GAME <i /> MiXO6</span>
       </section>
 
       <section className="translations-catalog">
