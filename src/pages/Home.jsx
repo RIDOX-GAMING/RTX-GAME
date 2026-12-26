@@ -1,252 +1,154 @@
-import { useEffect, useRef, useState } from "react";
 import {
-  Activity, ArrowLeft, ArrowUpLeft, Globe2, MessageCircle,
-  Package, Settings2, Sparkles, Users, UserRound, Zap,
+  ArrowLeft, ArrowUpLeft, Globe, MessageCircle, Settings, Zap,
+  Package, UserRound, Users, Sparkles, ShieldCheck,
 } from "lucide-react";
-import { Link } from "react-router-dom";
 import FarsiMark from "../components/FarsiMark";
+import { Link } from "react-router-dom";
 import "./Home.css";
 
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
 
-const portalItems = [
-  { id: "translations", title: "فارسی‌سازها", tag: "PERSIAN PATCHES", note: "ترجمه بازی‌های PC", to: "/farsisaz-ha", icon: <FarsiMark size={22} />, tone: "gold", position: "portal-translations" },
-  { id: "dns", title: "تست اتصال", tag: "NETWORK LAB", note: "بررسی پاسخ DNS", to: "/dns", icon: <Globe2 size={22} />, tone: "cyan", position: "portal-dns" },
-  { id: "chat", title: "چت عمومی", tag: "COMMUNITY", note: "گپ با گیمرها", to: "/chat", icon: <MessageCircle size={22} />, tone: "violet", position: "portal-chat" },
-  { id: "configs", title: "کانفیگ هفتگی", tag: "WEEKLY DROP", note: "دریافت کانفیگ", to: "/configs", icon: <Package size={22} />, tone: "gold", position: "portal-configs" },
-  { id: "settings", title: "ترفندهای گیم", tag: "GAME TUNING", note: "تنظیمات بازی", to: "/settings", icon: <Settings2 size={22} />, tone: "red", position: "portal-settings" },
-  { id: "profile", title: "پروفایل", tag: "PLAYER ID", note: "حساب کاربری", to: "/profile", icon: <UserRound size={22} />, tone: "silver", position: "portal-profile" },
-  { id: "team", title: "هم‌تیمی‌یاب", tag: "TEAMMATE FINDER", note: "تیمت رو جمع کن", external: TEAMMATE_URL, icon: <Users size={22} />, tone: "cyan", position: "portal-team" },
+const outerOrbitWords = [
+  "R7X","GL!TCH","N0VA","P1XEL","0RB1T","G4M3","V0ID","L3VEL","R-T-X","SYST3M",
+  "N3BULA","PL4YER","SH1FT","HYP3R","C0RE","G A M E","ST4RDUST","B00ST","V3CTOR",
+  "N3XUS","QU3ST","R1FT","C0SMIC","PL4Y","RTX","S1GNAL","W4RP","G4MING","PULS3","Z3RO","ST4R","M0DE",
+];
+const innerOrbitWords = [
+  "G A M E","R T X","3N3RGY","L04DING","N1GHT","F.P.S","N0VA","PL4YER","C0MBO","P1XEL",
+  "0RB1TAL","R3NDER","DR34M","GL!TCH","L3VEL UP","R1FT","RTX GAME","H0RIZON","SP4RK",
+  "QU3ST","B00ST","N30N","V0ID","PL4Y","G A M E","SYST3M","ST3LLAR","SH1FT","V3CTOR","N3XUS",
+];
+const escapeLetters = [
+  {letter:"R",sx:"39%",sy:"39%",tx:"30%",ty:"52%",delay:"0ms"},
+  {letter:"T",sx:"49%",sy:"34%",tx:"36%",ty:"52%",delay:"55ms"},
+  {letter:"X",sx:"59%",sy:"40%",tx:"42%",ty:"52%",delay:"110ms"},
+  {letter:"G",sx:"61%",sy:"51%",tx:"54%",ty:"52%",delay:"165ms"},
+  {letter:"A",sx:"56%",sy:"63%",tx:"60%",ty:"52%",delay:"220ms"},
+  {letter:"M",sx:"45%",sy:"65%",tx:"66%",ty:"52%",delay:"275ms"},
+  {letter:"E",sx:"38%",sy:"53%",tx:"72%",ty:"52%",delay:"330ms"},
 ];
 
-function PortalAnchor({ item, className }) {
-  const content = (
-    <>
-      <span className="portal-anchor-ring">
-        <span className="portal-anchor-icon">{item.icon}</span>
-      </span>
-      <span className="portal-anchor-copy">
-        <b>{item.title}</b>
-        <small>{item.tag}</small>
-      </span>
-      <span className="portal-anchor-arrow"><ArrowLeft size={15} /></span>
-    </>
-  );
-
-  if (item.external) {
-    return <a className={className} href={item.external} target="_blank" rel="noopener noreferrer">{content}</a>;
-  }
-
-  return <Link className={className} to={item.to}>{content}</Link>;
+function updateBrandMotion(event) {
+  if (event.pointerType === "touch") return;
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = Math.min(1,Math.max(0,(event.clientX-rect.left)/rect.width));
+  const y = Math.min(1,Math.max(0,(event.clientY-rect.top)/rect.height));
+  event.currentTarget.style.setProperty("--pointer-x",`${(x*100).toFixed(1)}%`);
+  event.currentTarget.style.setProperty("--pointer-y",`${(y*100).toFixed(1)}%`);
+}
+function resetBrandMotion(event) {
+  event.currentTarget.style.setProperty("--pointer-x","50%");
+  event.currentTarget.style.setProperty("--pointer-y","45%");
 }
 
+function WordOrbit({words,className,radius}) {
+  return (
+    <div className={`brand-word-orbit ${className}`} aria-hidden="true">
+      {words.map((word,index)=>{
+        const angle=(360/words.length)*index;
+        return <span key={`${word}-${index}`} style={{
+          "--orbit-angle":`${angle}deg`,
+          "--orbit-counter-angle":`${-angle}deg`,
+          "--orbit-radius":radius,
+          "--word-delay":`${-(index%12)*.42}s`,
+        }}>{word}</span>;
+      })}
+    </div>
+  );
+}
+
+const sections = [
+  {title:"فارسی‌سازها",subtitle:"ترجمه فارسی بازی‌های PC",icon:<FarsiMark size={21} />,to:"/farsisaz-ha",tag:"PERSIAN PATCHES",tone:"gold"},
+  {title:"تست اتصال",subtitle:"ببین اتصالت چه وضعیه",icon:<Globe size={21}/>,to:"/dns",tag:"NETWORK LAB",tone:"cyan"},
+  {title:"چت عمومی",subtitle:"با بقیه گپ بزن",icon:<MessageCircle size={21}/>,to:"/chat",tag:"COMMUNITY",tone:"red"},
+  {title:"ترفندهای گیم",subtitle:"تنظیمات و نکته‌های بازی",icon:<Settings size={21}/>,to:"/settings",tag:"GAME TUNING",tone:"violet"},
+  {title:"کانفیگ هفتگی",subtitle:"هر هفته یه دریافت رایگان",icon:<Package size={21}/>,to:"/configs",tag:"WEEKLY DROP",tone:"gold"},
+  {title:"پروفایل",subtitle:"اطلاعات اکانتت",icon:<UserRound size={21}/>,to:"/profile",tag:"PLAYER ID",tone:"silver"},
+];
+
 export default function Home() {
-  const [brandRevealed, setBrandRevealed] = useState(false);
-  const stageRef = useRef(null);
-
-  useEffect(() => {
-    document.body.classList.add("rtx-home-active");
-
-    const updateScrollMode = () => {
-      const threshold = Math.min(window.innerHeight * 0.48, window.innerHeight - 100);
-      document.body.classList.toggle("rtx-home-scrolled", window.scrollY > threshold);
-    };
-
-    updateScrollMode();
-    window.addEventListener("scroll", updateScrollMode, { passive: true });
-
-    const revealNodes = document.querySelectorAll(".home-reveal");
-    let observer;
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-      revealNodes.forEach((node) => observer.observe(node));
-    } else {
-      revealNodes.forEach((node) => node.classList.add("is-visible"));
-    }
-
-    return () => {
-      window.removeEventListener("scroll", updateScrollMode);
-      observer?.disconnect();
-      document.body.classList.remove("rtx-home-active", "rtx-home-scrolled");
-    };
-  }, []);
-
-  function trackPointer(event) {
-    if (event.pointerType === "touch") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 100;
-    const y = ((event.clientY - rect.top) / rect.height) * 100;
-    event.currentTarget.style.setProperty("--pointer-x", x + "%");
-    event.currentTarget.style.setProperty("--pointer-y", y + "%");
-    const planet = stageRef.current?.querySelector(".home-core-planet");
-    planet?.style.setProperty("--tilt-x", ((0.5 - y / 100) * 11).toFixed(2) + "deg");
-    planet?.style.setProperty("--tilt-y", ((x / 100 - 0.5) * 15).toFixed(2) + "deg");
-  }
-
-  function resetPointer(event) {
-    event.currentTarget.style.setProperty("--pointer-x", "50%");
-    event.currentTarget.style.setProperty("--pointer-y", "45%");
-    const planet = stageRef.current?.querySelector(".home-core-planet");
-    planet?.style.setProperty("--tilt-x", "0deg");
-    planet?.style.setProperty("--tilt-y", "0deg");
-  }
-
   return (
     <main className="home-page" dir="rtl">
-      <section
-        className="home-planet-stage"
-        ref={stageRef}
-        onPointerMove={trackPointer}
-        onPointerLeave={resetPointer}
-        aria-label="جهان درگاه‌های RTX GAME"
-      >
-        <div className="home-space-grid" aria-hidden="true" />
-        <div className="home-space-glow home-space-glow-one" aria-hidden="true" />
-        <div className="home-space-glow home-space-glow-two" aria-hidden="true" />
-        <div className="home-starfield" aria-hidden="true">
-          {Array.from({ length: 42 }, (_, index) => <i key={index} style={{ top: ((index * 37) % 97) + "%", left: ((index * 61) % 99) + "%", animationDelay: "-" + ((index % 9) * 0.43) + "s" }} />)}
-        </div>
-
-        <div className="home-side-rail home-side-rail-left" aria-hidden="true">
-          <span className="home-rail-kicker">RTX / DEEP SPACE</span>
-          <strong>07</strong>
-          <small>GATEWAYS</small>
-          <i className="home-rail-rule" />
-          <span className="home-rail-coordinates">35° 41′ 12″ N<br />51° 23′ 08″ E</span>
-        </div>
-        <div className="home-side-rail home-side-rail-right" aria-hidden="true">
-          <span className="home-rail-kicker">NETWORK / MiXO6</span>
-          <div className="home-rail-planet"><i /><b /></div>
-          <small>EXPLORE THE UNIVERSE</small>
-          <i className="home-rail-rule" />
-          <span className="home-rail-coordinates">PLAY · CREATE · CONNECT</span>
-        </div>
-
-        <div className="home-orbit-field">
-          <div className="home-orbit-line orbit-line-one" aria-hidden="true" />
-          <div className="home-orbit-line orbit-line-two" aria-hidden="true" />
-          <div className="home-orbit-line orbit-line-three" aria-hidden="true" />
-          <div className="home-orbit-line orbit-line-four" aria-hidden="true" />
-          <div className="home-satellite-planet satellite-one" aria-hidden="true"><i /></div>
-          <div className="home-satellite-planet satellite-two" aria-hidden="true"><i /></div>
-          <div className="home-satellite-planet satellite-three" aria-hidden="true"><i /></div>
-          <div className="home-satellite-planet satellite-four" aria-hidden="true"><i /></div>
-
-          {portalItems.map((item) => (
-            <PortalAnchor
-              key={item.id}
-              item={item}
-              className={"home-orbit-portal " + item.position + " tone-" + item.tone}
-            />
-          ))}
-
-          <div
-            className={"home-core-planet" + (brandRevealed ? " is-revealed" : "")}
-            role="button"
-            tabIndex={0}
-            aria-label="نمایش نوشته RTX GAME"
-            onPointerEnter={() => setBrandRevealed(true)}
-            onFocus={() => setBrandRevealed(true)}
-            onClick={() => setBrandRevealed(true)}
-            onKeyDown={(event) => {
-              if (event.key === "Enter" || event.key === " ") setBrandRevealed(true);
-            }}
-          >
-            <span className="home-core-aura" />
-            <span className="home-core-ring home-core-ring-back" />
-            <span className="home-core-ring home-core-ring-mid" />
-            <div className="home-core-body">
-              <span className="home-core-continent continent-one" />
-              <span className="home-core-continent continent-two" />
-              <span className="home-core-cloud cloud-one" />
-              <span className="home-core-cloud cloud-two" />
-              <span className="home-core-shadow" />
-              <span className="home-core-glint" />
-            </div>
-            <span className="home-core-ring home-core-ring-front" />
-            <span className="home-core-ring home-core-ring-highlight" />
-            <span className="home-core-logo" aria-hidden="true">
-              {["R", "T", "X", " ", "G", "A", "M", "E"].map((letter, index) => (
-                <span key={index} style={{ "--letter-index": index }}>{letter === " " ? "\u00a0" : letter}</span>
-              ))}
-            </span>
-            <span className="home-core-hint"><Sparkles size={12} /> RTX CORE</span>
+      <div className="home-grid" aria-hidden="true"/>
+      <div className="home-vignette" aria-hidden="true"/>
+      <section className="home-hero">
+        <div className="home-hero-copy">
+          <div className="home-eyebrow"><span className="home-eyebrow-line"/> RTX GAME MIX / MiXO6 NETWORK</div>
+          <span className="home-kicker"><Sparkles size={14}/> RTX GAME MIX · دنیای گیمینگ MiXO6</span>
+          <h1>RTX GAME MIX؛<br/><em>پورتال گیمینگ فارسی.</em></h1>
+          <p className="home-intro">فارسی‌ساز بازی‌های PC، راهنمای تنظیمات، تست اتصال و بخش‌های کامیونیتی رو از یک پورتال پیدا کن؛ هر چیزی که برای تجربه بهتر گیمینگ لازم داری، اینجاست.</p>
+          <div className="home-actions">
+            <Link to="/farsisaz-ha" className="home-primary-action"><FarsiMark size={18} /> دیدن فارسی‌سازها <ArrowLeft size={17}/></Link>
+            <a href={TEAMMATE_URL} target="_blank" rel="noopener noreferrer" className="home-secondary-action"><Users size={18}/> هم‌تیمی پیدا کن <ArrowUpLeft size={16}/></a>
+          </div>
+          <div className="home-proof-row">
+            <div className="home-proof-item"><span className="home-proof-icon"><ShieldCheck size={16}/></span><span><strong>چند ابزار، یه‌جا</strong><small>همه‌چی دم دستته</small></span></div>
+            <span className="home-proof-separator"/>
+            <div className="home-proof-item"><span className="home-proof-icon blue"><Zap size={16}/></span><span><strong>روون و جمع‌وجور</strong><small>بدون شلوغ‌بازی</small></span></div>
           </div>
         </div>
 
-        <div className="home-stage-coordinate home-stage-coordinate-left">RTX / ORBIT 001</div>
-        <div className="home-stage-coordinate home-stage-coordinate-right">MiXO6 NETWORK</div>
-        <span className="home-stage-index" aria-hidden="true">RTX / 2026</span>
-        <div className="home-stage-bottom-note">
-          <span className="home-live-dot" />
-          <span>برای باز شدن نام RTX GAME، نشانگر را روی سیارهٔ مرکزی ببر</span>
-          <ArrowUpLeft size={14} />
+        <div className="home-hero-stage home-brand-stage"
+          aria-label="سیاره‌ی زحل RTX GAME؛ با بردن موس روی سیاره، حروف از مدار بیرون می‌آیند و نوشته‌ی RTX GAME را می‌سازند"
+          tabIndex={0} onPointerMove={updateBrandMotion} onPointerLeave={resetBrandMotion}>
+          <div className="brand-cursor-glow" aria-hidden="true"/>
+          <div className="brand-deep-space" aria-hidden="true"/>
+          <div className="brand-starfield" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i}/>)}</div>
+          <div className="brand-orbit-track brand-orbit-track-back" aria-hidden="true"/>
+          <div className="brand-orbit-track brand-orbit-track-front" aria-hidden="true"/>
+          <WordOrbit words={outerOrbitWords} className="brand-word-orbit-outer" radius="clamp(128px, 19vw, 218px)"/>
+          <WordOrbit words={innerOrbitWords} className="brand-word-orbit-inner" radius="clamp(98px, 14vw, 160px)"/>
+          <div className="brand-saturn-planet" aria-hidden="true">
+            <span className="brand-planet-atmosphere"/><span className="brand-planet-surface"/><span className="brand-planet-shadow"/>
+            <span className="brand-planet-storm storm-one"/><span className="brand-planet-storm storm-two"/>
+            <span className="brand-planet-crater crater-one"/><span className="brand-planet-crater crater-two"/><span className="brand-planet-glint"/>
+          </div>
+          <div className="brand-escape-letters" aria-hidden="true">
+            {escapeLetters.map(item=><span key={item.letter} style={{
+              "--start-x":item.sx,"--start-y":item.sy,"--target-x":item.tx,"--target-y":item.ty,"--escape-delay":item.delay,
+            }}>{item.letter}</span>)}
+          </div>
+          <div className="brand-formed-logo" aria-hidden="true">
+            <span>RTX</span><i/><span>GAME</span>
+            <b className="brand-logo-flare flare-one"/><b className="brand-logo-flare flare-two"/><b className="brand-logo-flare flare-three"/>
+          </div>
+          <div className="brand-orbit-node node-one" aria-hidden="true"/>
+          <div className="brand-orbit-node node-two" aria-hidden="true"/>
+          <div className="brand-orbit-node node-three" aria-hidden="true"/>
+          <div className="brand-stage-caption"><span className="brand-stage-caption-dot"/><span>موس رو بیار روی زحل</span><Sparkles size={13}/></div>
+          <div className="brand-corner brand-corner-left" aria-hidden="true">ORBIT / 001</div>
+          <div className="brand-corner brand-corner-right" aria-hidden="true">RTX SYSTEM</div>
         </div>
+      </section>
 
-        <nav className="home-bottom-nav" aria-label="درگاه‌های سریع">
-          {portalItems.map((item) => (
-            <PortalAnchor
-              key={item.id}
-              item={item}
-              className={"home-bottom-nav-item tone-" + item.tone}
-            />
-          ))}
-        </nav>
+      <section className="home-section-heading">
+        <div><span className="home-section-eyebrow">EXPLORE RTX</span><h2>از کدوم بخش شروع کنیم؟</h2><p>هر چی لازم داری، از همین‌جا برو سراغش.</p></div>
+        <span className="home-section-index">01 <i/> 07</span>
+      </section>
 
-        <a className="home-scroll-cue" href="#rtx-portals" aria-label="رفتن به درگاه‌ها">
-          <span>SCROLL TO EXPLORE</span>
-          <i><ArrowUpLeft size={15} /></i>
+      <section className="home-modules" aria-label="دسترسی سریع به بخش‌های سایت">
+        {sections.map((section,index)=><Link to={section.to} className={`home-module-card tone-${section.tone}`} key={section.tag}>
+          <span className="home-module-index">0{index+1}</span><span className="home-module-icon">{section.icon}</span>
+          <span className="home-module-tag">{section.tag}</span><strong>{section.title}</strong><small>{section.subtitle}</small>
+          <span className="home-module-arrow"><ArrowLeft size={16}/></span>
+        </Link>)}
+        <a href={TEAMMATE_URL} target="_blank" rel="noopener noreferrer" className="home-module-card home-module-team">
+          <span className="home-module-index">↗</span><span className="home-module-icon"><Users size={21}/></span>
+          <span className="home-module-tag">TEAMMATE FINDER</span><strong>هم‌تیمی‌یاب</strong><small>بازیکن پیدا کن و تیمت رو جمع کن</small>
+          <span className="home-module-arrow"><ArrowUpLeft size={16}/></span>
         </a>
       </section>
 
-      <section className="home-portals-section" id="rtx-portals">
-        <div className="home-section-heading home-reveal">
-          <div>
-            <span className="home-section-eyebrow"><span /> RTX GAME UNIVERSE</span>
-            <h1>وارد دنیای خودت شو.</h1>
-            <p>هر درگاه، یک بخش از جهان RTX GAME است.</p>
-          </div>
-          <div className="home-section-stamp"><Zap size={17} /><span>7 PORTALS</span></div>
-        </div>
-
-        <div className="home-gateway-grid">
-          {portalItems.map((item, index) => (
-            <div className="home-reveal" key={item.id} style={{ "--reveal-delay": (index * 65) + "ms" }}>
-              <PortalAnchor
-                item={item}
-                className={"home-gateway-card tone-" + item.tone}
-              />
-            </div>
-          ))}
-        </div>
-
-        <div className="home-channel-card home-reveal">
-          <div className="home-channel-orb"><MessageCircle size={25} /></div>
-          <div>
-            <span>RTX GAME / TELEGRAM</span>
-            <h2>از خبرهای تازه جا نمونی.</h2>
-            <p>اطلاعیه‌ها و انتشارهای جدید را در کانال رسمی دنبال کن.</p>
-          </div>
-          <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer">
-            ورود به تلگرام <ArrowUpLeft size={16} />
-          </a>
-        </div>
-
-        <div className="home-footer-signature">
-          <span>RTX GAME</span>
-          <i />
-          <span>PLAY · CREATE · CONNECT</span>
-          <i />
-          <span>MiXO6</span>
-        </div>
+      <section className="home-channel-panel">
+        <div className="home-channel-emblem"><SendIcon/></div>
+        <div className="home-channel-copy"><span>RTX GAME / OFFICIAL CHANNEL</span><h2>از خبرهای جدید جا نمونی.</h2><p>آپدیت‌ها و خبرهای RTX GAME رو تو کانال تلگرام ببین.</p></div>
+        <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer">بزن بریم تلگرام <ArrowLeft size={17}/></a>
+          <a href="https://origin-core.github.io/Farsi-Origin/" target="_blank" rel="noopener noreferrer">آرشیو Farsi-Origin <ArrowUpLeft size={16}/></a>
       </section>
     </main>
   );
+}
+
+function SendIcon() {
+  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 3-7.2 18-3.8-7-7-3.8L21 3Z"/><path d="M10 14 21 3"/></svg>;
 }

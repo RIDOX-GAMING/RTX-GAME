@@ -131,6 +131,17 @@ async function measureSiteConnection() {
   };
 }
 
+
+function getResultTone(result) {
+  if (result?.error) return "bad";
+  if (result?.loading) return "testing";
+  const latency = Number(result?.averageMs);
+  if (!Number.isFinite(latency)) return "unknown";
+  if (latency <= 50) return "good";
+  if (latency <= 120) return "medium";
+  return "slow";
+}
+
 export default function DNS() {
   const [copied, setCopied] = useState("");
   const [copyToast, setCopyToast] = useState("");
@@ -346,7 +357,7 @@ export default function DNS() {
                     {result?.error && <div className="dns-result-error" role="alert">{result.error}</div>}
 
                     {result?.ok && (
-                      <div className="dns-result-visual" role="status" aria-live="polite">
+                      <div className={"dns-result-visual dns-result-tone-" + getResultTone(result)} role="status" aria-live="polite">
                         <div className="dns-result-main">
                           <div className="dns-latency-ring">
                             <span>{Math.round(result.averageMs)}</span>

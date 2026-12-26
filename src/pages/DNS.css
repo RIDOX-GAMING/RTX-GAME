@@ -316,3 +316,50 @@
 @media(prefers-reduced-motion:reduce) {
   .dns-page *,.dns-page *::before,.dns-page *::after { animation-duration:.01ms!important;transition-duration:.01ms!important; }
 }
+
+
+
+/* Live colors follow actual connection state and measured resolver latency. */
+.dns-status-strip {
+  --status-accent:#83c9ee;--status-soft:rgba(58,138,196,.16);--status-border:rgba(115,190,228,.32);
+  border-color:var(--status-border);
+  background:radial-gradient(ellipse at 12% 50%,var(--status-soft),transparent 38%),linear-gradient(110deg,rgba(18,53,60,.88),rgba(18,27,48,.94) 56%,rgba(49,35,67,.85));
+  transition:border-color .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.dns-status-strip .dns-status-radar-core { color:var(--status-accent);border-color:var(--status-border);background:var(--status-soft);box-shadow:0 0 27px var(--status-soft); }
+.dns-status-strip .dns-status-radar-ring { border-color:var(--status-border); }
+.dns-status-strip .dns-status-copy>span { color:var(--status-accent); }
+.dns-status-strip .dns-status-rtt b { color:var(--status-accent); }
+.dns-status-strip .dns-status-refresh { color:var(--status-accent);border-color:var(--status-border);background:var(--status-soft); }
+.dns-status-strip.status-online { --status-accent:#80e1ad;--status-soft:rgba(46,166,105,.18);--status-border:rgba(104,224,157,.38); }
+.dns-status-strip.status-limited { --status-accent:#f0cc79;--status-soft:rgba(191,139,48,.18);--status-border:rgba(239,197,105,.38); }
+.dns-status-strip.status-partial { --status-accent:#f0a66f;--status-soft:rgba(186,102,46,.18);--status-border:rgba(239,157,102,.4); }
+.dns-status-strip.status-offline,.dns-status-strip.status-unreachable { --status-accent:#f08d9a;--status-soft:rgba(176,57,79,.2);--status-border:rgba(239,116,137,.42); }
+.dns-status-strip.status-checking { --status-accent:#83c9ee;--status-soft:rgba(58,138,196,.18);--status-border:rgba(115,190,228,.32); }
+
+.dns-target-probe { transition:border-color .3s ease,background .3s ease; }
+.dns-target-probe.is-ok { border-color:rgba(105,220,154,.25);background:linear-gradient(110deg,rgba(27,87,61,.23),rgba(19,31,45,.8)); }
+.dns-target-probe.is-ok .dns-target-dot { background:#80e1ad;box-shadow:0 0 10px rgba(128,225,173,.65); }
+.dns-target-probe.is-failed { border-color:rgba(231,115,137,.28);background:linear-gradient(110deg,rgba(100,38,53,.22),rgba(24,25,43,.8)); }
+.dns-target-probe.is-failed .dns-target-dot { background:#f08d9a;box-shadow:0 0 10px rgba(240,141,154,.65); }
+.dns-target-probe.is-pending { border-color:rgba(117,190,228,.22); }
+.dns-target-probe.is-pending .dns-target-dot { background:#83c9ee;box-shadow:0 0 10px rgba(131,201,238,.6); }
+.dns-target-probe.is-ok .dns-target-track i { background:linear-gradient(90deg,#35ad77,#91e8b3); }
+.dns-target-probe.is-failed .dns-target-track i { background:linear-gradient(90deg,#b54b64,#f08d9a); }
+
+.dns-result-visual {
+  --result-accent:#83c9ee;--result-soft:rgba(58,138,196,.13);--result-border:rgba(115,190,228,.28);
+  border:1px solid var(--result-border);border-radius:17px;padding:15px;
+  background:linear-gradient(135deg,var(--result-soft),rgba(8,18,32,.65) 70%);
+  transition:border-color .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.dns-result-tone-testing { --result-accent:#83c9ee;--result-soft:rgba(58,138,196,.13);--result-border:rgba(115,190,228,.28); }
+.dns-result-tone-good { --result-accent:#80e1ad;--result-soft:rgba(46,166,105,.13);--result-border:rgba(104,224,157,.34); }
+.dns-result-tone-medium { --result-accent:#f0cc79;--result-soft:rgba(191,139,48,.13);--result-border:rgba(239,197,105,.35); }
+.dns-result-tone-slow,.dns-result-tone-bad { --result-accent:#f08d9a;--result-soft:rgba(176,57,79,.15);--result-border:rgba(239,116,137,.38); }
+.dns-result-visual .dns-latency-ring { border-color:var(--result-border);background:radial-gradient(circle,var(--result-soft),transparent 69%);box-shadow:inset 0 0 22px var(--result-soft),0 0 17px var(--result-soft); }
+.dns-result-visual .dns-latency-ring span,.dns-result-visual .dns-result-title b,.dns-result-visual .dns-result-stats b { color:var(--result-accent); }
+.dns-result-visual .dns-result-stats>div { border-color:var(--result-border);background:var(--result-soft); }
+.dns-result-visual .dns-sample-graph span { background:linear-gradient(180deg,var(--result-accent),rgba(255,255,255,.22));box-shadow:0 0 11px var(--result-soft); }
+.dns-result-visual .dns-result-foot { color:var(--result-accent); }
+@media(prefers-reduced-motion:reduce) { .dns-status-strip,.dns-target-probe,.dns-result-visual { transition:none; } }
