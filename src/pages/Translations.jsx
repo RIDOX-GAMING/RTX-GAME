@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft, ArrowUpLeft, BookOpen, Download, FileArchive,
-  Search, ShieldCheck, Sparkles, X,
+  Search, Send, ShieldCheck, X,
 } from "lucide-react";
 import FarsiMark from "../components/FarsiMark";
 import TranslationMark from "../components/TranslationMark";
@@ -61,7 +61,6 @@ export default function Translations() {
     return result;
   }, [items, query, filter]);
 
-  const featured = items[0];
 
   return (
     <main className="translations-page" dir="rtl">
@@ -89,28 +88,24 @@ export default function Translations() {
         </div>
       </section>
 
-      {featured && (
-        <section className="translation-featured">
-          <div className="translation-featured-image">
-            <img src={featured.image} alt={"تصویر فارسی‌ساز " + featured.gameTitle + " - " + featured.localizedTitle} />
-            <span className="translation-featured-tag"><Sparkles size={13} /> تازه‌ترین فارسی‌ساز</span>
-          </div>
-          <div className="translation-featured-copy">
-            <span className="translation-overline">FEATURED TRANSLATION / 001</span>
-            <h2>{featured.gameTitle}<small>{featured.localizedTitle}</small></h2>
-            <p>{featured.shortDescription}</p>
-            <div className="translation-pills">
-              <span><FarsiMark size={13} /> {featured.language}</span>
-              <span>{featured.platform}</span>
-              <span>نسخه {featured.version}</span>
-            </div>
-            <Link className="translation-primary-link" to={"/farsisaz-ha/" + featured.slug}>
-              دیدن فارسی‌ساز <ArrowLeft size={17} />
-            </Link>
-          </div>
-          <div className="translation-featured-index">001</div>
-        </section>
-      )}
+      <section className="translations-telegram-gateway">
+        <div className="translations-telegram-art" aria-hidden="true">
+          <span className="telegram-orbit telegram-orbit-one" />
+          <span className="telegram-orbit telegram-orbit-two" />
+          <span className="telegram-planet"><Send size={36} /></span>
+          <span className="telegram-spark telegram-spark-one" />
+          <span className="telegram-spark telegram-spark-two" />
+        </div>
+        <div className="translations-telegram-copy">
+          <span className="translation-overline">RTX GAME / TELEGRAM GATEWAY</span>
+          <h2>فارسی‌ساز بازیتو پیدا نکردی؟</h2>
+          <p>بیا تلگرام ببینم بازی مورد نظرت چیه، فارسی‌سازیش کنیم جیگر!</p>
+          <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="translations-telegram-button">
+            بیا توی کانال <ArrowUpLeft size={17} />
+          </a>
+        </div>
+        <div className="translations-telegram-stamp">REQUEST<br />A PATCH</div>
+      </section>
 
       <section className="translations-catalog">
         <div className="translations-section-heading">
