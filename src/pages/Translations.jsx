@@ -89,22 +89,48 @@ export default function Translations() {
       </section>
 
       <section className="translations-telegram-gateway">
+        <div className="translations-telegram-copy">
+          <div className="telegram-request-chip"><i /> RTX GAME / PATCH REQUEST</div>
+          <span className="telegram-copy-overline">YOUR GAME. YOUR LANGUAGE.</span>
+          <h2>فارسی‌ساز بازیتو <em>پیدا نکردی؟</em></h2>
+          <p>بیا تلگرام ببینم بازی مورد نظرت چیه، فارسی‌سازیش کنیم جیگر!</p>
+
+          <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="translations-telegram-button">
+            <span className="telegram-button-icon"><Send size={24} /></span>
+            <span className="telegram-button-label">
+              <strong>درخواست فارسی‌ساز</strong>
+              <small>اسم بازی رو بفرست تا بررسیش کنیم</small>
+            </span>
+            <span className="telegram-button-arrow"><ArrowUpLeft size={22} /></span>
+          </a>
+          <div className="telegram-gateway-signature">
+            <span>RTX GAME</span><i /><span>MiXO6 LOCALIZATION</span>
+          </div>
+        </div>
+
         <div className="translations-telegram-art" aria-hidden="true">
+          <div className="telegram-art-grid" />
           <span className="telegram-orbit telegram-orbit-one" />
           <span className="telegram-orbit telegram-orbit-two" />
-          <span className="telegram-planet"><Send size={36} /></span>
-          <span className="telegram-spark telegram-spark-one" />
-          <span className="telegram-spark telegram-spark-two" />
+          <span className="telegram-orbit telegram-orbit-three" />
+          <div className="telegram-planet">
+            <span className="telegram-planet-glow" />
+            <Send size={48} />
+          </div>
+          <div className="telegram-float-card telegram-float-card-one">
+            <span>GAME REQUEST</span>
+            <strong>???</strong>
+            <i><b /></i>
+          </div>
+          <div className="telegram-float-card telegram-float-card-two">
+            <span>LANGUAGE</span>
+            <strong>FA <em>فارسی</em></strong>
+            <i><b /></i>
+          </div>
+          <span className="telegram-orbit-node telegram-orbit-node-one" />
+          <span className="telegram-orbit-node telegram-orbit-node-two" />
+          <span className="telegram-art-index">01 / SEND YOUR GAME</span>
         </div>
-        <div className="translations-telegram-copy">
-          <span className="translation-overline">RTX GAME / TELEGRAM GATEWAY</span>
-          <h2>فارسی‌ساز بازیتو پیدا نکردی؟</h2>
-          <p>بیا تلگرام ببینم بازی مورد نظرت چیه، فارسی‌سازیش کنیم جیگر!</p>
-          <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="translations-telegram-button">
-            بیا توی کانال <ArrowUpLeft size={17} />
-          </a>
-        </div>
-        <div className="translations-telegram-stamp">REQUEST<br />A PATCH</div>
       </section>
 
       <section className="translations-catalog">
