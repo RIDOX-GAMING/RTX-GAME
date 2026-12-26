@@ -436,6 +436,32 @@
   .home-orbit-link[style*="--orbit-x: 91%"] { left: 94%; }
   .home-stage-coordinate { display: none; }
   .home-stage-instruction { bottom: 0; font-size: 8px; }
+  .home-mobile-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    max-width: 540px;
+    margin: 13px auto 18px;
+  }
+  .home-mobile-links a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 43px;
+    padding: 8px 10px;
+    border: 1px solid rgba(167, 174, 207, .15);
+    border-radius: 12px;
+    color: #d9dced;
+    background: linear-gradient(110deg, rgba(28, 31, 51, .76), rgba(19, 22, 38, .68));
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 850;
+  }
+  .home-mobile-links a > span { flex: 1; text-align: right; }
+  .home-mobile-links a > svg:first-child { flex: 0 0 auto; color: #e8c58a; }
+  .home-mobile-links a > svg:last-child { flex: 0 0 auto; color: #8e97b5; }
+  .home-mobile-links a:active { border-color: rgba(235, 203, 148, .48); background: rgba(59, 49, 67, .72); }
   .home-telegram-strip { display: grid; grid-template-columns: 44px 1fr; gap: 10px 12px; margin-top: 13px; padding: 14px; }
   .home-telegram-icon { width: 44px; height: 44px; flex-basis: 44px; }
   .home-telegram-copy h2 { font-size: 13px; }
