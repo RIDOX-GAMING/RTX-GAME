@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-26",
   "maintainer": "MiXO6",
   "translations": [
     {
@@ -250,6 +250,40 @@
         {
           "question": "اگر نسخه بازی شناسایی نشد چه کار کنم؟",
           "answer": "ابتدا مطمئن شو نسخه بازی همان نسخه هماهنگ‌شده P2P است و ساختار و نام فایل‌های اصلی را تغییر نداده‌ای. برای جزئیات بیشتر، بخش رفع مشکل راهنمای آفلاین را بخوان."
+        }
+      ]
+    },
+    {
+      "id": "scary-trucker",
+      "slug": "scary-trucker",
+      "gameTitle": "Scary Trucker",
+      "localizedTitle": "راننده کامیون ترسناک",
+      "displayTitle": "فارسی‌ساز Scary Trucker | راننده کامیون ترسناک",
+      "shortDescription": "فارسی‌ساز بازی Scary Trucker از MiXO6؛ همراه نصب‌کننده اختصاصی و راهنمای فارسی.",
+      "description": "فارسی‌ساز بازی Scary Trucker برای کامپیوتر، آماده‌شده توسط MiXO6. بسته شامل فایل نصب فارسی‌ساز و راهنمای کوتاه است. پس از نصب، بازی را اجرا کنید و زبان Language را از تنظیمات روی «فارسی» قرار دهید.",
+      "image": "/translations/scary-trucker.webp",
+      "platform": "Windows / PC",
+      "language": "فارسی",
+      "version": "1.2.0",
+      "status": "available",
+      "author": "MiXO6",
+      "fileName": "mix6-ScaryTrucker.zip",
+      "fileSizeBytes": 2392930,
+      "sha256": "e3430dc47ebeb57290c979b18a036dd438450e39609c73f8b69d96648752504a",
+      "downloadUrl": "/downloads/mix6-ScaryTrucker.zip",
+      "updatedAt": "2026-12-26",
+      "installationSteps": [
+        {
+          "title": "فایل ZIP را استخراج کن",
+          "description": "فایل mix6-ScaryTrucker.zip را از حالت فشرده خارج کن."
+        },
+        {
+          "title": "فایل نصب را اجرا کن",
+          "description": "فایل MiXO6_ScaryTrucker_Persian_Setup_v1.2.0.exe را اجرا و نصب فارسی‌ساز را کامل کن."
+        },
+        {
+          "title": "زبان بازی را فارسی کن",
+          "description": "وارد بازی شو و از بخش تنظیمات، گزینه Language را روی «فارسی» قرار بده."
         }
       ]
     }
