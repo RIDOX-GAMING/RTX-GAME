@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { ArrowLeft, ArrowUpLeft, Cpu, Gamepad2, Globe, Languages, MessageCircle, Package, Settings2, ShieldCheck, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowLeft, ArrowUpLeft, Globe, Languages, MessageCircle, Package, Settings2, Users } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 const stations = [{
@@ -159,6 +159,7 @@ function EnergyCore() {
         <i className="portal-ray ray-c" /><i className="portal-ray ray-d" />
         <i className="portal-ray ray-e" /><i className="portal-ray ray-f" />
         <i className="portal-ray ray-g" /><i className="portal-ray ray-h" />
+        <i className="portal-ray ray-i" /><i className="portal-ray ray-j" />
       </div>
       <div className="portal-light-column" />
       <div className="portal-light-halo halo-large" />
@@ -166,21 +167,13 @@ function EnergyCore() {
       <div className="portal-energy-ring ring-back" />
       <div className="portal-energy-ring ring-mid" />
       <div className="portal-energy-ring ring-front" />
-      <div className="portal-energy-core">
-        <div className="core-glass" />
-        <div className="core-ridge ridge-one" />
-        <div className="core-ridge ridge-two" />
-        <div className="core-highlight" />
-        <div className="core-center-mark"><span>RTX</span><b>GAME</b></div>
-      </div>
-      <div className="portal-satellite satellite-one"><Zap size={15} /></div>
-      <div className="portal-satellite satellite-two"><Gamepad2 size={17} /></div>
-      <div className="portal-satellite satellite-three"><Cpu size={15} /></div>
+      <div className="portal-energy-core" />
       <div className="portal-orbit-dash dash-one" />
       <div className="portal-orbit-dash dash-two" />
-      <div className="portal-energy-sparks"><i /><i /><i /><i /><i /></div>
+      <div className="portal-energy-sparks"><i /><i /><i /><i /><i /><i /><i /></div>
     </div>;
 }
+
 export default function Home() {
   const stage = useRef(null);
   const move = (event) => {
@@ -212,56 +205,55 @@ export default function Home() {
 
         <div className="portal-hero-content">
           <div className="portal-copy">
-            <div className="portal-kicker"><span /> پورتال گیمینگ RTX GAME <b> / </b> MiXO6</div>
+            <div className="portal-kicker"><span /> RTX GAME <b> / </b> GAMING HUB</div>
             <h1>دنیای گیمینگت
-              <span>از اینجا شروع می‌شه.</span>
+              <span>یک‌جا جمع شده.</span>
             </h1>
             <p className="portal-description">
-              فارسی‌ساز بازی‌ها، ابزارهای اتصال، کامیونیتی و امکانات گیمینگ را در یک محیط جمع کن.
-              سریع وارد بخش موردنظرت شو و ادامه بده.
+              فارسی‌ساز بازی‌ها، ابزارهای اتصال، کانفیگ‌ها و کامیونیتی گیمرها؛
+              همه از یک نقطه در دسترس‌اند.
             </p>
             <div className="portal-actions">
               <Link className="portal-button primary" to="/farsisaz-ha">
-                <Languages size={18} /> کشف فارسی‌سازها <ArrowLeft size={17} />
+                <Languages size={18} /> مشاهده فارسی‌سازها <ArrowLeft size={17} />
               </Link>
               <Link className="portal-button secondary" to="/dns">
-                <Globe size={17} /> بررسی اتصال
+                <Globe size={17} /> تست اتصال
               </Link>
             </div>
             <div className="portal-proofline">
-              <span><ShieldCheck size={15} /> ابزارهای کاربردی</span>
-              <i />
-              <span><Zap size={15} /> دسترسی سریع</span>
-              <i />
-              <span><Users size={15} /> کامیونیتی گیمرها</span>
+              <span>ابزارهای گیمینگ</span><i />
+              <span>کامیونیتی گیمرها</span>
             </div>
           </div>
           <div className="portal-visual">
             <EnergyCore />
-            <div className="portal-visual-label label-top"><span>ENERGY FIELD</span><i /></div>
-            <div className="portal-visual-label label-bottom"><i /> <span>RTX NETWORK / ACTIVE</span></div>
+            <div className="portal-visual-label label-top"><span>RTX / ENERGY FIELD</span><i /></div>
+            <div className="portal-visual-label label-bottom"><i /> <span>GAMING NETWORK</span></div>
             <div className="portal-visual-coordinate coord-left">01 / 06</div>
-            <div className="portal-visual-coordinate coord-right">CORE ONLINE</div>
+            <div className="portal-visual-coordinate coord-right">RTX CORE</div>
           </div>
+          <nav className="portal-quick-links" aria-label="دسترسی سریع به بخش‌های سایت">
+            <div className="portal-quick-head">
+              <span>QUICK ACCESS / 06</span>
+              <strong>از کجا شروع کنیم؟</strong>
+            </div>
+            {stations.map((station, index) => {
+              const Icon = station.icon;
+              const content = <>
+                <span className="quick-index">0{index + 1}</span>
+                <span className="quick-icon"><Icon size={18} /></span>
+                <span className="quick-copy"><strong>{station.title}</strong><small>{station.sub}</small></span>
+                <span className="quick-arrow">{station.external ? <ArrowUpLeft size={15} /> : <ArrowLeft size={15} />}</span>
+              </>;
+              return station.external
+                ? <a key={station.title} href={station.href} target="_blank" rel="noreferrer" className="portal-quick-row">{content}</a>
+                : <Link key={station.title} to={station.href} className="portal-quick-row">{content}</Link>;
+            })}
+          </nav>
         </div>
-        <div className="portal-scroll-cue"><span /> ایستگاه موردنظرت رو انتخاب کن <ArrowLeft size={13} /></div>
       </section>
 
-      <section className="portal-stations" aria-labelledby="portal-stations-heading">
-        <div className="portal-section-intro">
-          <div><span className="portal-section-kicker">EXPLORE RTX GAME</span>
-            <h2 id="portal-stations-heading">برای چی اومدی؟</h2>
-            <p>مستقیم برو سراغ چیزی که لازم داری.</p></div>
-          <span className="portal-section-count">06 <i /> STATIONS</span>
-        </div>
-        <div className="portal-station-grid">
-          {stations.map(station => {
-          const Icon = station.icon;
-          const content = <><span className="station-code">{station.code}</span><span className="station-icon"><Icon size={20} /></span><span className="station-copy"><strong>{station.title}</strong><small>{station.sub}</small></span><span className="station-arrow">{station.external ? <ArrowUpLeft size={17} /> : <ArrowLeft size={17} />}</span></>;
-          return station.external ? <a key={station.title} href={station.href} target="_blank" rel="noreferrer" className={"portal-station tone-" + station.tone}>{content}</a> : <Link key={station.title} to={station.href} className={"portal-station tone-" + station.tone}>{content}</Link>;
-        })}
-        </div>
-      </section>
       <footer className="portal-footer-note"><span>RTX GAME MIX</span><i /> BUILT FOR GAMERS</footer>
     </main>;
 }
