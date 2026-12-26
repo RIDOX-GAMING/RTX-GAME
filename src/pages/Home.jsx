@@ -206,8 +206,8 @@ export default function Home() {
         <div className="portal-hero-content">
           <div className="portal-copy">
             <div className="portal-kicker"><span /> RTX GAME <b> / </b> GAMING HUB</div>
-            <h1>دنیای گیمینگت
-              <span>یک‌جا جمع شده.</span>
+            <h1>دنیای گیمینگ
+              <span>همین‌جاست.</span>
             </h1>
             <p className="portal-description">
               فارسی‌ساز بازی‌ها، ابزارهای اتصال، کانفیگ‌ها و کامیونیتی گیمرها؛
