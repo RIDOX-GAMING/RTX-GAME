@@ -16,7 +16,6 @@ import {
   Globe,
   Settings as SettingsIcon,
   Package,
-  Send,
   Users,
   ExternalLink,
   Cpu,
@@ -167,16 +166,6 @@ function Navbar() {
         )}
       </div>
 
-      <a
-        href="https://t.me/RTX_GAME_ir"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="sidebar-telegram"
-      >
-        <Send size={16} />
-        <span>کانال تلگرام</span>
-        <ExternalLink size={12} />
-      </a>
     </aside>
   );
 }
@@ -227,9 +216,6 @@ export default function App() {
               <span className="footer-copy">© RTX GAME</span>
               <a href={FARSI_ORIGIN_ARCHIVE} target="_blank" rel="noopener noreferrer" className="footer-telegram">
                 <ExternalLink size={14} /> آرشیو Farsi-Origin
-              </a>
-              <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer" className="footer-telegram">
-                <Send size={14} /> تلگرام
               </a>
             </div>
           </footer>
