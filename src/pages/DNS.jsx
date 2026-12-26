@@ -27,25 +27,89 @@ const dnsServers = [
   },
 ];
 
-async function measureSiteConnection() {
-  if (!navigator.onLine) throw new Error("اینترنت دستگاه وصل نیست.");
-  const samples = [];
+const internetTargets = [
+  { id: "cloudflare", name: "CLOUDFLARE", detail: "مسیر اول", url: "https://www.cloudflare.com/cdn-cgi/trace" },
+  { id: "google", name: "GOOGLE", detail: "مسیر دوم", url: "https://connectivitycheck.gstatic.com/generate_204" },
+  { id: "microsoft", name: "MICROSOFT", detail: "مسیر سوم", url: "https://www.msftconnecttest.com/connecttest.txt" },
+];
 
-  for (let index = 0; index < 3; index += 1) {
-    const startedAt = performance.now();
-    const response = await fetch("/favicon.svg?connection-check=" + Date.now() + "-" + index, {
+function getBrowserNetworkInfo() {
+  const info = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  return {
+    effectiveType: info?.effectiveType || "نامشخص",
+    rtt: Number.isFinite(info?.rtt) && info.rtt > 0 ? Math.round(info.rtt) : null,
+    downlink: Number.isFinite(info?.downlink) && info.downlink > 0 ? Number(info.downlink.toFixed(1)) : null,
+  };
+}
+
+async function probeInternetTarget(target) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 4500);
+  const startedAt = performance.now();
+
+  try {
+    const response = await fetch(target.url + "?rtx-probe=" + Date.now(), {
       method: "GET",
+      mode: "no-cors",
       cache: "no-store",
-      credentials: "same-origin",
+      credentials: "omit",
+      signal: controller.signal,
     });
-    if (!response.ok) throw new Error("پاسخی از سایت دریافت نشد.");
-    samples.push(Number((performance.now() - startedAt).toFixed(1)));
+
+    return {
+      id: target.id,
+      name: target.name,
+      detail: target.detail,
+      ok: response.type === "opaque" || response.ok || response.status === 204,
+      latencyMs: Number((performance.now() - startedAt).toFixed(1)),
+    };
+  } catch {
+    return { id: target.id, name: target.name, detail: target.detail, ok: false, latencyMs: null };
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+function median(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2
+    ? sorted[middle]
+    : Number(((sorted[middle - 1] + sorted[middle]) / 2).toFixed(1));
+}
+
+async function measureSiteConnection() {
+  const browser = getBrowserNetworkInfo();
+  if (navigator.onLine === false) {
+    return {
+      status: "offline",
+      probes: internetTargets.map((target) => ({ id: target.id, name: target.name, detail: target.detail, ok: false, latencyMs: null })),
+      reachable: 0,
+      total: internetTargets.length,
+      browser,
+      averageMs: null,
+      jitterMs: null,
+      checkedAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }),
+    };
   }
 
-  const average = samples.reduce((sum, value) => sum + value, 0) / samples.length;
+  const probes = await Promise.all(internetTargets.map(probeInternetTarget));
+  const successful = probes.filter((probe) => probe.ok);
+  const latencies = successful.map((probe) => probe.latencyMs);
+  const average = latencies.length
+    ? latencies.reduce((sum, value) => sum + value, 0) / latencies.length
+    : null;
+  const deviations = average == null ? [] : latencies.map((value) => Math.abs(value - average));
+
   return {
-    averageMs: Number(average.toFixed(1)),
-    samples,
+    status: successful.length === 3 ? "online" : successful.length === 2 ? "limited" : successful.length === 1 ? "partial" : "unreachable",
+    probes,
+    reachable: successful.length,
+    total: internetTargets.length,
+    browser,
+    averageMs: average == null ? null : Number(average.toFixed(1)),
+    jitterMs: deviations.length ? Number(median(deviations).toFixed(1)) : null,
     checkedAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }),
   };
 }
@@ -67,7 +131,7 @@ export default function DNS() {
       setConnection({ ...measured, status: "online" });
     } catch (error) {
       setConnection({
-        status: navigator.onLine ? "unstable" : "offline",
+        status: navigator.onLine === false ? "offline" : "unreachable",
         error: error instanceof Error ? error.message : "اتصال برقرار نشد.",
       });
     } finally {
@@ -77,7 +141,13 @@ export default function DNS() {
 
   useEffect(() => {
     const handleOnline = () => { void checkInternet(); };
-    const handleOffline = () => setConnection({ status: "offline", error: "اینترنت دستگاه وصل نیست." });
+    const handleOffline = () => setConnection({
+      status: "offline",
+      probes: internetTargets.map((target) => ({ id: target.id, name: target.name, detail: target.detail, ok: false, latencyMs: null })),
+      reachable: 0,
+      total: internetTargets.length,
+      browser: getBrowserNetworkInfo(),
+    });
 
     if (navigator.onLine) void checkInternet();
     else handleOffline();
@@ -152,22 +222,50 @@ export default function DNS() {
       </header>
 
       <section className={"dns-status-strip status-" + connection.status} aria-live="polite">
-        <div className="dns-status-light">
-          {connection.status === "offline" ? <WifiOff size={17} /> : <Wifi size={17} />}
+        <div className="dns-status-radar" aria-hidden="true">
+          <span className="dns-status-radar-ring" />
+          <span className="dns-status-radar-ring second" />
+          <span className="dns-status-radar-core">{connection.status === "offline" || connection.status === "unreachable" ? <WifiOff size={23} /> : <Wifi size={23} />}</span>
         </div>
         <div className="dns-status-copy">
-          <span>اتصال به RTX GAME</span>
+          <span>DEVICE INTERNET CHECK</span>
           <strong>
-            {connection.status === "online" ? "متصل" : connection.status === "offline" ? "آفلاین" : connection.status === "unstable" ? "ناپایدار" : "در حال بررسی"}
+            {connection.status === "online" ? "اتصال برقرار است" : connection.status === "limited" ? "اتصال برقرار؛ یک مسیر در دسترس نیست" : connection.status === "partial" ? "اتصال محدود" : connection.status === "offline" ? "دستگاه آفلاین است" : connection.status === "unreachable" ? "مسیرهای آزمایش‌شده پاسخ ندادند" : "در حال بررسی اینترنت"}
           </strong>
+          <small>{connection.reachable != null ? connection.reachable + " / " + (connection.total || 3) + " مسیر پاسخ دادند" : "در حال سنجش سه مقصد مستقل"}</small>
         </div>
         <div className="dns-status-rtt">
-          <small>SITE RTT</small>
-          <b>{connection.averageMs != null ? connection.averageMs + " ms" : "—"}</b>
+          <small>HTTP RTT</small>
+          <b>{connection.averageMs != null ? Math.round(connection.averageMs) + " ms" : "—"}</b>
+          <span>میانگین پاسخ</span>
+        </div>
+        <div className="dns-status-rtt dns-status-jitter">
+          <small>JITTER</small>
+          <b>{connection.jitterMs != null ? connection.jitterMs + " ms" : "—"}</b>
+          <span>نوسان نمونه‌ها</span>
         </div>
         <button type="button" className="dns-status-refresh" onClick={checkInternet} disabled={connectionBusy}>
-          <RefreshCw size={14} className={connectionBusy ? "dns-spin" : ""} />
+          <RefreshCw size={15} className={connectionBusy ? "dns-spin" : ""} />
         </button>
+        <div className="dns-network-foot">
+          <span>LINK {connection.browser?.effectiveType || "—"}</span>
+          <span>{connection.browser?.downlink != null ? "EST. " + connection.browser.downlink + " Mbps" : "BROWSER ESTIMATE N/A"}</span>
+          <span>{connection.checkedAt || "—"}</span>
+        </div>
+      </section>
+
+      <section className="dns-target-probes" aria-label="بررسی دسترسی به مقصدهای اینترنتی">
+        {(connection.probes?.length ? connection.probes : internetTargets).map((probe) => (
+          <div className={"dns-target-probe" + (probe.ok ? " is-ok" : probe.pending ? " is-pending" : " is-failed")} key={probe.id}>
+            <span className="dns-target-dot" />
+            <div className="dns-target-copy">
+              <strong>{probe.name}</strong>
+              <small>{probe.pending ? "CHECKING" : probe.ok ? probe.detail : "NO RESPONSE"}</small>
+            </div>
+            <div className="dns-target-track"><i style={{ width: probe.ok ? Math.max(12, 100 - Math.min(90, probe.latencyMs / 8)) + "%" : probe.pending ? "42%" : "0%" }} /></div>
+            <b>{probe.ok ? Math.round(probe.latencyMs) + " ms" : probe.pending ? "…" : "—"}</b>
+          </div>
+        ))}
       </section>
 
       <section className="dns-section-heading">

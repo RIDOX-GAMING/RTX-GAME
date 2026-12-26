@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Activity, ArrowLeft, ArrowUpLeft, Globe2, MessageCircle,
   Package, Settings2, Sparkles, Users, UserRound, Zap,
@@ -42,6 +42,7 @@ function PortalAnchor({ item, className }) {
 
 export default function Home() {
   const [brandRevealed, setBrandRevealed] = useState(false);
+  const stageRef = useRef(null);
 
   useEffect(() => {
     document.body.classList.add("rtx-home-active");
@@ -54,8 +55,25 @@ export default function Home() {
     updateScrollMode();
     window.addEventListener("scroll", updateScrollMode, { passive: true });
 
+    const revealNodes = document.querySelectorAll(".home-reveal");
+    let observer;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+      revealNodes.forEach((node) => observer.observe(node));
+    } else {
+      revealNodes.forEach((node) => node.classList.add("is-visible"));
+    }
+
     return () => {
       window.removeEventListener("scroll", updateScrollMode);
+      observer?.disconnect();
       document.body.classList.remove("rtx-home-active", "rtx-home-scrolled");
     };
   }, []);
@@ -67,13 +85,26 @@ export default function Home() {
     const y = ((event.clientY - rect.top) / rect.height) * 100;
     event.currentTarget.style.setProperty("--pointer-x", x + "%");
     event.currentTarget.style.setProperty("--pointer-y", y + "%");
+    const planet = stageRef.current?.querySelector(".home-core-planet");
+    planet?.style.setProperty("--tilt-x", ((0.5 - y / 100) * 11).toFixed(2) + "deg");
+    planet?.style.setProperty("--tilt-y", ((x / 100 - 0.5) * 15).toFixed(2) + "deg");
+  }
+
+  function resetPointer(event) {
+    event.currentTarget.style.setProperty("--pointer-x", "50%");
+    event.currentTarget.style.setProperty("--pointer-y", "45%");
+    const planet = stageRef.current?.querySelector(".home-core-planet");
+    planet?.style.setProperty("--tilt-x", "0deg");
+    planet?.style.setProperty("--tilt-y", "0deg");
   }
 
   return (
     <main className="home-page" dir="rtl">
       <section
         className="home-planet-stage"
+        ref={stageRef}
         onPointerMove={trackPointer}
+        onPointerLeave={resetPointer}
         aria-label="جهان درگاه‌های RTX GAME"
       >
         <div className="home-space-grid" aria-hidden="true" />
@@ -83,10 +114,30 @@ export default function Home() {
           {Array.from({ length: 42 }, (_, index) => <i key={index} style={{ top: ((index * 37) % 97) + "%", left: ((index * 61) % 99) + "%", animationDelay: "-" + ((index % 9) * 0.43) + "s" }} />)}
         </div>
 
+        <div className="home-side-rail home-side-rail-left" aria-hidden="true">
+          <span className="home-rail-kicker">RTX / DEEP SPACE</span>
+          <strong>07</strong>
+          <small>GATEWAYS</small>
+          <i className="home-rail-rule" />
+          <span className="home-rail-coordinates">35° 41′ 12″ N<br />51° 23′ 08″ E</span>
+        </div>
+        <div className="home-side-rail home-side-rail-right" aria-hidden="true">
+          <span className="home-rail-kicker">NETWORK / MiXO6</span>
+          <div className="home-rail-planet"><i /><b /></div>
+          <small>EXPLORE THE UNIVERSE</small>
+          <i className="home-rail-rule" />
+          <span className="home-rail-coordinates">PLAY · CREATE · CONNECT</span>
+        </div>
+
         <div className="home-orbit-field">
           <div className="home-orbit-line orbit-line-one" aria-hidden="true" />
           <div className="home-orbit-line orbit-line-two" aria-hidden="true" />
           <div className="home-orbit-line orbit-line-three" aria-hidden="true" />
+          <div className="home-orbit-line orbit-line-four" aria-hidden="true" />
+          <div className="home-satellite-planet satellite-one" aria-hidden="true"><i /></div>
+          <div className="home-satellite-planet satellite-two" aria-hidden="true"><i /></div>
+          <div className="home-satellite-planet satellite-three" aria-hidden="true"><i /></div>
+          <div className="home-satellite-planet satellite-four" aria-hidden="true"><i /></div>
 
           {portalItems.map((item) => (
             <PortalAnchor
@@ -125,6 +176,7 @@ export default function Home() {
 
         <div className="home-stage-coordinate home-stage-coordinate-left">RTX / ORBIT 001</div>
         <div className="home-stage-coordinate home-stage-coordinate-right">MiXO6 NETWORK</div>
+        <span className="home-stage-index" aria-hidden="true">RTX / 2026</span>
         <div className="home-stage-bottom-note">
           <span className="home-live-dot" />
           <span>برای باز شدن نام RTX GAME، نشانگر را روی سیارهٔ مرکزی ببر</span>
@@ -148,7 +200,7 @@ export default function Home() {
       </section>
 
       <section className="home-portals-section" id="rtx-portals">
-        <div className="home-section-heading">
+        <div className="home-section-heading home-reveal">
           <div>
             <span className="home-section-eyebrow"><span /> RTX GAME UNIVERSE</span>
             <h1>وارد دنیای خودت شو.</h1>
@@ -159,15 +211,16 @@ export default function Home() {
 
         <div className="home-gateway-grid">
           {portalItems.map((item, index) => (
-            <PortalAnchor
-              key={item.id}
-              item={item}
-              className={"home-gateway-card tone-" + item.tone}
-            />
+            <div className="home-reveal" key={item.id} style={{ "--reveal-delay": (index * 65) + "ms" }}>
+              <PortalAnchor
+                item={item}
+                className={"home-gateway-card tone-" + item.tone}
+              />
+            </div>
           ))}
         </div>
 
-        <div className="home-channel-card">
+        <div className="home-channel-card home-reveal">
           <div className="home-channel-orb"><MessageCircle size={25} /></div>
           <div>
             <span>RTX GAME / TELEGRAM</span>
