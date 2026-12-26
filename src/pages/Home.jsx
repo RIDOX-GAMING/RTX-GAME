@@ -159,12 +159,19 @@ export default function Home() {
               if (event.key === "Enter" || event.key === " ") setBrandRevealed(true);
             }}
           >
-            <span className="home-core-atmosphere" />
-            <span className="home-core-surface" />
-            <span className="home-core-shade" />
-            <span className="home-core-glint" />
+            <span className="home-core-aura" />
             <span className="home-core-ring home-core-ring-back" />
+            <span className="home-core-ring home-core-ring-mid" />
+            <div className="home-core-body">
+              <span className="home-core-continent continent-one" />
+              <span className="home-core-continent continent-two" />
+              <span className="home-core-cloud cloud-one" />
+              <span className="home-core-cloud cloud-two" />
+              <span className="home-core-shadow" />
+              <span className="home-core-glint" />
+            </div>
             <span className="home-core-ring home-core-ring-front" />
+            <span className="home-core-ring home-core-ring-highlight" />
             <span className="home-core-logo" aria-hidden="true">
               {["R", "T", "X", " ", "G", "A", "M", "E"].map((letter, index) => (
                 <span key={index} style={{ "--letter-index": index }}>{letter === " " ? "\u00a0" : letter}</span>

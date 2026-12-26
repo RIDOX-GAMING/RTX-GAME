@@ -43,31 +43,48 @@ function getBrowserNetworkInfo() {
 }
 
 async function probeInternetTarget(target) {
-  const controller = new AbortController();
-  const timeout = window.setTimeout(() => controller.abort(), 4500);
-  const startedAt = performance.now();
+  const latencySamples = [];
 
-  try {
-    const response = await fetch(target.url + "?rtx-probe=" + Date.now(), {
-      method: "GET",
-      mode: "no-cors",
-      cache: "no-store",
-      credentials: "omit",
-      signal: controller.signal,
-    });
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 4500);
+    const startedAt = performance.now();
 
-    return {
-      id: target.id,
-      name: target.name,
-      detail: target.detail,
-      ok: response.type === "opaque" || response.ok || response.status === 204,
-      latencyMs: Number((performance.now() - startedAt).toFixed(1)),
-    };
-  } catch {
-    return { id: target.id, name: target.name, detail: target.detail, ok: false, latencyMs: null };
-  } finally {
-    window.clearTimeout(timeout);
+    try {
+      const response = await fetch(target.url + "?rtx-probe=" + Date.now() + "-" + attempt, {
+        method: "GET",
+        mode: "no-cors",
+        cache: "no-store",
+        credentials: "omit",
+        signal: controller.signal,
+      });
+
+      if (response.type === "opaque" || response.ok || response.status === 204) {
+        latencySamples.push(Number((performance.now() - startedAt).toFixed(1)));
+      }
+    } catch {
+      // One failed sample does not erase a successful sample from the same route.
+    } finally {
+      window.clearTimeout(timeout);
+    }
   }
+
+  const average = latencySamples.length
+    ? latencySamples.reduce((sum, value) => sum + value, 0) / latencySamples.length
+    : null;
+  const jitter = latencySamples.length > 1
+    ? Math.abs(latencySamples[0] - latencySamples[1])
+    : null;
+
+  return {
+    id: target.id,
+    name: target.name,
+    detail: target.detail,
+    ok: latencySamples.length > 0,
+    latencyMs: average == null ? null : Number(average.toFixed(1)),
+    jitterMs: jitter == null ? null : Number(jitter.toFixed(1)),
+    samples: latencySamples,
+  };
 }
 
 function median(values) {
@@ -100,7 +117,7 @@ async function measureSiteConnection() {
   const average = latencies.length
     ? latencies.reduce((sum, value) => sum + value, 0) / latencies.length
     : null;
-  const deviations = average == null ? [] : latencies.map((value) => Math.abs(value - average));
+  const routeJitters = successful.map((probe) => probe.jitterMs).filter((value) => Number.isFinite(value));
 
   return {
     status: successful.length === 3 ? "online" : successful.length === 2 ? "limited" : successful.length === 1 ? "partial" : "unreachable",
@@ -109,7 +126,7 @@ async function measureSiteConnection() {
     total: internetTargets.length,
     browser,
     averageMs: average == null ? null : Number(average.toFixed(1)),
-    jitterMs: deviations.length ? Number(median(deviations).toFixed(1)) : null,
+    jitterMs: routeJitters.length ? Number(median(routeJitters).toFixed(1)) : null,
     checkedAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }),
   };
 }
