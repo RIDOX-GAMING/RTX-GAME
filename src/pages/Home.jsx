@@ -110,6 +110,7 @@ export default function Home() {
         <div className="home-orbit-guide orbit-guide-back" aria-hidden="true" />
         <div className="home-orbit-guide orbit-guide-front" aria-hidden="true" />
         <SaturnScene />
+        <div className="home-saturn-moon-orbit" aria-hidden="true"><span className="home-saturn-moon" /></div>
         <div className="home-saturn-brand" aria-hidden="true">
           <span>RTX GAME</span>
           <i />
