@@ -160,6 +160,7 @@
 
 body.rtx-home-active .app-main { margin: 0; padding: 0; }
 body.rtx-home-active .site-sidebar { right: 16px; left: auto; opacity: 0; pointer-events: none; transform: translateX(125%); transition: opacity .5s ease,transform .72s cubic-bezier(.2,.8,.2,1); }
+body.rtx-home-active.rtx-home-scrolled .home-bottom-nav { opacity: 0; pointer-events: none; transform: translate(50%,32px) scale(.9); }
 body.rtx-home-active.rtx-home-scrolled .site-sidebar { opacity: 1; pointer-events: auto; transform: translateX(0); }
 body.rtx-home-active .site-footer { margin-top: 0; }
 body.rtx-home-active.rtx-home-scrolled .app-main { margin: 0 258px 0 0; padding: 18px 22px 0; }
@@ -199,7 +200,8 @@ body.rtx-home-active.rtx-home-scrolled .app-main { margin: 0 258px 0 0; padding:
   .home-bottom-nav-item .portal-anchor-copy b { font-size: 7px; }
   .home-scroll-cue { display: none; }
   body.rtx-home-active.rtx-home-scrolled .app-main { margin: 0; padding: 0 0 92px; }
-  body.rtx-home-active .site-sidebar { right: 9px; left: 9px; }
+  body.rtx-home-active .site-sidebar { top: auto; right: 9px; left: 9px; bottom: 9px; width: auto; height: 72px; display: block; padding: 7px; border-radius: 19px; }
+  body.rtx-home-active.rtx-home-scrolled .home-bottom-nav { transform: translateY(28px) scale(.92); }
   .home-portals-section { width: min(100% - 28px,640px); padding-top: 42px; }
   .home-section-heading { align-items: flex-start; }
   .home-section-heading h1 { font-size: 27px; }
