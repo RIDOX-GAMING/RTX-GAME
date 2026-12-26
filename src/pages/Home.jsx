@@ -98,12 +98,12 @@ function ParticleField() {
         raf = 0;
         return;
       }
-      const rect = host!.getBoundingClientRect();
+      const rect = host.getBoundingClientRect();
       const w = rect.width,
         h = rect.height;
       const dt = last ? Math.min(time - last, 32) : 16;
       last = time;
-      ctx!.clearRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
       for (const p of points) {
         if (!reduced) {
           p.y -= p.speed * dt;
@@ -120,24 +120,24 @@ function ParticleField() {
           y = p.y * h;
         const flicker = 0.64 + Math.sin(p.phase) * 0.36;
         const alpha = p.alpha * flicker;
-        const glow = ctx!.createRadialGradient(x, y, 0, x, y, p.size * 5);
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, p.size * 5);
         glow.addColorStop(0, "rgba(132,226,255," + alpha * 0.55 + ")");
         glow.addColorStop(1, "rgba(43,148,220,0)");
-        ctx!.fillStyle = glow;
-        ctx!.beginPath();
-        ctx!.arc(x, y, p.size * 5, 0, Math.PI * 2);
-        ctx!.fill();
-        ctx!.fillStyle = "rgba(205,241,255," + alpha + ")";
-        ctx!.beginPath();
-        ctx!.arc(x, y, p.size, 0, Math.PI * 2);
-        ctx!.fill();
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(x, y, p.size * 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(205,241,255," + alpha + ")";
+        ctx.beginPath();
+        ctx.arc(x, y, p.size, 0, Math.PI * 2);
+        ctx.fill();
         if (p.streak && !reduced) {
-          ctx!.strokeStyle = "rgba(108,205,247," + alpha * 0.28 + ")";
-          ctx!.lineWidth = 0.65;
-          ctx!.beginPath();
-          ctx!.moveTo(x, y + 2);
-          ctx!.lineTo(x - p.drift * 18000, y + 16);
-          ctx!.stroke();
+          ctx.strokeStyle = "rgba(108,205,247," + alpha * 0.28 + ")";
+          ctx.lineWidth = 0.65;
+          ctx.beginPath();
+          ctx.moveTo(x, y + 2);
+          ctx.lineTo(x - p.drift * 18000, y + 16);
+          ctx.stroke();
         }
       }
       if (!reduced) raf = requestAnimationFrame(draw);
