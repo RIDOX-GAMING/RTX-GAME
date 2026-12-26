@@ -4,8 +4,7 @@ import { connect } from "cloudflare:sockets";
 const DNS_TARGETS = Object.freeze({
   "vanilla-primary": "194.146.68.68",
   "vanilla-secondary": "194.146.68.66",
-  "uae-primary": "2.10.148.72",
-  "uae-secondary": "2.50.155.186",
+  "de-primary": "86.54.11.100",
 });
 
 const ATTEMPTS = 5;
@@ -233,7 +232,7 @@ async function handleDnsTest(request, url) {
 const SITE_ORIGIN = "https://rtx-game.rtx-game.workers.dev";
 const TRANSLATIONS_MANIFEST = "/translations/manifest.json";
 const FARSI_ORIGIN_ARCHIVE = "https://origin-core.github.io/Farsi-Origin/";
-const SITE_LASTMOD = "2026-12-13";
+const SITE_LASTMOD = "2026-12-26";
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
@@ -514,12 +513,11 @@ function renderDetailHtml(item) {
 }
 function renderDnsHtml() {
   return '<main lang="fa" dir="rtl"><nav><a href="/">خانه</a> / <span>تست اتصال</span></nav>' +
-    '<h1>تست DNS و بررسی اتصال اینترنت برای گیمرها</h1>' +
-    '<p>ابزار Network Lab در RTX GAME دو نوع بررسی مستقل دارد: چهار درخواست کوتاه به خود سایت برای اندازه‌گیری زمان پاسخ صفحه و تست جداگانه آدرس‌های DNS با پرس‌وجوهای TCP/53 از مسیر Edge کلادفلر.</p>' +
-    '<h2>چهار درخواست به سایت</h2><p>میانگین زمان پاسخ درخواست‌ها و نوسان بین نمونه‌ها را نشان می‌دهد. این نتیجه فقط پاسخ‌گویی مسیر تا RTX GAME را اندازه می‌گیرد.</p>' +
-    '<h2>مقایسه آدرس‌های DNS</h2><p>برای هر آدرس پنج درخواست DNS اجرا می‌شود و میانگین زمان پاسخ، کمینه، بیشینه و jitter گزارش می‌شود. این تست از Edge کلادفلر تا resolver انجام می‌شود، نه از دستگاه کاربر تا سرور بازی.</p>' +
-    '<h2>تفسیر نتیجه</h2><p>عدد DNS RTT معادل پینگ داخل بازی نیست و تغییر DNS لزوماً پینگ را کاهش نمی‌دهد. برای مقایسه منصفانه، تست‌ها را در شرایط مشابه تکرار کن.</p>' +
-    '<p><a href="/settings">راهنمای تنظیمات بازی</a> · <a href="/">بازگشت به RTX GAME</a></p></main>';
+    '<h1>ابزار تست DNS در RTX GAME</h1>' +
+    '<p>DNS DE: آدرس 86.54.11.100. آدرس‌های Vanilla نیز در دسترس هستند. میانگین زمان پاسخ DNS، jitter و نمونه‌های تست را به‌صورت تصویری بررسی کن.</p>' +
+    '<h2>سرور DNS DE</h2><p><code>86.54.11.100</code></p>' +
+    '<h2>سرورهای Vanilla</h2><ul><li><code>194.146.68.68</code></li><li><code>194.146.68.66</code></li></ul>' +
+    '<p><a href="/">بازگشت به RTX GAME</a></p></main>';
 }
 function renderSettingsHtml() {
   return '<main lang="fa" dir="rtl"><nav><a href="/">خانه</a> / <span>راهنمای تنظیمات بازی</span></nav>' +
@@ -551,7 +549,7 @@ async function getPageSeo(pathname, env, requestUrl) {
   if (pathname === "/" || pathname === "/rtx-game-mix") return base;
   if (pathname === "/dns") {
     const title = "تست DNS و بررسی اتصال اینترنت برای گیمرها | RTX GAME";
-    const description = "زمان پاسخ چهار درخواست به سایت و تست DNS با TCP/53 را در RTX GAME مقایسه کن؛ همراه میانگین، jitter و توضیح دقیق معنی نتایج.";
+    const description = "ابزار تست DNS در RTX GAME؛ مقایسه پاسخ‌گویی DNS DE و Vanilla با نمایش تصویری RTT، jitter و نمونه‌های تست.";
     return {
       title, description, canonical: SITE_ORIGIN + "/dns",
       image: SITE_ORIGIN + "/logo.png",

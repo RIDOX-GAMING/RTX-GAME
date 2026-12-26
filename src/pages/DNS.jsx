@@ -1,59 +1,50 @@
 import { useCallback, useEffect, useState } from "react";
 import {
-  Copy,
-  Check,
-  Globe,
-  Server,
-  Gauge,
-  Activity,
-  Radio,
-  Play,
-  RotateCcw,
-  ShieldCheck,
-  Clock3,
-  Wifi,
-  WifiOff,
-  RefreshCw,
+  Activity, Check, Copy, Gauge, Globe2, RefreshCw, RotateCcw,
+  Server, Signal, Wifi, WifiOff, Zap,
 } from "lucide-react";
 import "./DNS.css";
 
 const dnsServers = [
   {
     id: "vanilla",
-    name: "Vanilla",
-    description: "دو آدرس DNS برای مقایسه سرعت جواب‌دادن سرورها از مسیر Cloudflare.",
+    name: "VANILLA DNS",
+    title: "Vanilla",
+    tone: "violet",
     endpoints: [
-      { id: "vanilla-primary", label: "Primary", address: "194.146.68.68" },
-      { id: "vanilla-secondary", label: "Secondary", address: "194.146.68.66" },
+      { id: "vanilla-primary", label: "PRIMARY", address: "194.146.68.68" },
+      { id: "vanilla-secondary", label: "SECONDARY", address: "194.146.68.66" },
     ],
   },
   {
-    id: "uae",
-    name: "UAE",
-    description: "هر آدرس رو جدا تست کن تا زمان جواب و نوسانش دستت بیاد.",
+    id: "de",
+    name: "DNS DE",
+    title: "DNS DE",
+    tone: "gold",
     endpoints: [
-      { id: "uae-primary", label: "Primary", address: "2.10.148.72" },
-      { id: "uae-secondary", label: "Secondary", address: "2.50.155.186" },
+      { id: "de-primary", label: "DNS DE", address: "86.54.11.100" },
     ],
   },
 ];
 
 async function measureSiteConnection() {
-  if (!navigator.onLine) throw new Error("الان دستگاه به اینترنت وصل نیست.");
+  if (!navigator.onLine) throw new Error("اینترنت دستگاه وصل نیست.");
   const samples = [];
-  for (let index = 0; index < 4; index += 1) {
+
+  for (let index = 0; index < 3; index += 1) {
     const startedAt = performance.now();
-    const response = await fetch(`/favicon.svg?connection-check=${Date.now()}-${index}`, {
-      method: "GET", cache: "no-store", credentials: "same-origin",
+    const response = await fetch("/favicon.svg?connection-check=" + Date.now() + "-" + index, {
+      method: "GET",
+      cache: "no-store",
+      credentials: "same-origin",
     });
-    if (!response.ok) throw new Error(`سایت جواب نداد (${response.status}).`);
+    if (!response.ok) throw new Error("پاسخی از سایت دریافت نشد.");
     samples.push(Number((performance.now() - startedAt).toFixed(1)));
   }
+
   const average = samples.reduce((sum, value) => sum + value, 0) / samples.length;
-  const differences = samples.slice(1).map((value, index) => Math.abs(value - samples[index]));
   return {
     averageMs: Number(average.toFixed(1)),
-    jitterMs: Number((differences.reduce((sum, value) => sum + value, 0) / differences.length).toFixed(1)),
     samples,
     checkedAt: new Date().toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" }),
   };
@@ -61,6 +52,7 @@ async function measureSiteConnection() {
 
 export default function DNS() {
   const [copied, setCopied] = useState("");
+  const [copyToast, setCopyToast] = useState("");
   const [testing, setTesting] = useState("");
   const [results, setResults] = useState({});
   const [connection, setConnection] = useState({ status: "checking" });
@@ -69,13 +61,14 @@ export default function DNS() {
   const checkInternet = useCallback(async () => {
     setConnectionBusy(true);
     setConnection((current) => ({ ...current, status: "checking", error: "" }));
+
     try {
       const measured = await measureSiteConnection();
       setConnection({ ...measured, status: "online" });
     } catch (error) {
       setConnection({
         status: navigator.onLine ? "unstable" : "offline",
-        error: error instanceof Error ? error.message : "اتصال برقرار نشد؛ یه بار دیگه امتحان کن.",
+        error: error instanceof Error ? error.message : "اتصال برقرار نشد.",
       });
     } finally {
       setConnectionBusy(false);
@@ -84,11 +77,14 @@ export default function DNS() {
 
   useEffect(() => {
     const handleOnline = () => { void checkInternet(); };
-    const handleOffline = () => setConnection({ status: "offline", error: "اتصال اینترنت دستگاه قطع شده." });
+    const handleOffline = () => setConnection({ status: "offline", error: "اینترنت دستگاه وصل نیست." });
+
     if (navigator.onLine) void checkInternet();
     else handleOffline();
+
     window.addEventListener("online", handleOnline);
     window.addEventListener("offline", handleOffline);
+
     return () => {
       window.removeEventListener("online", handleOnline);
       window.removeEventListener("offline", handleOffline);
@@ -99,13 +95,15 @@ export default function DNS() {
     try {
       await navigator.clipboard.writeText(value);
       setCopied(id);
-      window.setTimeout(() => setCopied(""), 1700);
+      setCopyToast("آدرس " + value + " کپی شد");
+      window.setTimeout(() => {
+        setCopied("");
+        setCopyToast("");
+      }, 1700);
     } catch (error) {
       console.error("DNS copy error:", error);
-      setResults((current) => ({
-        ...current,
-        [id]: { error: "اینجا کپی خودکار کار نمی‌کنه." },
-      }));
+      setCopyToast("کپی خودکار در این مرورگر در دسترس نیست");
+      window.setTimeout(() => setCopyToast(""), 2200);
     }
   }
 
@@ -124,7 +122,7 @@ export default function DNS() {
 
       const payload = await response.json().catch(() => null);
       if (!response.ok || !payload?.ok) {
-        throw new Error(payload?.error || `تست DNS انجام نشد (${response.status}).`);
+        throw new Error(payload?.error || "تست این سرور انجام نشد.");
       }
 
       setResults((current) => ({ ...current, [endpoint.id]: payload }));
@@ -134,8 +132,8 @@ export default function DNS() {
         ...current,
         [endpoint.id]: {
           error: error?.message?.includes("Failed to fetch")
-            ? "سرویس تست جواب نداد؛ باید وضعیت انتشارش بررسی بشه."
-            : error?.message || "به سرویس تست وصل نشدیم.",
+            ? "سرویس تست هنوز در دسترس نیست."
+            : error?.message || "اتصال به سرویس تست برقرار نشد.",
         },
       }));
     } finally {
@@ -146,81 +144,75 @@ export default function DNS() {
   return (
     <main className="dns-page" dir="rtl">
       <div className="dns-background" aria-hidden="true" />
-      <div className="dns-hero">
-        <div className="dns-hero-icon"><Globe size={32} /></div>
+      <header className="dns-hero">
+        <div className="dns-hero-icon"><Globe2 size={28} /></div>
         <span className="dns-label">RTX GAME / NETWORK LAB</span>
-        <h1>ببین اتصالت چطوره</h1>
-        <p>اول ببین سایت برات باز می‌شه یا نه؛ بعد هر آدرس DNS رو جدا تست کن و زمان جوابش رو ببین.</p>
-      </div>
+        <h1>DNS CONTROL</h1>
+        <div className="dns-hero-line"><i /><span>اتصال، پاسخ، پایداری</span><i /></div>
+      </header>
 
-      <section className={`connection-panel connection-${connection.status}`} aria-live="polite">
-        <div className="connection-visual" aria-hidden="true">
-          <span className="connection-wave wave-one" />
-          <span className="connection-wave wave-two" />
-          <span className="connection-core">{connection.status === "offline" ? <WifiOff size={25} /> : <Wifi size={25} />}</span>
-          <span className="connection-signal signal-one" />
-          <span className="connection-signal signal-two" />
-          <span className="connection-signal signal-three" />
+      <section className={"dns-status-strip status-" + connection.status} aria-live="polite">
+        <div className="dns-status-light">
+          {connection.status === "offline" ? <WifiOff size={17} /> : <Wifi size={17} />}
         </div>
-        <div className="connection-copy">
-          <span className="connection-overline"><span /> LIVE CONNECTION MONITOR</span>
-          <strong>{connection.status === "online" ? "سایت برات باز می‌شه" : connection.status === "offline" ? "اینترنت دستگاه وصـل نیست" : connection.status === "unstable" ? "اتصال یه کم نوسان داره" : "داریم اتصال رو بررسی می‌کنیم"}</strong>
-          <p>{connection.status === "online" ? "چهار درخواست کوتاه به خود RTX GAME جواب دادن." : connection.error || "داریم دسترسی به سایت رو چک می‌کنیم..."}</p>
-          {connection.checkedAt && <small>آخرین تست: {connection.checkedAt}</small>}
+        <div className="dns-status-copy">
+          <span>اتصال به RTX GAME</span>
+          <strong>
+            {connection.status === "online" ? "متصل" : connection.status === "offline" ? "آفلاین" : connection.status === "unstable" ? "ناپایدار" : "در حال بررسی"}
+          </strong>
         </div>
-        <div className="connection-metrics">
-          <div className="connection-metric"><span>میانگین زمان جواب</span><strong>{connection.averageMs != null ? `${connection.averageMs} ms` : "—"}</strong></div>
-          <div className="connection-metric"><span>نوسان اتصال</span><strong>{connection.jitterMs != null ? `${connection.jitterMs} ms` : "—"}</strong></div>
-          <div className="connection-metric"><span>تست‌های موفق</span><strong>{connection.samples ? `${connection.samples.length}/4` : "—"}</strong></div>
+        <div className="dns-status-rtt">
+          <small>SITE RTT</small>
+          <b>{connection.averageMs != null ? connection.averageMs + " ms" : "—"}</b>
         </div>
-        <button type="button" className="connection-refresh" onClick={checkInternet} disabled={connectionBusy}>
-          <RefreshCw size={15} className={connectionBusy ? "dns-spin" : ""} />
-          {connectionBusy ? "داریم تست می‌کنیم" : "دوباره تست کن"}
+        <button type="button" className="dns-status-refresh" onClick={checkInternet} disabled={connectionBusy}>
+          <RefreshCw size={14} className={connectionBusy ? "dns-spin" : ""} />
         </button>
       </section>
 
-      <section className="dns-test-intro" aria-label="توضیح تست DNS">
-        <div className="dns-test-intro-icon"><Activity size={21} /></div>
+      <section className="dns-section-heading">
         <div>
-          <span>DNS TCP PROBE / 5 SAMPLES</span>
-          <strong>تست جداگانه‌ی هر آدرس</strong>
-          <p>برای هر IP پنج درخواست DNS از طریق TCP/53 می‌فرستیم و میانگین زمان جواب و نوسانش رو حساب می‌کنیم.</p>
+          <span>AVAILABLE RESOLVERS</span>
+          <h2>سرور DNS رو انتخاب کن</h2>
         </div>
-        <div className="dns-probe-chip"><ShieldCheck size={14} /> سرورهای آماده‌ی تست</div>
+        <div className="dns-heading-chip"><Signal size={14} /> LIVE PROBE</div>
       </section>
 
-      <section className="dns-list" aria-label="سرورهای DNS پیشنهادی">
+      <section className="dns-servers-grid" aria-label="فهرست سرورهای DNS">
         {dnsServers.map((dns) => (
-          <article className="dns-card" key={dns.id}>
+          <article className={"dns-card dns-card-" + dns.tone} key={dns.id}>
             <div className="dns-card-header">
               <div className="dns-card-icon"><Server size={21} /></div>
               <div>
                 <span>RTX GAME / DNS PROFILE</span>
-                <h2>{dns.name}</h2>
+                <h3>{dns.title}</h3>
               </div>
+              <div className="dns-card-status"><i /> READY</div>
             </div>
-            <p className="dns-description">{dns.description}</p>
 
             <div className="dns-values">
               {dns.endpoints.map((endpoint) => {
                 const result = results[endpoint.id];
                 const busy = testing === endpoint.id;
+                const samples = Array.isArray(result?.samplesMs) ? result.samplesMs : [];
+                const maxSample = Math.max(1, ...samples);
+
                 return (
                   <div className="dns-endpoint" key={endpoint.id}>
                     <div className="dns-endpoint-top">
-                      <div>
+                      <div className="dns-ip-info">
                         <span className="dns-endpoint-label">{endpoint.label}</span>
                         <code>{endpoint.address}</code>
                       </div>
                       <div className="dns-endpoint-actions">
                         <button
                           type="button"
-                          className="dns-copy-button"
-                          onClick={() => copyDNS(endpoint.address, `${endpoint.id}-copy`)}
-                          aria-label={`کپی ${endpoint.address}`}
-                          title={copied === `${endpoint.id}-copy` ? "کپی شد" : "کپی آدرس"}
+                          className={"dns-copy-button" + (copied === endpoint.id ? " copied" : "")}
+                          onClick={() => copyDNS(endpoint.address, endpoint.id)}
+                          aria-label={"کپی " + endpoint.address}
+                          title="کپی آدرس"
                         >
-                          {copied === `${endpoint.id}-copy` ? <Check size={15} /> : <Copy size={15} />}
+                          {copied === endpoint.id ? <Check size={16} /> : <Copy size={16} />}
                         </button>
                         <button
                           type="button"
@@ -228,19 +220,44 @@ export default function DNS() {
                           onClick={() => runDnsTest(endpoint)}
                           disabled={Boolean(testing)}
                         >
-                          {busy ? <><RotateCcw size={14} className="dns-spin" /> تست...</> : <><Play size={13} /> تست اتصال</>}
+                          {busy ? <><RotateCcw size={14} className="dns-spin" /> تست...</> : <><Zap size={14} /> تست پینگ DNS</>}
                         </button>
                       </div>
                     </div>
 
-                    {result?.loading && <div className="dns-result-loading"><span /> داریم درخواست‌های DNS رو می‌فرستیم...</div>}
+                    {result?.loading && (
+                      <div className="dns-result-loading"><span /><b>در حال سنجش پاسخ سرور...</b></div>
+                    )}
                     {result?.error && <div className="dns-result-error" role="alert">{result.error}</div>}
+
                     {result?.ok && (
-                      <div className="dns-result-grid" role="status" aria-live="polite">
-                        <Metric icon={<Gauge size={15} />} label="میانگین DNS RTT" value={`${result.averageMs} ms`} />
-                        <Metric icon={<Activity size={15} />} label="Jitter میانگین" value={`${result.jitterMs} ms`} />
-                        <Metric icon={<Radio size={15} />} label="موفقیت نمونه‌ها" value={`${result.successCount}/${result.attempts}`} />
-                        <div className="dns-result-foot"><Clock3 size={12} /> از Edge کلادفلر · DNS با TCP · {endpoint.address}</div>
+                      <div className="dns-result-visual" role="status" aria-live="polite">
+                        <div className="dns-result-main">
+                          <div className="dns-latency-ring">
+                            <span>{Math.round(result.averageMs)}</span>
+                            <small>ms</small>
+                          </div>
+                          <div className="dns-result-title">
+                            <b>DNS RTT</b>
+                            <span>میانگین زمان پاسخ</span>
+                            <em>{result.successCount}/{result.attempts} موفق</em>
+                          </div>
+                        </div>
+                        <div className="dns-result-stats">
+                          <div><span>JITTER</span><b>{Number(result.jitterMs).toFixed(1)} ms</b></div>
+                          <div><span>MIN</span><b>{Number(result.minMs ?? Math.min(...samples)).toFixed(1)} ms</b></div>
+                          <div><span>MAX</span><b>{Number(result.maxMs ?? Math.max(...samples)).toFixed(1)} ms</b></div>
+                        </div>
+                        <div className="dns-sample-graph" aria-label="نمودار نمونه‌های تست DNS">
+                          {samples.map((sample, index) => (
+                            <span
+                              key={index}
+                              title={"نمونه " + (index + 1) + ": " + sample + " ms"}
+                              style={{ height: Math.max(9, Math.round((sample / maxSample) * 38)) + "px" }}
+                            />
+                          ))}
+                        </div>
+                        <div className="dns-result-foot"><Activity size={12} /> EDGE PROBE · TCP/53</div>
                       </div>
                     )}
                   </div>
@@ -251,23 +268,11 @@ export default function DNS() {
         ))}
       </section>
 
-      <section className="dns-note">
-        <ShieldCheck size={18} />
-        <div>
-          <strong>این عددها دقیقاً چی رو نشون می‌دن؟</strong>
-          <p>تست اول فقط چهار درخواست به خود سایت RTX GAME می‌فرسته؛ پس قرار نیست کیفیت کل اینترنتت رو مشخص کنه. تست DNS هم زمان رفت‌وبرگشت درخواست TCP از Edge کلادفلر تا DNS resolver رو می‌سنجه، نه پینگ دستگاهت یا DNS تنظیم‌شده‌ی ویندوز. Jitter هم میانگین اختلاف زمان جواب‌های پشت‌سرهمه.</p>
+      {copyToast && (
+        <div className="dns-copy-toast" role="status" aria-live="polite">
+          <span><Check size={15} /></span>{copyToast}
         </div>
-      </section>
+      )}
     </main>
-  );
-}
-
-function Metric({ icon, label, value }) {
-  return (
-    <div className="dns-metric">
-      <span className="dns-metric-icon">{icon}</span>
-      <span className="dns-metric-label">{label}</span>
-      <strong>{value}</strong>
-    </div>
   );
 }
