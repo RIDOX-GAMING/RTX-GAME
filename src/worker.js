@@ -452,9 +452,9 @@ function renderHomeHtml() {
     '<section><h2>تست اتصال و پاسخ‌گویی DNS</h2>' +
     '<p>ابزار شبکه RTX GAME زمان پاسخ درخواست به خود سایت و زمان رفت‌وبرگشت پرس‌وجوی DNS را جداگانه اندازه می‌گیرد. نتایج این ابزار پینگ داخل بازی یا کیفیت کامل اینترنت را تضمین نمی‌کنند؛ فقط برای مقایسه همان مسیرهای آزمایش‌شده هستند.</p>' +
     '<p><a href="/dns">باز کردن ابزار تست DNS و اتصال</a></p></section>' +
-    '<section><h2>کامیونیتی و ارتباط با گیمرها</h2>' +
-    '<p>RTX GAME در کنار ابزارها و آرشیو فارسی‌سازها، مسیرهایی برای دنبال‌کردن اطلاعیه‌ها و پیدا کردن هم‌تیمی دارد. برای خبرهای انتشار و به‌روزرسانی‌ها می‌توانی کانال رسمی پروژه را دنبال کنی.</p>' +
-    '<p><a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer">کانال تلگرام RTX GAME</a> · <a href="https://origin-core.github.io/MyMiXO6/" target="_blank" rel="noopener noreferrer">هم‌تیمی‌یاب</a></p></section>' +
+    '<section><h2>کامیونیتی و پیدا کردن هم‌تیمی</h2>' +
+    '<p>RTX GAME در کنار ابزارها و آرشیو فارسی‌سازها، مسیرهایی برای پیدا کردن هم‌تیمی و همراهی با گیمرها دارد.</p>' +
+    '<p><a href="https://origin-core.github.io/MyMiXO6/" target="_blank" rel="noopener noreferrer">ورود به هم‌تیمی‌یاب</a></p></section>' +
     '</main>';
 }
 function renderCatalogHtml(translations) {
