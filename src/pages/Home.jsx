@@ -1,6 +1,6 @@
 import {
   ArrowLeft, ArrowUpLeft, Globe, MessageCircle, Settings, Package,
-  UserRound, Users, Send, Sparkles,
+  UserRound, Users, Sparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import FarsiMark from "../components/FarsiMark";
@@ -8,7 +8,6 @@ import SaturnScene from "../components/SaturnScene";
 import "./Home.css";
 
 const TEAMMATE_URL = "https://origin-core.github.io/MyMiXO6/";
-const FARSI_ORIGIN_URL = "https://origin-core.github.io/Farsi-Origin/";
 
 const orbitSections = [
   {
@@ -162,20 +161,6 @@ export default function Home() {
         </a>
       </div>
 
-      <section className="home-telegram-strip">
-        <div className="home-telegram-icon"><Send size={23} /></div>
-        <div className="home-telegram-copy">
-          <span>RTX GAME / TELEGRAM</span>
-          <h2>فارسی‌ساز بازی‌ات رو پیدا نکردی؟</h2>
-          <p>درخواستت رو بفرست تا برای اضافه شدنش بررسی کنیم.</p>
-        </div>
-        <a href="https://t.me/RTX_GAME_ir" target="_blank" rel="noopener noreferrer">
-          ورود به کانال تلگرام <ArrowLeft size={16} />
-        </a>
-        <a className="home-farsi-origin-link" href={FARSI_ORIGIN_URL} target="_blank" rel="noopener noreferrer">
-          آرشیو Farsi-Origin <ArrowUpLeft size={14} />
-        </a>
-      </section>
     </main>
   );
 }

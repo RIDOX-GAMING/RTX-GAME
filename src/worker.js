@@ -5,6 +5,7 @@ const DNS_TARGETS = Object.freeze({
   "vanilla-primary": "194.146.68.68",
   "vanilla-secondary": "194.146.68.66",
   "de-primary": "86.54.11.100",
+  "de-secondary": "86.54.11.200",
 });
 
 const ATTEMPTS = 5;

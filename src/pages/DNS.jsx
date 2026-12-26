@@ -22,7 +22,8 @@ const dnsServers = [
     title: "DNS DE",
     tone: "gold",
     endpoints: [
-      { id: "de-primary", label: "DNS DE", address: "86.54.11.100" },
+      { id: "de-primary", label: "PRIMARY", address: "86.54.11.100" },
+      { id: "de-secondary", label: "SECONDARY", address: "86.54.11.200" },
     ],
   },
 ];
