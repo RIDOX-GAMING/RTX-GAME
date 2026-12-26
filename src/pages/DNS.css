@@ -243,7 +243,7 @@
 .dns-card-header>div:nth-child(2)>span { font-size:7px; }
 .dns-card-status { font-size:7px; }
 .dns-endpoint { padding:15px;border-radius:16px; }
-.dns-endpoint code { font-size:16px; }
+.dns-endpoint code { font-size:12px; white-space:nowrap; }
 .dns-endpoint-label { font-size:7px; }
 .dns-copy-button { width:39px;height:39px;border-radius:12px; }
 .dns-probe-button { min-height:39px;padding:0 15px;border-radius:12px;font-size:9px; }
