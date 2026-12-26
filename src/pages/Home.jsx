@@ -47,7 +47,7 @@ const stations = [{
   external: true
 }];
 function ParticleField() {
-  const ref = useRef<HTMLCanvasElement | null>(null);
+  const ref = useRef(null);
   useEffect(() => {
     const canvas = ref.current;
     const host = canvas?.parentElement;
@@ -93,7 +93,7 @@ function ParticleField() {
     });
     intersection.observe(host);
     resize();
-    function draw(time: number) {
+    function draw(time) {
       if (!visible) {
         raf = 0;
         return;
@@ -140,7 +140,8 @@ function ParticleField() {
           ctx!.stroke();
         }
       }
-      raf = requestAnimationFrame(draw);
+      if (!reduced) raf = requestAnimationFrame(draw);
+      else raf = 0;
     }
     raf = requestAnimationFrame(draw);
     return () => {
@@ -181,8 +182,8 @@ function EnergyCore() {
     </div>;
 }
 export default function Home() {
-  const stage = useRef<HTMLElement | null>(null);
-  const move = (event: React.PointerEvent<HTMLElement>) => {
+  const stage = useRef(null);
+  const move = (event) => {
     if (event.pointerType === "touch" || !stage.current) return;
     const rect = stage.current.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width;
