@@ -140,8 +140,8 @@ void main() {
       float ringVCoord = dot(ringHit, ringV);
       float ringRadius = length(vec2(ringU, ringVCoord));
       float ringMask = smoothstep(0.735, 0.805, ringRadius) * (1.0 - smoothstep(1.235, 1.285, ringRadius));
-      float ringStripes = 0.5 + 0.5 * sin(ringRadius * 460.0 + sin(ringRadius * 31.0) * 4.0);
-      float ringNoise = noise3(vec3(ringU * 62.0, ringVCoord * 62.0, uTime * 0.012));
+      float ringStripes = 0.5 + 0.5 * sin(ringRadius * 460.0 + sin(ringRadius * 31.0 + uTime * 0.09) * 4.0 + uTime * 0.10);
+      float ringNoise = noise3(vec3(ringU * 62.0, ringVCoord * 62.0, uTime * 0.055));
       float cassiniGap = exp(-pow((ringRadius - 1.075) * 88.0, 2.0));
       float innerGap = exp(-pow((ringRadius - 0.91) * 120.0, 2.0));
       float density = (0.27 + ringStripes * 0.44 + ringNoise * 0.20);
@@ -195,7 +195,8 @@ export default function SaturnScene() {
   useEffect(() => {
     const canvas = canvasRef.current;
     const stage = stageRef.current;
-    if (!canvas || !stage) return undefined;
+    const interactionRoot = stage?.parentElement;
+    if (!canvas || !stage || !interactionRoot) return undefined;
 
     const gl = canvas.getContext("webgl", {
       alpha: false,
@@ -254,7 +255,7 @@ export default function SaturnScene() {
     const timeLocation = gl.getUniformLocation(program, "uTime");
 
     const resize = () => {
-      const rect = stage.getBoundingClientRect();
+      const rect = interactionRoot.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.15 : 1.55);
       const width = Math.max(1, Math.round(rect.width * dpr));
       const height = Math.max(1, Math.round(rect.height * dpr));
@@ -277,8 +278,8 @@ export default function SaturnScene() {
       pointerY = 0;
     };
 
-    stage.addEventListener("pointermove", onPointerMove, { passive: true });
-    stage.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    interactionRoot.addEventListener("pointermove", onPointerMove, { passive: true });
+    interactionRoot.addEventListener("pointerleave", onPointerLeave, { passive: true });
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(stage);
     resize();
@@ -293,7 +294,7 @@ export default function SaturnScene() {
         animationFrame = 0;
       }
     }, { threshold: 0.01 });
-    intersectionObserver.observe(stage);
+    intersectionObserver.observe(interactionRoot);
 
     function render(timestamp) {
       if (!visible) {
@@ -321,8 +322,8 @@ export default function SaturnScene() {
       cancelAnimationFrame(animationFrame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      stage.removeEventListener("pointermove", onPointerMove);
-      stage.removeEventListener("pointerleave", onPointerLeave);
+      interactionRoot.removeEventListener("pointermove", onPointerMove);
+      interactionRoot.removeEventListener("pointerleave", onPointerLeave);
       if (program) gl.deleteProgram(program);
       if (buffer) gl.deleteBuffer(buffer);
     };
