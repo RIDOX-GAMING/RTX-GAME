@@ -83,7 +83,7 @@
   z-index:3;
   flex:1;
   display:grid;
-  grid-template-columns:minmax(235px,.75fr) minmax(350px,1.28fr) minmax(285px,.94fr);
+  grid-template-columns:minmax(270px,.92fr) minmax(350px,1.2fr) minmax(285px,.86fr);
   align-items:center;
   gap:clamp(8px,1.35vw,22px);
   padding-top:clamp(8px,1.5vw,20px);
@@ -93,7 +93,7 @@
 .portal-kicker { display:inline-flex; align-items:center; gap:9px; margin-bottom:18px; color:#8ebbd2; font-size:11px; font-weight:850; white-space:nowrap; }
 .portal-kicker > span { width:22px; height:2px; background:linear-gradient(90deg,#0ea5e9,#8de9fb); box-shadow:0 0 12px rgba(74,204,246,.52); }
 .portal-kicker b { color:#38637d; font-size:11px; }
-.portal-copy h1 { margin:0; color:#f3faff; font-size:clamp(37px,4.1vw,57px); line-height:1.46; letter-spacing:-1.1px; font-weight:950; text-wrap:balance; text-shadow:0 8px 32px rgba(0,0,0,.36); }
+.portal-copy h1 { margin:0; color:#f3faff; font-size:clamp(35px,3.45vw,47px); line-height:1.46; letter-spacing:-1.1px; font-weight:950; text-wrap:balance; text-shadow:0 8px 32px rgba(0,0,0,.36); }
 .portal-copy h1 span { display:block; color:#77daf6; text-shadow:0 0 28px rgba(37,169,220,.19); }
 .portal-description { max-width:39ch; margin:17px 0 0; color:#a5c1d1; font-size:15px; line-height:2; }
 .portal-actions { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:25px; }
